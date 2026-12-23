@@ -1,8 +1,11 @@
-// Every sound in the village is made here, live, with the Web Audio API.
-// There are no recordings to download.
+// Wind, kettle, clock, music box and small noises are made here, live, with the
+// Web Audio API. The fire and the cat are real recordings (see snd/CREDITS.md):
+// nothing calculated purrs like a cat.
 
 let context = null;
-let master = null;
+let master = null; // calculated sounds
+let recorded = null; // recordings, which are already mixed and need no squeezing
+let out = null; // everything, on its way to the loudspeaker
 let noiseBuffer = null;
 let muted = false;
 const waiting = [];
@@ -26,10 +29,18 @@ function start() {
   } catch { /* older systems */ }
   context = new Context();
   context.addEventListener("statechange", report);
-  master = context.createGain();
-  master.gain.value = muted ? 0 : VOLUME;
-  const limiter = context.createDynamicsCompressor();
-  master.connect(limiter).connect(context.destination);
+  out = gain(muted ? 0 : VOLUME);
+  out.connect(context.destination);
+  master = gain(1);
+  master.connect(context.createDynamicsCompressor()).connect(out);
+  recorded = gain(1);
+  const guard = context.createDynamicsCompressor(); // only catches rare peaks
+  guard.threshold.value = -5;
+  guard.knee.value = 3;
+  guard.ratio.value = 20;
+  guard.attack.value = 0.002;
+  guard.release.value = 0.12;
+  recorded.connect(guard).connect(out);
 
   const seconds = 4;
   noiseBuffer = context.createBuffer(1, context.sampleRate * seconds, context.sampleRate);
@@ -97,33 +108,47 @@ function burst(output, { frequency, q = 1, length, volume, type = "bandpass", wh
   source.start(now, Math.random() * 3, length + 0.05);
 }
 
+// ---- recordings ------------------------------------------------------------
+
+const tapes = new Map();
+/** Loads a recording once. Gives null if it cannot be had, then it stays quiet. */
+function tape(name) {
+  if (!tapes.has(name)) {
+    const loading = fetch(new URL(`../snd/${name}.mp3`, import.meta.url))
+      .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(response.status)))
+      .then((bytes) => new Promise((done, failed) => context.decodeAudioData(bytes, done, failed)))
+      .catch(() => {
+        tapes.delete(name);
+        return null;
+      });
+    tapes.set(name, loading);
+  }
+  return tapes.get(name);
+}
+
+/** Plays a recording round and round. Each file goes on for a second after its
+    loop, so that the seam lies away from the silence MP3 adds at both ends. */
+const loopOf = (name, seconds) => async (output) => {
+  const buffer = await tape(name);
+  if (!buffer) return;
+  const source = context.createBufferSource();
+  source.buffer = buffer;
+  source.loop = true;
+  source.loopStart = 0.5;
+  source.loopEnd = 0.5 + seconds;
+  source.connect(output);
+  source.start(0, 0.5 + Math.random() * (seconds - 1));
+};
+
+const MEWS = ["miau-1", "miau-2", "miau-3", "miau-4"];
+let lastMew = "";
+
 // ---- ambience: endless sounds with a volume ------------------------------
 
 const recipes = {
-  fire(output) {
-    noise().connect(filter("lowpass", 210)).connect(gain(0.6)).connect(output);
-    // Phone speakers cannot play the deep part, so the fire also breathes higher up.
-    noise().connect(filter("bandpass", 750, 0.6)).connect(gain(0.16)).connect(output);
-    const hiss = gain(0.05);
-    noise().connect(filter("bandpass", 2600, 0.4)).connect(hiss).connect(output);
-    wobble(hiss.gain, 0.31, 0.03);
-    const crackle = () => {
-      if (output.gain.value > 0.01) {
-        const many = Math.random() < 0.18 ? 5 : 1;
-        for (let i = 0; i < many; i++) {
-          burst(output, {
-            frequency: 900 + Math.random() * 3800,
-            q: 2.5,
-            length: 0.012 + Math.random() * 0.05,
-            volume: 0.3 + Math.random() ** 3 * 2,
-            when: i * Math.random() * 0.09,
-          });
-        }
-      }
-      setTimeout(crackle, 60 + Math.random() ** 2 * 900);
-    };
-    crackle();
-  },
+  fire: loopOf("kaminfeuer", 32),
+  purr: loopOf("schnurren", 8.192630385),
+  doze: loopOf("doesen", 5.533628118),
   wind(output) {
     const body = filter("bandpass", 560, 1.3);
     const level = gain(1.1);
@@ -143,15 +168,6 @@ const recipes = {
       burst(output, { frequency: tock ? 1500 : 2100, q: 9, length: 0.05, volume: 3 });
       burst(output, { frequency: 420, q: 3, length: 0.06, volume: 0.9 });
     }, 1000);
-  },
-  purr(output) {
-    // Low noise, chopped about 25 times a second, breathing in and out.
-    const chop = gain(0.5);
-    const breath = gain(0.6);
-    noise().connect(filter("lowpass", 260)).connect(chop).connect(breath).connect(output);
-    noise().connect(filter("bandpass", 620, 0.7)).connect(gain(0.5)).connect(chop);
-    wobble(chop.gain, 25.5, 0.5);
-    wobble(breath.gain, 0.42, 0.35);
   },
   kettle(output) {
     const level = gain(0.4);
@@ -177,6 +193,7 @@ const recipes = {
   },
 };
 
+const recordings = new Set(["fire", "purr", "doze"]);
 const running = new Map();
 
 export const audio = {
@@ -193,7 +210,7 @@ export const audio = {
   },
   set muted(value) {
     muted = value;
-    if (context) master.gain.setTargetAtTime(muted ? 0 : VOLUME, context.currentTime, 0.08);
+    if (context) out.gain.setTargetAtTime(muted ? 0 : VOLUME, context.currentTime, 0.08);
   },
 
   get time() {
@@ -209,7 +226,7 @@ export const audio = {
       running.set(name, entry);
       whenReady(() => {
         entry.output = gain(0);
-        entry.output.connect(master);
+        entry.output.connect(recordings.has(name) ? recorded : master);
         recipes[name](entry.output);
         entry.output.gain.setTargetAtTime(entry.volume, context.currentTime, entry.fade);
       });
@@ -239,6 +256,20 @@ export const audio = {
       oscillator.start(now);
       oscillator.stop(now + length + 0.05);
     }
+  },
+
+  /** A contented little mew, never the same one twice in a row. */
+  async mew(volume = 0.6) {
+    if (!context) return;
+    const choices = MEWS.filter((name) => name !== lastMew);
+    lastMew = choices[Math.floor(Math.random() * choices.length)];
+    const buffer = await tape(lastMew);
+    if (!buffer) return;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = 0.96 + Math.random() * 0.08;
+    source.connect(gain(volume)).connect(recorded);
+    source.start();
   },
 
   /** Small everyday noises. */

@@ -109,11 +109,11 @@ if (soundButton) {
 const surroundings = {
   village: { wind: 0.3 },
   sternwarte: { wind: 0.22 },
-  lesestube: { fire: 0.4 },
-  katzenhaus: { fire: 0.28 },
+  lesestube: { fire: 0.6 },
+  katzenhaus: { fire: 0.4 },
   backstube: { kettle: 0.4 },
-  puzzlezimmer: { fire: 0.4 },
-  poststube: { fire: 0.32, clock: 0.22 },
+  puzzlezimmer: { fire: 0.6 },
+  poststube: { fire: 0.55, clock: 0.22 },
 };
 const place = document.body.dataset.room ?? document.body.className;
 for (const [name, volume] of Object.entries(surroundings[place] ?? {})) audio.ambience(name, volume, 1);

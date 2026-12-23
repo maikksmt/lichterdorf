@@ -5,20 +5,18 @@
 <g id="mysky"></g>
 <g id="moon"><circle cx="1235" cy="150" r="190" fill="url(#moonhalo)"/><circle cx="1235" cy="150" r="50" fill="#fff3d6"/><path d="M1218 128a13 13 0 1 0 .1 0zM1252 162a9 9 0 1 0 .1 0zM1246 122a6 6 0 1 0 .1 0z" fill="#ecd9bd" opacity=".7"/></g>
 <g class="up">
-<path d="M0 430 110 330l70 52 120-130 104 112 78-58 128 120 96-70 130 92 104-134 90 88 84-62 132 128 96-78 158 116V600H0z" fill="url(#far)"/>
-<path d="m300 252 104 112-34-10-22 14-26-38-34 22-30 6zM940 314l90 88-34-14-20 10-22-34-26 26-20 2zM110 330l70 52-30-4-18 8-24-20-30 6z" fill="#efdfe9" opacity=".75"/>
+<g class="peaks"><path d="M0 430 110 330l70 52 120-130 104 112 78-58 128 120 96-70 130 92 104-134 90 88 84-62 132 128 96-78 158 116V600H0z" fill="url(#far)"/>
+<path d="m300 252 104 112-34-10-22 14-26-38-34 22-30 6zM940 314l90 88-34-14-20 10-22-34-26 26-20 2zM110 330l70 52-30-4-18 8-24-20-30 6z" fill="#efdfe9" opacity=".75"/></g>
 <path d="M0 420q190-50 420-8t470-14q300-52 710 28v174H0z" fill="url(#hill)"/>
 <g fill="#59578b"><path d="M0 446l10-26 10 26 9-32 11 32 10-24 11 24 8-34 12 34 9-26 11 26zM1420 470l10-28 10 28 10-36 11 36 10-26 10 26 10-38 12 38 10-28 10 28 10-34 12 34 10-26 10 26 15-30v30zM640 436l9-24 9 24 9-30 10 30 9-22 10 22z"/></g>
-<g id="hill">{% hill_plots hill_lights as plots %}{% for p in plots %}<use href="#farmhouse" x="-20" y="-26" width="40" height="26" transform="translate({{ p.x }} {{ p.y }}) scale({{ p.s|stringformat:".2f" }})"/>{% endfor %}</g>
+<g id="hill-lights">{% hill_plots hill_lights as plots %}{% for p in plots %}<use href="#farmhouse" x="-20" y="-26" width="40" height="26" transform="translate({{ p.x }} {{ p.y }}) scale({{ p.s|stringformat:".2f" }})"/>{% endfor %}</g>
 <path d="M0 500q140-46 300-34 150 10 260 62 190-34 420-14 180 16 300-14 170-42 320-22V900H0z" fill="url(#mid)"/>
 <path d="M0 520q120-34 250-30-90 40-110 120L0 640z" fill="#fff" opacity=".14"/>
 <g><use href="#pine" x="-14" y="372" width="70" height="126"/><use href="#pine" x="262" y="388" width="66" height="118"/><use href="#pine" x="330" y="418" width="48" height="86"/><use href="#pine" x="640" y="420" width="60" height="108"/><use href="#pine" x="838" y="402" width="70" height="126"/><use href="#pine" x="890" y="436" width="50" height="90"/><use href="#pine" x="1196" y="392" width="72" height="130"/><use href="#pine" x="940" y="412" width="54" height="98"/><use href="#pine" x="1468" y="338" width="84" height="152"/><use href="#pine" x="1530" y="372" width="70" height="126"/></g></g>
-<path class="tall" d="M0 280h1600v620H0z" fill="#9093c6"/>
 {% for house in houses_back %}{% include "dorf/art/house.svg" %}{% endfor %}
 <g class="nearer"><path d="M0 640q200-60 420-30 180 26 360-8 260-44 480 6 180 38 340 2v290H0z" fill="url(#near)"/>
 <path class="wide" d="M430 900q60-120 210-160 90-24 110-70 10-40-90-60 150 6 150 62 0 40-60 78-70 50-70 150zM800 690q130-24 300-10 160 12 330-8-140 40-330 34-180-8-300 14zM760 700q-130-30-330-6-60 8-140 6 90 30 220 20 150-10 250 6z" fill="#b9bde3" opacity=".75"/>
 </g>
-<path class="tall" d="M0 610q240-50 520-20 300 40 620-10 260-30 460 20v360H0z" fill="url(#near)"/>
 <g id="tree" transform="translate(790 712)">
 <ellipse id="treeglow" cy="-120" rx="210" ry="190" fill="url(#glow)"/>
 <ellipse cx="-14" cy="4" rx="96" ry="13" fill="#8f94c8" opacity=".6"/>
@@ -34,9 +32,9 @@
 <path d="M-15-124h30l-2-24h-26z" fill="#3a2d4c"/><path d="M-22-126h44v5h-44z" fill="#3a2d4c"/><path d="M-13-130h26v5h-26z" fill="#c9505a"/>
 <circle cx="-6" cy="-115" r="2.300" fill="#2c2749"/><circle cx="6" cy="-115" r="2.300" fill="#2c2749"/><path d="M-6-106q6 4 12 0" stroke="#2c2749" stroke-width="2" fill="none" stroke-linecap="round"/>
 </g>
-<use class="one" href="#lantern" x="612" y="512" width="120" height="150"/><use class="two" href="#lantern" x="822" y="558" width="120" height="150"/><use class="wide" href="#lantern" x="1290" y="654" width="120" height="150"/>
+<use class="one" href="#lantern" x="612" y="512" width="120" height="150"/><use class="two" href="#lantern" x="822" y="558" width="120" height="150"/><use class="three" href="#lantern" x="1290" y="654" width="120" height="150"/>
 {% for house in houses_front %}{% include "dorf/art/house.svg" %}{% endfor %}
 <g id="fox" aria-hidden="true"><g class="trot"><path d="M-34-20q-26 2-34-12 0 20 22 22z" fill="#d9733f"/><path d="M-68-32q0 8 5 13 2-7-5-13z" fill="#fff"/><path d="M-36-24q20-10 44-3l10-9 3-9 6 7 5-6v10l12 9-13 5q-3 9-13 9h-38q-14-2-16-13z" fill="#d9733f"/><path d="m40-22-12 2-9 9h-3q-2-9 6-13z" fill="#fff"/><circle cx="29" cy="-27" r="1.600" fill="#2c2749"/><path class="legs a" d="M-26-9-32 0m44-9 5 9" stroke="#5a3038" stroke-width="4" stroke-linecap="round"/><path class="legs b" d="M-20-9-15 0m22-9-4 9" stroke="#7a4038" stroke-width="4" stroke-linecap="round"/></g></g>
 <path class="front" d="M0 852q260-34 560-6 220 22 440 6 320-14 600 12v90H0z" fill="url(#front)"/>
-<g opacity=".96"><use href="#pine" x="-70" y="560" width="190" height="342"/><use href="#pine" x="1536" y="590" width="180" height="324"/></g>
+<g class="wide" opacity=".96"><use href="#pine" x="-70" y="560" width="190" height="342"/><use href="#pine" x="1536" y="590" width="180" height="324"/></g>
 </svg>

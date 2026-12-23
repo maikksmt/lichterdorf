@@ -166,13 +166,14 @@ $("#log").addEventListener("click", () => {
 
 // ---- sounds ---------------------------------------------------------------
 const sliders = $$("[data-sound]");
-const loudness = { fire: 1, wind: 0.7, kettle: 1, clock: 0.6, purr: 1 };
+const loudness = { fire: 1.5, wind: 0.7, kettle: 1, clock: 0.6, purr: 1 };
+const source = { purr: "doze" }; // the cat by the fire is half asleep
 function mix() {
   for (const slider of sliders) {
     const { sound } = slider.dataset;
     let volume = (slider.value / 100) ** 1.6 * loudness[sound];
     if (sound === "fire") volume *= 0.5 + heat * 0.5;
-    audio.ambience(sound, volume);
+    audio.ambience(source[sound] ?? sound, volume);
   }
 }
 const saved = memory.get("mixer", {});

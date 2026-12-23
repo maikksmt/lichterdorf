@@ -16,6 +16,16 @@ let gaze = { x: 0, y: 0 };
 let ball = { x: 890, speed: 0, turn: 0 };
 let twitch = 0;
 let said = "";
+let quiet = 0; // seconds until she may mew again
+let chat = random(9, 16); // seconds until she next feels like saying something
+
+function mew(volume) {
+  if (quiet > 0 || !audio.running) return;
+  quiet = 6;
+  chat = random(11, 24);
+  twitch = 1;
+  audio.mew(volume);
+}
 
 const speak = (key, values) => {
   if (said === key) return;
@@ -49,6 +59,7 @@ function heart(event) {
 }
 
 function pet(amount) {
+  if (idle > 20) mew(0.5); // there you are again
   idle = 0;
   joy = clamp(joy + amount, 0, 1);
   if (joy > 0.85) speak("bliss");
@@ -88,6 +99,7 @@ $("#stroke").addEventListener("click", () => {
   pet(0.16);
   twitch = 1;
   const box = cat.getBoundingClientRect();
+  if (joy > 0.3) mew(0.6);
   if (joy > 0.4) heart({ clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 });
 });
 
@@ -108,6 +120,7 @@ $("#naming").addEventListener("submit", (event) => {
     speak("newname", { name });
     twitch = 1;
     slow = 1.6;
+    mew(0.7);
   }
 });
 
@@ -118,7 +131,11 @@ function draw(time, delta) {
   if (asleep) speak("asleep");
   else if (said === "asleep") hello();
 
-  audio.ambience("purr", asleep ? 0.12 : joy > 0.2 ? joy * 0.95 : 0, 0.7);
+  quiet = Math.max(0, quiet - delta);
+  if (joy > 0.3 && audio.running) chat -= delta;
+  if (chat < 0) mew(0.35 + joy * 0.3);
+  audio.ambience("purr", !asleep && joy > 0.12 ? 0.25 + joy * 0.75 : 0, 0.7);
+  audio.ambience("doze", asleep ? 0.45 : 0, 1.2);
 
   // Yarn rolls, bounces off the edges of the rug and slows down.
   if (Math.abs(ball.speed) > 4) {

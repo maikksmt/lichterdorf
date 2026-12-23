@@ -33,6 +33,46 @@ $("#reset").addEventListener("click", () => {
   location.reload();
 });
 
+// ---- walking along the street (upright phones and tablets) -------------------
+const street = $(".street");
+const stops = $$(".stops button");
+const walk = (n, smooth = true) =>
+  street.scrollTo({ left: n * street.clientWidth, behavior: smooth && !calm.matches ? "smooth" : "instant" });
+let here = -1;
+function arrived() {
+  if (street.scrollWidth <= street.clientWidth + 1) return;
+  const n = Math.round(street.scrollLeft / street.clientWidth);
+  if (n === here) return;
+  here = n;
+  $(".scene").classList.toggle("walking", n > 0);
+  stops.forEach((stop, i) => (i === n ? stop.setAttribute("aria-current", "true") : stop.removeAttribute("aria-current")));
+  memory.set("street", n);
+}
+walk(Number(memory.get("street", 0)) || 0, false);
+arrived();
+street.addEventListener("scroll", arrived, { passive: true });
+addEventListener("resize", () => {
+  walk(Math.max(0, here), false);
+  here = -1;
+  arrived();
+});
+stops.forEach((stop, i) => stop.addEventListener("click", () => walk(i)));
+
+// Every star on GitHub is one farmhouse on the hill. Show which ones they are.
+$("#showhill")?.addEventListener("click", () => {
+  const hill = $("#hill-lights");
+  scrollTo({ top: 0, behavior: calm.matches ? "instant" : "smooth" });
+  const first = $("use", hill).getBoundingClientRect();
+  walk(Math.floor((first.x + first.width / 2 - $(".panorama").getBoundingClientRect().x) / street.clientWidth));
+  setTimeout(() => {
+    for (const house of $$("use", hill)) {
+      const [x, y] = house.getAttribute("transform").match(/-?[\d.]+/g);
+      const ring = make("circle", { cx: x, cy: y - 6, r: 4, class: "ring" }, hill);
+      ring.addEventListener("animationend", () => ring.remove());
+    }
+  }, 700);
+});
+
 // ---- sky ------------------------------------------------------------------
 const stars = $("#stars");
 for (let i = 0; i < 230; i++) {

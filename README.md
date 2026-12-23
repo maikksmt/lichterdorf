@@ -25,7 +25,7 @@ Hinter dem Dorf leuchtet für jeden GitHub-Stern dieses Repositorys ein Fenster.
 
 ## Wie es funktioniert
 
-Das Dorf ist ein [Django](https://www.djangoproject.com/)-Projekt ohne Datenbank. Der Befehl `build_site` rendert jede Seite einmal in eine Datei, und GitHub Actions veröffentlicht das Ergebnis auf GitHub Pages: bei jedem Push, bei jedem neuen Stern und einmal täglich. Alle Klänge entstehen live mit der Web Audio API, alle Bilder sind SVG oder Canvas. JavaScript-Bibliotheken werden nicht gebraucht.
+Das Dorf ist ein [Django](https://www.djangoproject.com/)-Projekt ohne Datenbank. Der Befehl `build_site` rendert jede Seite einmal in eine Datei, und GitHub Actions veröffentlicht das Ergebnis auf GitHub Pages: bei jedem Push, bei jedem neuen Stern und einmal täglich. Kaminfeuer und Katze sind echte Aufnahmen, alle anderen Klänge entstehen live mit der Web Audio API. Alle Bilder sind SVG oder Canvas. JavaScript-Bibliotheken werden nicht gebraucht.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -52,4 +52,4 @@ A small snowy village in the browser for anyone who is home alone and could do w
 
 ## Herkunft
 
-Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`.
+Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`. Die Aufnahmen von Feuer und Katze haben ihre Urheber der Allgemeinheit geschenkt (CC0), die Quellen stehen in [`dorf/static/dorf/snd/CREDITS.md`](dorf/static/dorf/snd/CREDITS.md).

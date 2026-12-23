@@ -8,8 +8,13 @@
 <p>{% translate "Ein verschneites Dorf für stille Abende. Klopf an, wo du magst." %}</p>
 <p id="status" role="status"></p>
 </div>
+<div class="street"><div class="panorama">
 {% include "dorf/art/scene.svg" %}
+</div>
+<i class="stop"></i><i class="stop"></i><i class="stop"></i><i class="stop"></i>
+</div>
 <canvas id="flakes" aria-hidden="true"></canvas>
+<div class="stops" role="group" aria-label="{% translate "Durch das Dorf gehen" %}">{% for n in "1234" %}<button type="button" aria-label="{% blocktranslate %}Dorfstraße, Abschnitt {{ n }}{% endblocktranslate %}"></button>{% endfor %}</div>
 <p id="bubble" role="status" hidden></p>
 </section>
 
@@ -27,6 +32,7 @@
 <h2>{% translate "Die Lichter am Hang" %}</h2>
 <p>{% if not hill_lights %}{% translate "Hinter dem Dorf liegt ein dunkler Hang. Dort leuchtet für jeden Menschen, der ein Licht dalässt, ein Fenster. Keines davon wird je erfunden sein, deshalb ist der Hang jetzt noch dunkel." %}{% else %}{% blocktranslate count n=hill_lights %}Hinter dem Dorf leuchtet ein Fenster. Jemand, der hier war, hat dort Licht gemacht. Erfunden ist es nicht.{% plural %}Hinter dem Dorf leuchten {{ n }} Fenster. Menschen, die hier waren, haben dort Licht gemacht. Keines davon ist erfunden.{% endblocktranslate %}{% endif %}</p>
 <p>{% translate "Wer ein GitHub-Konto hat, kann dem Dorf dort einen Stern geben. Ein paar Minuten später brennt am Hang ein Licht mehr, und alle, die herkommen, sehen es." %}</p>
+{% if hill_lights %}<p><button type="button" class="quiet" id="showhill">{% translate "Zeig mir, wo es leuchtet" %}</button></p>{% endif %}
 {% if repository_url %}<p><a class="button" href="{{ repository_url }}">{% translate "Ein Licht anzünden" %}</a></p>{% endif %}
 </div>
 <div>

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from django.core.management import call_command
 from django.test import SimpleTestCase, override_settings
+from django.test.utils import override_script_prefix
 from django.urls import reverse
 from django.utils.translation import override
 
@@ -46,6 +47,14 @@ class PagesTest(SimpleTestCase):
         page = self.client.get("/de/kaminzimmer/").content.decode()
         self.assertIn('id="language" href="/en/kaminzimmer/"', page)
 
+    def test_language_links_work_in_a_folder(self):
+        with override_script_prefix("/lichterdorf/"):
+            for here, there in (("de", "en"), ("en", "de")):
+                for path in ("", "ueber/", "kaminzimmer/", f"lesestube/{content.stories(here)[0].slug}/"):
+                    page = self.client.get(f"/{here}/{path}").content.decode()
+                    with self.subTest(here=here, path=path):
+                        self.assertIn(f'id="language" href="/lichterdorf/{there}/{path}"', page)
+
     def test_embedded_json_is_valid_in_both_languages(self):
         for path in all_paths():
             page = self.client.get(path).content.decode()
@@ -79,6 +88,10 @@ class HillTest(SimpleTestCase):
 
     def test_one_window_per_light(self):
         self.assertEqual([len(hill_plots(n)) for n in (0, 1, 17)], [0, 1, 17])
+
+    def test_no_two_lights_share_a_plot(self):
+        plots = hill_plots(240)
+        self.assertEqual(len({(p["x"], p["y"]) for p in plots}), len(plots))
 
     @override_settings(HILL_LIGHTS=3)
     def test_village_draws_the_real_number(self):
