@@ -23,8 +23,8 @@ def lost(request):
 STREET = {
     "sternwarte": (142, 520, "1.0", "", False),
     "lesestube": (545, 560, "1.02", "44 -206", False),
-    "poststube": (1096, 538, "1.0", "", False),
-    "kaminzimmer": (1412, 562, "1.02", "57 -188", False),
+    "poststube": (1096, 526, "1.0", "", False),
+    "kaminzimmer": (1408, 544, "1.02", "57 -188", False),
     "backstube": (335, 758, "1.12", "-52 -212", True),
     "katzenhaus": (980, 764, "1.08", "-36 -164", True),
     "spieluhr": (1236, 754, "1.1", "", True),
