@@ -22,4 +22,5 @@ def site(request):
         "site_origin": settings.SITE_ORIGIN,
         "repository_url": settings.REPOSITORY_URL,
         "hill_lights": settings.HILL_LIGHTS,
+        "light_service": settings.LIGHT_SERVICE_URL,
     }

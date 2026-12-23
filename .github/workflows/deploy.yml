@@ -37,6 +37,7 @@ jobs:
           DJANGO_DEBUG: "0"
           SITE_BASE_PATH: /${{ github.event.repository.name }}
           SITE_ORIGIN: https://${{ github.repository_owner }}.github.io
+          LIGHT_SERVICE_URL: ${{ vars.LIGHT_SERVICE_URL }}
           REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           HILL_LIGHTS=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)

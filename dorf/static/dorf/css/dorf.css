@@ -156,6 +156,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hillside{background:#55507f;color:var(--snow);--key:var(--light);--key-ink:var(--ink)}
 .hillside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:44px clamp(40px,7vw,110px);padding-inline:max(var(--gutter),calc((100% - 1160px)/2))}
 .hillside h2{margin-bottom:16px}
+.hillside button{border:0;font:inherit;font-weight:700;cursor:pointer}
+.hillside button.quiet{background:#6d679b;color:#fff6e4;box-shadow:0 3px 0 #3f3a66}
+.hillside button[disabled]{opacity:.6}
+#lightup span{display:block;margin-top:8px}
 dl{margin:0}dl>div{display:flex;flex-wrap:wrap;gap:0 14px;padding:8px 0;border-top:1px solid #7d78a8}
 dt{flex:0 0 11.5em}dd{margin:0;flex:1 1 14em}dd a{font-weight:700;white-space:nowrap}
 .ground{display:flex;flex-wrap:wrap;gap:6px 28px;padding:16px var(--gutter) calc(20px + env(safe-area-inset-bottom,0px));background:#453f6e;color:var(--snow);font-size:17px;--key:var(--light)}

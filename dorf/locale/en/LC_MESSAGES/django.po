@@ -546,7 +546,7 @@ msgid "Wer ein GitHub-Konto hat, kann dem Dorf dort einen Stern geben. Ein paar 
 msgstr "If you have a GitHub account, you can give the village a star there. A few minutes later one more light glows on the hill, and everyone who comes here can see it."
 
 msgid "Ein Licht anzünden"
-msgstr "Leave a light"
+msgstr "Light a light"
 
 msgid "Wenn der Abend schwer ist"
 msgstr "When the evening is hard"
@@ -633,3 +633,45 @@ msgstr "Village street, part %(n)s"
 
 msgid "Zeig mir, wo es leuchtet"
 msgstr "Show me where they glow"
+
+msgid "Die Seite liegt auf den Servern von GitHub (GitHub Pages). Wie bei jedem Webseitenaufruf erfährt GitHub dabei deine IP-Adresse und speichert sie aus Sicherheitsgründen. Schriften, Bilder und Klänge kommen von derselben Adresse."
+msgstr "The site is hosted on GitHub's servers (GitHub Pages). As with every website you open, GitHub learns your IP address and stores it for security reasons. Fonts, pictures and sounds come from the same address."
+
+msgid "Auf der Dorfseite fragt dein Browser außerdem einen kleinen Zähldienst, wie viele Lichter am Hang brennen. Er läuft bei Cloudflare, das dabei deine IP-Adresse erfährt. Zündest du ein Licht an, speichert der Dienst den Zeitpunkt. Gegen Missbrauch merkt er sich höchstens etwa einen Tag lang einen verschlüsselten Abdruck deiner IP-Adresse, nicht die Adresse selbst."
+msgstr "On the village page your browser also asks a small counting service how many lights are burning on the hill. It runs at Cloudflare, which learns your IP address in the process. If you light a light, the service stores the time. To prevent misuse it keeps an encrypted imprint of your IP address for about a day at most, never the address itself."
+
+msgid "Datenschutzerklärung von Cloudflare"
+msgstr "Cloudflare's privacy policy"
+
+msgid "Für jeden Menschen, der ein Licht dalässt, leuchtet hinter dem Dorf ein Fenster. Alle, die herkommen, sehen es. Keines davon ist erfunden."
+msgstr "For everyone who leaves a light, a window glows behind the village. Everybody who comes here can see it. None of them is made up."
+
+msgid "Ohne Konto. Es brennt sieben Tage lang."
+msgstr "No account needed. It burns for seven days."
+
+msgid "Mit einem Stern auf GitHub brennt dein Licht für immer."
+msgstr "With a star on GitHub, your light burns forever."
+
+msgid "Gerade ist es dort noch dunkel."
+msgstr "It is still dark up there."
+
+msgid "Gerade brennt dort ein Licht."
+msgstr "One light is burning there right now."
+
+msgid "Gerade brennen dort {n} Lichter."
+msgstr "{n} lights are burning there right now."
+
+msgid "Eines davon kam in den letzten 24 Stunden dazu."
+msgstr "One of them was lit in the last 24 hours."
+
+msgid "{n} davon kamen in den letzten 24 Stunden dazu."
+msgstr "{n} of them were lit in the last 24 hours."
+
+msgid "Deines ist dabei."
+msgstr "Yours is among them."
+
+msgid "Von hier aus wurden heute schon genug Lichter angezündet. Morgen geht es wieder."
+msgstr "Enough lights have been lit from here today. You can light one again tomorrow."
+
+msgid "Das Streichholz ist ausgegangen. Versuch es gleich noch einmal."
+msgstr "The match went out. Try again in a moment."

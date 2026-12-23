@@ -60,20 +60,86 @@ addEventListener("resize", () => {
 });
 stops.forEach((stop, i) => stop.addEventListener("click", () => walk(i)));
 
-// Every star on GitHub is one farmhouse on the hill. Show which ones they are.
-$("#showhill")?.addEventListener("click", () => {
-  const hill = $("#hill-lights");
+// ---- the lights on the hill -------------------------------------------------
+// Every star on GitHub is one farmhouse, already part of the page. With the
+// light service, visitors without an account can add theirs.
+const hill = $("#hill-lights");
+
+/** Goes to a farmhouse and draws rings around it (or around several). */
+function ring(farmhouses) {
   scrollTo({ top: 0, behavior: calm.matches ? "instant" : "smooth" });
-  const first = $("use", hill).getBoundingClientRect();
+  const first = farmhouses[0].getBoundingClientRect();
   walk(Math.floor((first.x + first.width / 2 - $(".panorama").getBoundingClientRect().x) / street.clientWidth));
-  setTimeout(() => {
-    for (const house of $$("use", hill)) {
-      const [x, y] = house.getAttribute("transform").match(/-?[\d.]+/g);
-      const ring = make("circle", { cx: x, cy: y - 6, r: 4, class: "ring" }, hill);
-      ring.addEventListener("animationend", () => ring.remove());
+  setTimeout(() => farmhouses.forEach(pulse), 700);
+}
+function pulse(farmhouse) {
+  const [x, y] = farmhouse.getAttribute("transform").match(/-?[\d.]+/g);
+  const circle = make("circle", { cx: x, cy: y - 6, r: 4, class: "ring" }, hill);
+  circle.addEventListener("animationend", () => circle.remove());
+}
+$("#showhill").addEventListener("click", () => ring($$("use", hill)));
+
+const { service, stars: starCount } = $(".hillside").dataset;
+if (service) {
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const plots = JSON.parse($("#plots").textContent);
+  const burning = $("#burning");
+  const offer = $("#lightup");
+  const stars = Number(starCount);
+  let drawn = null;
+
+  const mine = () => Date.now() - memory.get("light", 0) < WEEK;
+
+  function draw({ lights, today }) {
+    const total = stars + lights;
+    const known = drawn;
+    drawn = Math.min(total, plots.length);
+    const houses = $$("use", hill);
+    houses.slice(drawn).forEach((house) => house.remove());
+    for (const { x, y, s } of plots.slice(houses.length, drawn)) {
+      const house = make("use", { href: "#farmhouse", x: -20, y: -26, width: 40, height: 26 }, hill);
+      house.setAttribute("transform", `translate(${x} ${y}) scale(${s})`);
+      if (known !== null) pulse(house); // somebody has just lit it
     }
-  }, 700);
-});
+    $("#showhill").parentElement.hidden = !drawn;
+    burning.textContent = [
+      total === 0 ? text("burning_none") : total === 1 ? text("burning_one") : text("burning", { n: total }),
+      today === 0 || total < 2 ? "" : today === 1 ? text("today_one") : text("today", { n: today }),
+      mine() && lights ? text("mine") : "",
+    ].filter(Boolean).join(" ");
+    offer.hidden = mine();
+  }
+
+  async function look() {
+    if (document.hidden) return;
+    try {
+      const response = await fetch(`${service}/lights`);
+      if (response.ok) draw(await response.json());
+    } catch { /* without the service the stars still shine */ }
+  }
+
+  $("button", offer).addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      const response = await fetch(`${service}/lights`, { method: "POST" });
+      if (response.status === 429) burning.textContent = text("enough");
+      else if (!response.ok) throw new Error(response.status);
+      else {
+        memory.set("light", Date.now());
+        draw(await response.json());
+        ring($$("use", hill).slice(-1));
+      }
+    } catch {
+      burning.textContent = text("blown");
+    }
+    button.disabled = false;
+  });
+
+  look();
+  setInterval(look, 90_000);
+  document.addEventListener("visibilitychange", look);
+}
 
 // ---- sky ------------------------------------------------------------------
 const stars = $("#stars");

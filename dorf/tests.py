@@ -116,6 +116,14 @@ class HillTest(SimpleTestCase):
         self.assertEqual(page.count('href="#farmhouse"'), 3)
         self.assertIn("leuchten 3 Fenster", page)
 
+    def test_everyone_can_light_a_light_once_the_service_runs(self):
+        with self.settings(LIGHT_SERVICE_URL="https://licht.example"):
+            page = self.client.get("/de/").content.decode()
+            self.assertIn('data-service="https://licht.example"', page)
+            self.assertIn('id="lightup"', page)
+            self.assertIn("Cloudflare", self.client.get("/de/ueber/").content.decode())
+        self.assertNotIn("Cloudflare", self.client.get("/de/ueber/").content.decode())
+
     def test_dark_hill_without_lights(self):
         with self.settings(HILL_LIGHTS=0):
             page = self.client.get("/de/").content.decode()

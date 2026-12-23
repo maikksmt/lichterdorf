@@ -29,6 +29,10 @@ REPOSITORY_URL = os.environ.get("REPOSITORY_URL", "")
 # workflow passes the real number; it is never made up or rounded.
 HILL_LIGHTS = int(os.environ.get("HILL_LIGHTS") or 0)
 
+# Address of the light service (see lichtdienst/). Without it, only GitHub stars
+# light a window on the hill.
+LIGHT_SERVICE_URL = os.environ.get("LIGHT_SERVICE_URL", "").strip().rstrip("/")
+
 INSTALLED_APPS = ["django.contrib.staticfiles", "dorf"]
 
 MIDDLEWARE = [

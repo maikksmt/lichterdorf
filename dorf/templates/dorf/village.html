@@ -1,4 +1,4 @@
-{% extends "dorf/base.html" %}{% load static i18n %}
+{% extends "dorf/base.html" %}{% load static i18n village %}
 {% block body_attributes %}class="village"{% endblock %}
 {% block bar_left %}<span></span>{% endblock %}
 {% block main %}
@@ -26,13 +26,18 @@
 {% endfor %}</ul>
 </section>
 
-<section class="hillside">
+<section class="hillside"{% if light_service %} data-service="{{ light_service }}" data-stars="{{ hill_lights }}"{% endif %}>
 <div>
 <h2>{% translate "Die Lichter am Hang" %}</h2>
-<p>{% if not hill_lights %}{% translate "Hinter dem Dorf liegt ein dunkler Hang. Dort leuchtet für jeden Menschen, der ein Licht dalässt, ein Fenster. Keines davon wird je erfunden sein, deshalb ist der Hang jetzt noch dunkel." %}{% else %}{% blocktranslate count n=hill_lights %}Hinter dem Dorf leuchtet ein Fenster. Jemand, der hier war, hat dort Licht gemacht. Erfunden ist es nicht.{% plural %}Hinter dem Dorf leuchten {{ n }} Fenster. Menschen, die hier waren, haben dort Licht gemacht. Keines davon ist erfunden.{% endblocktranslate %}{% endif %}</p>
+{% if light_service %}<p>{% translate "Für jeden Menschen, der ein Licht dalässt, leuchtet hinter dem Dorf ein Fenster. Alle, die herkommen, sehen es. Keines davon ist erfunden." %}</p>
+<p id="burning" role="status"></p>
+<p id="lightup" hidden><button type="button" class="button">{% translate "Ein Licht anzünden" %}</button> <span>{% translate "Ohne Konto. Es brennt sieben Tage lang." %}</span></p>
+{% if repository_url %}<p><a href="{{ repository_url }}">{% translate "Mit einem Stern auf GitHub brennt dein Licht für immer." %}</a></p>{% endif %}
+{% else %}<p>{% if not hill_lights %}{% translate "Hinter dem Dorf liegt ein dunkler Hang. Dort leuchtet für jeden Menschen, der ein Licht dalässt, ein Fenster. Keines davon wird je erfunden sein, deshalb ist der Hang jetzt noch dunkel." %}{% else %}{% blocktranslate count n=hill_lights %}Hinter dem Dorf leuchtet ein Fenster. Jemand, der hier war, hat dort Licht gemacht. Erfunden ist es nicht.{% plural %}Hinter dem Dorf leuchten {{ n }} Fenster. Menschen, die hier waren, haben dort Licht gemacht. Keines davon ist erfunden.{% endblocktranslate %}{% endif %}</p>
 <p>{% translate "Wer ein GitHub-Konto hat, kann dem Dorf dort einen Stern geben. Ein paar Minuten später brennt am Hang ein Licht mehr, und alle, die herkommen, sehen es." %}</p>
-{% if hill_lights %}<p><button type="button" class="quiet" id="showhill">{% translate "Zeig mir, wo es leuchtet" %}</button></p>{% endif %}
 {% if repository_url %}<p><a class="button" href="{{ repository_url }}">{% translate "Ein Licht anzünden" %}</a></p>{% endif %}
+{% endif %}
+<p{% if not hill_lights %} hidden{% endif %}><button type="button" class="button quiet" id="showhill">{% translate "Zeig mir, wo es leuchtet" %}</button></p>
 </div>
 <div>
 <h2>{% translate "Wenn der Abend schwer ist" %}</h2>
@@ -49,7 +54,15 @@
 </section>
 {% endblock %}
 {% block footer %}<footer class="ground"><a href="{% url "about" %}">{% translate "Über das Dorf und Datenschutz" %}</a>{% if repository_url %}<a href="{{ repository_url }}">{% translate "Quelltext" %}</a>{% endif %}<button type="button" id="reset">{% translate "Alle Lichter löschen und von vorn beginnen" %}</button></footer>{% endblock %}
-{% block scripts %}<script type="application/json" id="texts">{
+{% block scripts %}{% if light_service %}{% hill_plots 240 as plots %}{{ plots|json_script:"plots" }}{% endif %}<script type="application/json" id="texts">{
+"burning_none": "{% translate "Gerade ist es dort noch dunkel." %}",
+"burning_one": "{% translate "Gerade brennt dort ein Licht." %}",
+"burning": "{% translate "Gerade brennen dort {n} Lichter." %}",
+"today_one": "{% translate "Eines davon kam in den letzten 24 Stunden dazu." %}",
+"today": "{% translate "{n} davon kamen in den letzten 24 Stunden dazu." %}",
+"mine": "{% translate "Deines ist dabei." %}",
+"enough": "{% translate "Von hier aus wurden heute schon genug Lichter angezündet. Morgen geht es wieder." %}",
+"blown": "{% translate "Das Streichholz ist ausgegangen. Versuch es gleich noch einmal." %}",
 "none": "{% translate "Noch ist es in den meisten Häusern dunkel. Wo du anklopfst, geht das Licht an." %}",
 "some": "{% translate "Du hast in {n} von {all} Häusern Licht gemacht." %}",
 "all": "{% translate "In allen Häusern brennt Licht. Jetzt leuchtet auch der Baum." %}",
