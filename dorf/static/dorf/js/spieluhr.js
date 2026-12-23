@@ -183,6 +183,7 @@ loop((time, delta) => {
 
 function play(on) {
   playing = on;
+  audio.ambience("clockwork", on ? 0 : 0.2, on ? 0.2 : 1.5); // the workshop holds its breath
   if (on && position > lastHole() + 2) position = -1.5;
   $("#play").textContent = text(on ? "stop" : "play");
 }

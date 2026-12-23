@@ -27,7 +27,7 @@ Die Sterne zählt GitHub beim Bauen der Seite. Die übrigen Lichter zählt der k
 
 ## Wie es funktioniert
 
-Das Dorf ist ein [Django](https://www.djangoproject.com/)-Projekt ohne Datenbank. Der Befehl `build_site` rendert jede Seite einmal in eine Datei, und GitHub Actions veröffentlicht das Ergebnis auf GitHub Pages: bei jedem Push, bei jedem neuen Stern und einmal täglich. Kaminfeuer und Katze sind echte Aufnahmen, alle anderen Klänge entstehen live mit der Web Audio API. Alle Bilder sind SVG oder Canvas. JavaScript-Bibliotheken werden nicht gebraucht.
+Das Dorf ist ein [Django](https://www.djangoproject.com/)-Projekt ohne Datenbank. Der Befehl `build_site` rendert jede Seite einmal in eine Datei, und GitHub Actions veröffentlicht das Ergebnis auf GitHub Pages: bei jedem Push, bei jedem neuen Stern und einmal täglich. Feuer, Uhren, Katze und die leise Musik in den Häusern sind echte Aufnahmen, Wind, Spieluhr und kleine Geräusche entstehen live mit der Web Audio API. Alle Bilder sind SVG oder Canvas. JavaScript-Bibliotheken werden nicht gebraucht.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -57,4 +57,4 @@ A small snowy village in the browser for anyone who is home alone and could do w
 
 Die Geschichten werden von zwei Computerstimmen vorgelesen. Ihre Aufnahmen liegen in `dorf/static/dorf/voice/`, die Anfangszeiten der Absätze in `dorf/content/<sprache>/narration.json`. Wer einen Text ändert, muss ihn neu einlesen; ein Test erinnert daran. Eingelesen wurden sie mit [Supertonic 3](https://github.com/supertone-inc/supertonic) von Supertone (Modell unter OpenRAIL-M) über [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
 
-Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`. Die Aufnahmen von Feuer und Katze haben ihre Urheber der Allgemeinheit geschenkt (CC0), die Quellen stehen in [`dorf/static/dorf/snd/CREDITS.md`](dorf/static/dorf/snd/CREDITS.md).
+Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`. Die Musik und die Aufnahmen in den Häusern haben ihre Urheber der Allgemeinheit geschenkt (CC0), die Quellen stehen in [`dorf/static/dorf/snd/CREDITS.md`](dorf/static/dorf/snd/CREDITS.md).

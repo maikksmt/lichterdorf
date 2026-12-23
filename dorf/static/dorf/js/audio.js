@@ -1,6 +1,6 @@
-// Wind, kettle, clock, music box and small noises are made here, live, with the
-// Web Audio API. The fire and the cat are real recordings (see snd/CREDITS.md):
-// nothing calculated purrs like a cat.
+// The wind, the music box and small noises are made here, live, with the Web
+// Audio API. Fires, clocks, the cat, the pot and the quiet music are real
+// recordings (see snd/CREDITS.md): nothing calculated purrs like a cat.
 
 let context = null;
 let master = null; // calculated sounds
@@ -132,8 +132,9 @@ function tape(name) {
 }
 
 /** Plays a recording round and round. Each file goes on for a second after its
-    loop, so that the seam lies away from the silence MP3 adds at both ends. */
-const loopOf = (name, seconds) => async (output) => {
+    loop, so that the seam lies away from the silence MP3 adds at both ends.
+    Music begins at its beginning, everything else somewhere. */
+const loopOf = (name, seconds, music = false) => async (output) => {
   const buffer = await tape(name);
   if (!buffer) return;
   const source = context.createBufferSource();
@@ -142,7 +143,7 @@ const loopOf = (name, seconds) => async (output) => {
   source.loopStart = 0.5;
   source.loopEnd = 0.5 + seconds;
   source.connect(output);
-  source.start(0, 0.5 + Math.random() * (seconds - 1));
+  source.start(0, music ? 0.5 : 0.5 + Math.random() * (seconds - 1));
 };
 
 const MEWS = ["miau-1", "miau-2", "miau-3", "miau-4"];
@@ -154,6 +155,13 @@ const recipes = {
   fire: loopOf("kaminfeuer", 32),
   purr: loopOf("schnurren", 8.192630385),
   doze: loopOf("doesen", 5.533628118),
+  clock: loopOf("standuhr", 4.1651875),
+  clockwork: loopOf("uhrwerk", 4.0775),
+  kettle: loopOf("kochtopf", 4.61034375),
+  piano: loopOf("klavier", 129.22, true),
+  guitar: loopOf("gitarre", 103.27, true),
+  parlour: loopOf("stubenmusik", 96, true),
+  bakery: loopOf("backmusik", 198.14, true),
   wind(output) {
     const body = filter("bandpass", 560, 1.3);
     const level = gain(1.1);
@@ -165,40 +173,26 @@ const recipes = {
     noise().connect(filter("bandpass", 1150, 14)).connect(whistle).connect(output);
     wobble(whistle.gain, 0.05, 0.09);
   },
-  clock(output) {
-    let tock = false;
-    setInterval(() => {
-      if (output.gain.value < 0.01) return;
-      tock = !tock;
-      burst(output, { frequency: tock ? 1500 : 2100, q: 9, length: 0.05, volume: 3 });
-      burst(output, { frequency: 420, q: 3, length: 0.06, volume: 0.9 });
-    }, 1000);
-  },
-  kettle(output) {
-    const level = gain(0.4);
-    noise().connect(filter("bandpass", 640, 1.2)).connect(level).connect(output);
-    wobble(level.gain, 7.3, 0.12);
-    wobble(level.gain, 0.13, 0.14);
-    const bubble = () => {
+  /** Somebody writes a few words, thinks, and writes on. */
+  async pen(output) {
+    const buffer = await tape("feder");
+    if (!buffer) return;
+    const write = (words) => {
       if (output.gain.value > 0.01) {
-        const now = context.currentTime;
-        const oscillator = context.createOscillator();
-        const from = 260 + Math.random() * 380;
-        oscillator.frequency.setValueAtTime(from, now);
-        oscillator.frequency.exponentialRampToValueAtTime(from * 1.9, now + 0.05);
-        const shape = gain(0.16);
-        shape.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-        oscillator.connect(shape).connect(output);
-        oscillator.start(now);
-        oscillator.stop(now + 0.07);
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.playbackRate.value = 0.88 + Math.random() * 0.2;
+        source.connect(output);
+        source.start();
       }
-      setTimeout(bubble, 40 + Math.random() * 260);
+      if (words > 1) setTimeout(write, 1500 + Math.random() * 500, words - 1);
+      else setTimeout(write, 6000 + Math.random() * 11000, 1 + Math.floor(Math.random() * 3));
     };
-    bubble();
+    setTimeout(write, 2500, 2);
   },
 };
 
-const recordings = new Set(["fire", "purr", "doze"]);
+const calculated = new Set(["wind"]);
 const running = new Map();
 
 export const audio = {
@@ -238,7 +232,7 @@ export const audio = {
       running.set(name, entry);
       whenReady(() => {
         entry.output = gain(0);
-        entry.output.connect(recordings.has(name) ? recorded : master);
+        entry.output.connect(calculated.has(name) ? master : recorded);
         recipes[name](entry.output);
         entry.output.gain.setTargetAtTime(entry.volume, context.currentTime, entry.fade);
       });

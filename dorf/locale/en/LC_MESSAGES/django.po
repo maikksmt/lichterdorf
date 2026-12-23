@@ -237,8 +237,8 @@ msgstr "About the village"
 msgid "Lichterdorf ist ein Weihnachtsgeschenk an alle, die gerade allein zu Hause sitzen und etwas Warmes brauchen. Man kann hier nichts gewinnen, nichts verpassen und nichts falsch machen."
 msgstr "Lichterdorf, the village of lights, is a Christmas present for everyone who is home alone right now and could do with something warm. There is nothing to win here, nothing to miss and nothing to get wrong."
 
-msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Geschichten, Briefe und die meisten Klänge hat Claude dafür gemacht. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
-msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, stories, letters and most of the sounds. The people in the village are made up. The lights on the hill are not."
+msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Geschichten und Briefe hat Claude dafür gemacht. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
+msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, stories and letters. The people in the village are made up. The lights on the hill are not."
 
 msgid "Datenschutz"
 msgstr "Privacy"
@@ -621,8 +621,8 @@ msgstr "The fox stops for a moment, nodding. It has things to do."
 msgid "Ein verschneites Dorf für stille Abende."
 msgstr "A snowy village for quiet evenings."
 
-msgid "Das Kaminfeuer und die Katze sind echt. Die Aufnahmen haben ihre Urheber der Allgemeinheit geschenkt (CC0): Das Feuer kommt von SoundCollectah, sagetyrtle, kingsrow, Everard und Vurca (freesound.org, zusammengestellt in ESC-10 von Karol J. Piczak, CC BY 3.0), die Katze von Kerzoven (opengameart.org). Für das Dorf wurden sie geschnitten, entrauscht und gemischt."
-msgstr "The fire and the cat are real. The people who recorded them gave the recordings to everyone (CC0): the fire comes from SoundCollectah, sagetyrtle, kingsrow, Everard and Vurca (freesound.org, collected in ESC-10 by Karol J. Piczak, CC BY 3.0), the cat from Kerzoven (opengameart.org). They were cut, cleaned and mixed for the village."
+msgid "Kaminfeuer, Katze, Uhren, Kochtopf und Stift sind echt, und auch die leise Musik in den Häusern haben Menschen gemacht. Alle haben ihre Aufnahmen der Allgemeinheit geschenkt (CC0): Das Feuer kommt von SoundCollectah, sagetyrtle, kingsrow, Everard und Vurca (freesound.org, zusammengestellt in ESC-10 von Karol J. Piczak, CC BY 3.0), die Uhren von cynical und AngryAdam (freesound.org), die Katze von Kerzoven, der Topf von TinyWorlds, der Stift von NachtmahrTV und AntumDeluge, das Klavier in der Sternwarte von Yoiyami, die Gitarre im Puzzlezimmer von ShggothSlave, die Musik in Poststube und Backstube von Zane Little Music (alle opengameart.org). Für das Dorf wurde alles geschnitten und gemischt."
+msgstr "The fire, cat, clocks, pot and pencil are real, and the quiet music in the houses was made by people too. They all gave their recordings to everyone (CC0): the fire comes from SoundCollectah, sagetyrtle, kingsrow, Everard and Vurca (freesound.org, collected in ESC-10 by Karol J. Piczak, CC BY 3.0), the clocks from cynical and AngryAdam (freesound.org), the cat from Kerzoven, the pot from TinyWorlds, the pencil from NachtmahrTV and AntumDeluge, the piano in the observatory from Yoiyami, the guitar in the puzzle room from ShggothSlave, the music in the post office and the bakery from Zane Little Music (all opengameart.org). Everything was cut and mixed for the village."
 
 msgid "Durch das Dorf gehen"
 msgstr "Walk through the village"

@@ -9,7 +9,8 @@ const make = (name, attributes, parent) => {
   return node;
 };
 const sky = $("#sky");
-const pentatonic = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93];
+// In G, like the piano that plays in here.
+const pentatonic = [71, 74, 76, 79, 81, 83, 86, 88, 91, 93];
 
 for (let i = 0; i < 620; i++) {
   make("circle", { cx: random(-600, 1600).toFixed(0), cy: random(-500, 1100).toFixed(0), r: random(0.5, 1.7).toFixed(1), opacity: random(0.2, 0.65).toFixed(2) }, $("#dust"));

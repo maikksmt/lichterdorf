@@ -166,7 +166,7 @@ $("#log").addEventListener("click", () => {
 
 // ---- sounds ---------------------------------------------------------------
 const sliders = $$("[data-sound]");
-const loudness = { fire: 1.5, wind: 0.7, kettle: 1, clock: 0.6, purr: 1 };
+const loudness = { fire: 1.5, wind: 0.7, kettle: 1.6, clock: 0.7, purr: 1 };
 const source = { purr: "doze" }; // the cat by the fire is half asleep
 function mix() {
   for (const slider of sliders) {

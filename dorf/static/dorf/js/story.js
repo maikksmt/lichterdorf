@@ -55,8 +55,9 @@ function startingPoint() {
 
 function show() {
   button.textContent = text(reading ? "stop" : narrator.src ? "resume" : "read");
-  // The fire steps back while somebody is reading.
-  audio.ambience("fire", reading ? 0.2 : 0.6, 1);
+  // Fire and clock step back while somebody is reading.
+  audio.ambience("fire", reading ? 0.17 : 0.5, 1);
+  audio.ambience("clock", reading ? 0 : 0.22, 1);
   if (!reading) mark(-1);
 }
 

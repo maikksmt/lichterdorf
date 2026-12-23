@@ -189,7 +189,8 @@ const store = () =>
   memory.set("puzzle", { id, count, seed, placed: pieces.filter((piece) => piece.home).map((piece) => piece.index) });
 
 function finish() {
-  [72, 76, 79, 84].forEach((note, i) => audio.pluck(note, { volume: 0.22, when: i * 0.16 }));
+  // B major, like the guitar in the background.
+  [71, 75, 78, 83].forEach((note, i) => audio.pluck(note, { volume: 0.22, when: i * 0.16 }));
   const start = performance.now();
   const melt = (now) => { // the seams fade away
     glow = clamp((now - start) / 1500, 0, 1);
