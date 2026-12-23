@@ -1,0 +1,22 @@
+{% extends "dorf/room.html" %}{% load i18n %}
+{% block theme %}#d7e8dc{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<div class="bench">
+<div class="board"><canvas id="cookie" role="img" aria-label="{% translate "Dein Plätzchen auf dem Backbrett" %}"></canvas></div>
+<div class="kit">
+<fieldset><legend>{% translate "Ausstechform" %}</legend><div class="tools" id="shapes">
+<button type="button" data-shape="star" aria-label="{% translate "Stern" %}"></button><button type="button" data-shape="heart" aria-label="{% translate "Herz" %}"></button><button type="button" data-shape="moon" aria-label="{% translate "Mond" %}"></button><button type="button" data-shape="tree" aria-label="{% translate "Tannenbaum" %}"></button><button type="button" data-shape="man" aria-label="{% translate "Lebkuchenmännchen" %}"></button><button type="button" data-shape="house" aria-label="{% translate "Häuschen" %}"></button>
+</div></fieldset>
+<fieldset><legend>{% translate "Farbe" %}</legend><div class="tools" id="colours">
+<button type="button" data-colour="#fffaf2" aria-label="{% translate "Weiß" %}"></button><button type="button" data-colour="#f2a7b5" aria-label="{% translate "Rosa" %}"></button><button type="button" data-colour="#c93f4c" aria-label="{% translate "Rot" %}"></button><button type="button" data-colour="#f3c846" aria-label="{% translate "Gelb" %}"></button><button type="button" data-colour="#5f9e6e" aria-label="{% translate "Grün" %}"></button><button type="button" data-colour="#6fb3cf" aria-label="{% translate "Hellblau" %}"></button><button type="button" data-colour="#5b3526" aria-label="{% translate "Schokolade" %}"></button>
+</div></fieldset>
+<fieldset><legend>{% translate "Verzieren mit" %}</legend><div class="tools" id="tips">
+<button type="button" class="quiet" data-tip="line">{% translate "Spritztüte" %}</button><button type="button" class="quiet" data-tip="fine">{% translate "Feine Linie" %}</button><button type="button" class="quiet" data-tip="sprinkle">{% translate "Streusel" %}</button><button type="button" class="quiet" data-tip="pearl">{% translate "Perlen" %}</button><button type="button" class="quiet" id="glaze">{% translate "Ganz überziehen" %}</button>
+</div></fieldset>
+<div class="tools"><button type="button" id="keep">{% translate "Aufs Blech legen" %}</button><button type="button" class="quiet" id="undo">{% translate "Zurück" %}</button><button type="button" class="quiet" id="save">{% translate "Als Bild speichern" %}</button></div>
+<p id="caption" role="status"></p>
+</div>
+</div>
+<section class="tray"><h2>{% translate "Dein Blech" %}</h2><ul id="tray"></ul></section>
+{% endblock %}

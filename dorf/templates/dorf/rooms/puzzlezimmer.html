@@ -1,0 +1,13 @@
+{% extends "dorf/room.html" %}{% load i18n static %}
+{% block theme %}#5a4a80{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<div class="options">
+<div class="tools" id="pictures">
+<button type="button" data-picture="{% static "dorf/img/fuchs.svg" %}" data-id="fuchs"><img src="{% static "dorf/img/fuchs.svg" %}" alt="{% translate "Fuchs mit Schal" %}" width="96" height="72"></button><button type="button" data-picture="{% static "dorf/img/leuchtturm.svg" %}" data-id="leuchtturm"><img src="{% static "dorf/img/leuchtturm.svg" %}" alt="{% translate "Leuchtturm unter Polarlicht" %}" width="96" height="72"></button><button type="button" data-picture="{% static "dorf/img/zug.svg" %}" data-id="zug"><img src="{% static "dorf/img/zug.svg" %}" alt="{% translate "Zug über die Brücke" %}" width="96" height="72"></button><button type="button" data-picture="{% static "dorf/img/dorf.jpg" %}" data-id="dorf"><img src="{% static "dorf/img/dorf.jpg" %}" alt="{% translate "Das Lichterdorf" %}" width="96" height="72"></button>
+</div>
+<div class="tools" id="counts" role="group" aria-label="{% translate "Anzahl der Teile" %}"><button type="button" class="quiet" data-count="12">12</button><button type="button" class="quiet" data-count="24">24</button><button type="button" class="quiet" data-count="48">48</button><button type="button" class="quiet" data-count="108">108</button><button type="button" class="quiet" id="tidy">{% translate "Teile ordnen" %}</button></div>
+</div>
+<p id="caption" role="status"></p>
+<div class="felt"><canvas id="table" role="img" aria-label="{% translate "Puzzletisch" %}"></canvas></div>
+{% endblock %}

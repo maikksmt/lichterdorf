@@ -1,0 +1,35 @@
+{% extends "dorf/room.html" %}{% load i18n %}
+{% block theme %}#3a2234{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<div class="stage hearth">
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 0h1200v600H0z" fill="#5a3348"/><path d="M0 0h1200v600H0z" fill="url(#paper)"/>
+<defs><pattern id="paper" width="80" height="96" patternUnits="userSpaceOnUse"><path d="M40 14q12 14 0 30-12-16 0-30zM40 44v22M40 54q12 0 14-10-12 0-14 10zM40 60q-12 0-14-10 12 0 14 10zM0 62q12 14 0 30-12-16 0-30zM80 62q12 14 0 30-12-16 0-30z" fill="#6d4156" stroke="#6d4156" stroke-width="2"/></pattern>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b4a"/><stop offset="1" stop-color="#6b5688"/></linearGradient></defs>
+<path d="M0 520h1200v80H0z" fill="#6b4240"/><path d="M0 520h1200v10H0z" fill="#8a5a45"/><path d="M0 556h1200M150 530v26M420 556v44M800 556v44M1040 530v26" stroke="#54323a" stroke-width="3"/>
+<g><path d="M60 110h220v270H60z" fill="#8a5a45"/><path d="M74 124h192v242H74z" fill="url(#dusk)"/><path d="M74 320q60-40 110-14t82-10v70H74z" fill="#c3c0e2"/><path d="m108 326 20-46 20 46zM200 312l16-40 18 40z" fill="#3f6d73"/><circle cx="226" cy="168" r="17" fill="#fff3d6"/><path d="M164 124h12v242h-12zM74 236h192v12H74z" fill="#8a5a45"/><path d="M74 366q14-20 40-16 30-14 50 6 30-16 50-2 34-12 52 12z" fill="#fff"/><path d="M48 378h244v16H48z" fill="#a87455"/>
+<path d="M40 96q30 130-6 290h54q34-130 0-276zM300 96q-30 130 6 290h-54q-34-130 0-276z" fill="#b8434d"/><path d="M40 96q30 130-6 290h20q30-150 4-284zM300 96q-30 130 6 290h-20q-30-150-4-284z" fill="#8f3547"/><path d="M26 88h290v10H26z" fill="#d8b46a"/></g>
+<path d="M330 150h540v44H330z" fill="#8a5a45"/><path d="M330 150h540v12H330z" fill="#a87455"/>
+<path d="M360 194h480v350H360z" fill="#9088a8"/>
+<g fill="#7d7598"><path d="M366 200h82v40h-82zM540 200h96v36h-96zM738 204h96v40h-96zM366 330h56v44h-56zM778 300h56v52h-56zM366 456h62v40h-62zM780 430h54v50h-54z"/></g><g fill="#a39bba"><path d="M454 200h80v38h-80zM642 200h90v38h-90zM366 246h60v78h-60zM774 250h60v44h-60zM366 380h58v70h-58zM776 358h58v66h-58zM366 502h70v42h-70zM774 486h60v58h-60z"/></g>
+<path d="M440 544V372q0-112 160-112t160 112v172z" fill="#4e4763"/><path id="box" d="M456 544V376q0-98 144-98t144 98v168z" fill="#1f1524"/>
+<path d="M340 544h520v24H340z" fill="#a39bba"/><path d="M340 560h520v8H340z" fill="#7d7598"/>
+<g><path d="M372 150v-34h26v34z" fill="#d8b46a"/><path d="M380 92h10v24h-10z" fill="#fdf3e4"/><path class="flame" d="M385 68q10 14 0 24-10-10 0-24z" fill="#ffdf94"/><path d="M800 150v-40h30v40z" fill="#3f7482"/><path d="M815 110V70M815 92l-18-18M815 88l20-20M815 78l-10-20" stroke="#3f6d73" stroke-width="5" stroke-linecap="round"/><g fill="#d9536a"><circle cx="797" cy="74" r="6"/><circle cx="835" cy="68" r="6"/><circle cx="805" cy="58" r="6"/><circle cx="815" cy="68" r="6"/></g>
+<path d="M570 150V92q0-30 30-30t30 30v58z" fill="#7a3f5b"/><circle cx="600" cy="98" r="22" fill="#fdf3e4"/><path id="hands" d="M600 98V84M600 98l9 6" stroke="#2c2749" stroke-width="3" stroke-linecap="round"/><path d="M584 128h32v14h-32z" fill="#5a2c46"/>
+<path d="M452 150v-44h12v44zM466 150v-52h16v52zM484 150v-38h10v38zM497 150l10-46 13 3-10 43z" fill="#4f8a8b"/><path d="M466 108h16v7h-16z" fill="#d8b46a"/></g>
+<g><path d="M930 548V360q0-60 60-60h110q56 0 56 60v188z" fill="#3f6d73"/><path d="M930 548V360q0-60 60-60h24q-44 12-44 70v178z" fill="#2f5560"/><path d="M904 470q0-34 32-34t32 34v80h-64zM1112 470q0-34 32-34t32 34v80h-64z" fill="#4f8a8b"/><path d="M962 462h156v50H962z" fill="#4f8a8b"/><path d="M1010 330q40 36 100 20l24 130q-50 14-70-8-30-60-54-142z" fill="#d98a86"/><path d="M1022 362l90 14M1036 400l86 16M1050 440l80 16" stroke="#f4d3c6" stroke-width="6"/><path d="M920 548h14v22h-14zM1148 548h14v22h-14z" fill="#54323a"/></g>
+<ellipse cx="600" cy="588" rx="330" ry="30" fill="#b8434d"/><ellipse cx="600" cy="588" rx="290" ry="22" fill="none" stroke="#f4d3c6" stroke-width="5" stroke-dasharray="16 10"/>
+</svg>
+<canvas aria-hidden="true"></canvas><div class="warmth"></div>
+</div>
+<p id="caption" role="status"></p>
+<div class="tools"><button type="button" id="log">{% translate "Holz nachlegen" %}</button><button type="button" class="quiet" id="focus">{% translate "Nur noch das Feuer" %}</button></div>
+<div class="mixer">
+<label>{% translate "Kaminfeuer" %}<input type="range" data-sound="fire" min="0" max="100" value="60"></label>
+<label>{% translate "Schneesturm draußen" %}<input type="range" data-sound="wind" min="0" max="100" value="22"></label>
+<label>{% translate "Teekessel" %}<input type="range" data-sound="kettle" min="0" max="100" value="0"></label>
+<label>{% translate "Standuhr" %}<input type="range" data-sound="clock" min="0" max="100" value="0"></label>
+<label>{% translate "Schnurrende Katze" %}<input type="range" data-sound="purr" min="0" max="100" value="0"></label>
+</div>
+{% endblock %}

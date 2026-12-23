@@ -1,0 +1,18 @@
+{% extends "dorf/room.html" %}{% load i18n %}
+{% block theme %}#1f5560{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<div class="tools" id="songs">
+<button type="button" class="quiet" data-song="silent">{% translate "Stille Nacht" %}</button><button type="button" class="quiet" data-song="tree">{% translate "O Tannenbaum" %}</button><button type="button" class="quiet" data-song="bells">{% translate "Jingle Bells" %}</button><button type="button" class="quiet" data-song="twinkle">{% translate "Morgen kommt der Weihnachtsmann" %}</button><button type="button" class="quiet" data-song="joy">{% translate "Freude, schöner Götterfunken" %}</button><button type="button" class="quiet" data-song="lullaby">{% translate "Guten Abend, gut’ Nacht" %}</button><button type="button" class="quiet" data-song="blank">{% translate "Leerer Streifen" %}</button>
+</div>
+<div class="machine">
+<div class="strip"><canvas id="paper" role="img" aria-label="{% translate "Papierstreifen mit Löchern. Von links nach rechts läuft die Zeit, oben sind die hohen Töne." %}"></canvas></div>
+<div class="gear">
+<svg id="crank" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="86" fill="#c9a765"/><circle r="74" fill="#efd391"/><circle r="74" fill="none" stroke="#c9a765" stroke-width="5" stroke-dasharray="9 7"/><g id="arm"><path d="M-11-11H62v22H-11z" fill="#7a3f5b"/><circle r="19" fill="#7a3f5b"/><circle r="8" fill="#efd391"/><circle cx="60" r="24" fill="#b8434d"/><circle cx="54" cy="-7" r="7" fill="#d9707a"/></g></svg>
+<button type="button" id="play">{% translate "Kurbel drehen" %}</button>
+</div>
+</div>
+<p id="caption" role="status"></p>
+<div class="tools below"><label>{% translate "Tempo" %}<input type="range" id="tempo" min="2" max="9" step="0.1" value="4"></label><button type="button" class="quiet" id="share">{% translate "Melodie verschicken" %}</button></div>
+<p class="hint">{% translate "Tippe auf den Streifen, um ein Loch zu stanzen oder zu schließen. Zieh ihn zur Seite, um weiterzublättern. Die Kurbel kannst du auch selbst drehen." %}</p>
+{% endblock %}

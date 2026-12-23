@@ -1,0 +1,18 @@
+{% load i18n static %}<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verlaufen · Lichterdorf</title>
+<link rel="icon" href="{% static "dorf/img/icon.svg" %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static "dorf/css/dorf.css" %}">
+</head>
+<body class="plain">
+<main>
+<h1>Hier ist nur Schnee.</h1>
+<p>Diesen Weg gibt es im Dorf nicht. Zum Glück sieht man die Lichter von überall.</p>
+<p lang="en">This path does not exist. Luckily you can see the lights from everywhere.</p>
+<p><a href="{% url "doorstep" %}">Zurück ins Dorf · Back to the village</a></p>
+</main>
+</body>
+</html>

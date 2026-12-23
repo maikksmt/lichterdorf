@@ -1,0 +1,17 @@
+{% extends "dorf/base.html" %}{% load static i18n %}
+{% block title %}{% translate "Über das Dorf" %} · Lichterdorf{% endblock %}
+{% block body_attributes %}class="about"{% endblock %}
+{% block main %}
+<article class="prose">
+<h1>{% translate "Über das Dorf" %}</h1>
+<p>{% translate "Lichterdorf ist ein Weihnachtsgeschenk an alle, die gerade allein zu Hause sitzen und etwas Warmes brauchen. Man kann hier nichts gewinnen, nichts verpassen und nichts falsch machen." %}</p>
+<p>{% translate "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Klänge, Geschichten und Briefe hat Claude dafür gemacht. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht." %}</p>
+<h2>{% translate "Datenschutz" %}</h2>
+<p>{% translate "Es gibt kein Konto, keine Cookies, keine Werbung und keine Statistik. Was du hier tust, bleibt im Speicher deines Browsers: welche Häuser du besucht hast, dein Plätzchenblech, deine Briefe in der Schublade, dein Sternbild und der Name der Katze. Niemand sonst kann das sehen. Auf der Dorfseite kannst du alles löschen." %}</p>
+<p>{% translate "Die Seite liegt auf den Servern von GitHub (GitHub Pages). Wie bei jedem Webseitenaufruf erfährt GitHub dabei deine IP-Adresse und speichert sie aus Sicherheitsgründen. Schriften und alles andere kommen von derselben Adresse, es werden keine weiteren Dienste eingebunden." %} <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">{% translate "Datenschutzerklärung von GitHub" %}</a></p>
+<p>{% translate "Beim Vorlesen in der Lesestube spricht die Stimme deines Geräts. Manche Browser lassen sie von einem Online-Dienst erzeugen. Welche Stimme verwendet wird, legst du in deinem Browser oder Betriebssystem fest." %}</p>
+<h2>{% translate "Lieder und Schriften" %}</h2>
+<p>{% translate "Die Melodien in der Spieluhrwerkstatt sind alte, gemeinfreie Lieder. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License." %}</p>
+<p><a class="button" href="{% url "village" %}">{% translate "Zurück ins Dorf" %}</a></p>
+</article>
+{% endblock %}

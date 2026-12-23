@@ -1,0 +1,38 @@
+{% extends "dorf/room.html" %}{% load i18n %}
+{% block theme %}#8f4a5f{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<div class="stage sofa">
+<svg id="cat" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{% translate "Eine graue Katze mit weißem Kragen liegt auf einem Kissen." %}">
+<defs><pattern id="dots" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M14 20q6-10 12 0-6 10-12 0zM49 55q6-10 12 0-6 10-12 0z" fill="#b8657a"/></pattern>
+<linearGradient id="fur" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8ca8"/><stop offset="1" stop-color="#625e80"/></linearGradient>
+<linearGradient id="eve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26325a"/><stop offset="1" stop-color="#a5668a"/></linearGradient></defs>
+<path d="M0 0h1000v560H0z" fill="#a9566d"/><path d="M0 0h1000v560H0z" fill="url(#dots)"/>
+<path d="M330 20h340v250H330z" fill="#f4e4dd"/><path d="M346 36h308v218H346z" fill="url(#eve)"/><path d="M346 210q80-40 160-12t148-10v66H346z" fill="#c9c4e6"/><circle cx="596" cy="86" r="22" fill="#fff3d6"/><path d="M430 208v-24l18-15 18 15v26zM520 200v-18l14-12 14 12v20z" fill="#4e4678"/><path d="M443 190h10v10h-10zM529 186h9v9h-9z" fill="#ffdf94"/><path d="M494 36h12v218h-12zM346 134h308v11H346z" fill="#f4e4dd"/><path d="M312 262h376v16H312z" fill="#fff6ef"/>
+<path d="M690 262v-34h44v34z" fill="#3f7482"/><path d="M712 228q-4-60-30-76M712 228q4-50 34-64M712 228v-86" stroke="#4d8069" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M0 470h1000v90H0z" fill="#54263f"/>
+<ellipse cx="510" cy="520" rx="370" ry="32" fill="#321327" opacity=".6"/>
+<path d="M150 470q-14-72 70-78 280-22 570 0 84 8 66 80-10 56-80 56-290 14-560 0-60-4-66-58z" fill="#3f7482"/><path d="M150 470q-14-72 70-78 280-22 570 0 60 6 66 44-350 40-706 34z" fill="#5796a0"/><path d="M172 462q330 14 664-26" stroke="#d6eaea" stroke-width="4" stroke-dasharray="12 9" fill="none"/>
+<g id="tail"><path d="M748 420q104 10 96-66-4-40-40-38" stroke="#625e80" stroke-width="36" fill="none" stroke-linecap="round"/><path d="M826 320q-10-6-20-4" stroke="#e9e6f5" stroke-width="34" fill="none" stroke-linecap="round"/></g>
+<g id="body"><path d="M330 440q-14-150 130-178 200-34 296 54 60 64 26 124-20 20-60 20H380q-46 0-50-20z" fill="url(#fur)"/><path d="M600 268q20 30 8 62M650 280q22 32 12 66M700 304q18 28 12 58" stroke="#4f4b6e" stroke-width="11" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M652 460q-20-94 66-96 74 6 68 74-4 22-40 22z" fill="#77738f"/></g>
+<path id="belly" d="M420 440q90-44 230 4v18H420z" fill="#e9e6f5"/>
+<g id="paws"><path d="M640 464q0-26 30-26h64q22 0 22 14 0 12-22 12z" fill="#e9e6f5"/><path id="paw" d="M296 462q-4-28 30-30l110-6q26 2 24 20-4 18-30 18z" fill="#e9e6f5"/><path d="M316 446v14M334 446v14" stroke="#a9a4c4" stroke-width="4" stroke-linecap="round"/></g>
+<g id="head"><path d="M250 300q90 130 200 40l20 60q-110 80-210 10z" fill="#e9e6f5"/>
+<g id="earL"><path d="M234 236q-16-90 0-116 40 14 78 60z" fill="#625e80"/><path d="M246 212q-8-46-2-66 22 14 44 40z" fill="#d98a96"/></g>
+<g id="earR"><path d="M372 172q34-54 66-62 12 18 8 44l-14 4 12 16q-2 30-16 60z" fill="#77738f"/><path d="M392 182q20-32 38-42 4 10 2 20l-14 4 8 14q-2 16-8 30z" fill="#e6a0a8"/></g>
+<path d="M216 268q-2-104 118-108 122 4 118 108-6 100-118 102-112-2-118-102z" fill="url(#fur)"/>
+<path d="M318 166l8 36M342 166l-6 36M296 172l14 30M364 172l-14 30" stroke="#4f4b6e" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+<path d="M334 262q-14 26-46 34-10 40 46 66 56-26 46-66-32-8-46-34z" fill="#e9e6f5"/>
+<g id="eyes"><g class="open"><path d="M252 256q26-32 54 0-26 28-54 0zM364 256q26-32 54 0-26 28-54 0z" fill="#e9d26a"/><g id="pupils"><ellipse cx="280" cy="256" rx="9" ry="14" fill="#241f3d"/><ellipse cx="391" cy="256" rx="9" ry="14" fill="#241f3d"/><circle cx="284" cy="250" r="3.500" fill="#fff"/><circle cx="395" cy="250" r="3.500" fill="#fff"/></g><path class="lids" d="M246 258q30-44 66 0-32-20-66 0zM358 258q30-44 66 0-32-20-66 0z" fill="#625e80"/></g>
+<path class="shut" d="M254 256q26 20 52 0M366 256q26 20 52 0" stroke="#241f3d" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<path d="M322 296h24q2 6-12 15-14-9-12-15z" fill="#d9798a"/><path d="M334 310v8q-10 16-26 8M334 318q10 16 26 8" stroke="#3a3558" stroke-width="4.500" fill="none" stroke-linecap="round"/>
+<path d="M280 312l-70-10M280 322l-68 10M388 312l70-10M388 322l68 10" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/></g>
+<g id="yarn" transform="translate(890 500)"><g><circle r="30" fill="#e9b949"/><path d="M-26-12q28-16 50 10M-29 4q26-22 54 12M-18 22q8-34 38-40M-4 29q0-30 28-36" stroke="#c08c2e" stroke-width="4" fill="none"/></g></g>
+<g id="zzz" fill="#fff3d6" font-size="44"><text x="440" y="170">z</text><text x="476" y="130" font-size="34">z</text><text x="504" y="98" font-size="26">z</text></g>
+</svg><div id="hearts" aria-hidden="true"></div>
+</div>
+<p id="caption" role="status"></p>
+<div class="tools"><button type="button" id="stroke">{% translate "Kraulen" %}</button><button type="button" class="quiet" id="roll">{% translate "Wollknäuel rollen" %}</button>
+<form id="naming"><label for="name">{% translate "Die Katze hat schon drei Namen. Bei dir heißt sie:" %}</label><input type="text" id="name" maxlength="24" autocomplete="off"><button class="quiet">{% translate "So heißt sie" %}</button></form></div>
+{% endblock %}

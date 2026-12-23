@@ -1,0 +1,598 @@
+# English texts of Lichterdorf. The German sentences in the code are the keys.
+msgid ""
+msgstr ""
+"Project-Id-Version: Lichterdorf\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sternwarte"
+msgstr "Observatory"
+
+msgid "Bei Ilse, die nachts wach ist"
+msgstr "With Ilse, who is awake at night"
+
+msgid "Verbinde Sterne zu Bildern und zeichne dein eigenes an den Himmel."
+msgstr "Join stars into pictures and draw one of your own on the sky."
+
+msgid "Tippe zwei Sterne nacheinander an, um sie zu verbinden."
+msgstr "Tap two stars, one after the other, to join them."
+
+msgid "Hier verläuft keine Linie. Der Himmel hat Geduld."
+msgstr "There is no line here. The sky has patience."
+
+#, python-brace-format
+msgid "Noch {n} Linien."
+msgstr "{n} lines to go."
+
+msgid "Noch eine Linie."
+msgstr "One more line."
+
+msgid "Da ist es ja."
+msgstr "There it is."
+
+msgid "Dieser Himmel gehört dir. Verbinde, was zusammengehört."
+msgstr "This sky is yours. Join whatever belongs together."
+
+#, python-brace-format
+msgid "„{name}“ steht jetzt über dem Dorf."
+msgstr "“{name}” now hangs above the village."
+
+msgid "Verbinde erst ein paar Sterne."
+msgstr "Join a few stars first."
+
+msgid "Ohne Namen"
+msgstr "Unnamed"
+
+#, python-brace-format
+msgid "Stern {n}"
+msgstr "Star {n}"
+
+msgid "Lesestube"
+msgstr "Reading Room"
+
+msgid "Bei Frau Amsel und ihren Büchern"
+msgstr "With Mrs Amsel and her books"
+
+msgid "Kurze Geschichten für den Ohrensessel, auch zum Vorlesenlassen."
+msgstr "Short stories for the armchair. You can have them read to you, too."
+
+msgid "Vorlesen"
+msgstr "Read aloud"
+
+msgid "Anhalten"
+msgstr "Stop"
+
+msgid "Katzenhaus"
+msgstr "Cat House"
+
+msgid "Bei der Katze, der das Haus gehört"
+msgstr "With the cat who owns the place"
+
+msgid "Kraule sie, bis sie schnurrt. Mehr verlangt hier niemand."
+msgstr "Stroke her until she purrs. Nobody here asks for more."
+
+msgid "Sie hat dich bemerkt und tut so, als wäre nichts."
+msgstr "She has noticed you and is pretending that nothing happened."
+
+#, python-brace-format
+msgid "{name} hat dich bemerkt und tut so, als wäre nichts."
+msgstr "{name} has noticed you and is pretending that nothing happened."
+
+msgid "Ein Ohr dreht sich zu dir."
+msgstr "One ear turns towards you."
+
+msgid "Sie schnurrt."
+msgstr "She is purring."
+
+msgid "Ein langsames Blinzeln. Das heißt: Ich mag dich."
+msgstr "A slow blink. That means: I like you."
+
+msgid "Eine Pfote legt sich auf deine Hand. Der Bauch ist privat."
+msgstr "A paw settles on your hand. The belly is private."
+
+msgid "Sie ist eingeschlafen. Du darfst trotzdem bleiben."
+msgstr "She has fallen asleep. You are welcome to stay."
+
+msgid "Das Wollknäuel hat angefangen."
+msgstr "The ball of yarn started it."
+
+#, python-brace-format
+msgid "{name}. Sie überlegt kurz. Sie ist einverstanden."
+msgstr "{name}. She thinks it over. She agrees."
+
+msgid "Kaminzimmer"
+msgstr "Fireside Room"
+
+msgid "Bei Jonte, der immer Holz hat"
+msgstr "With Jonte, who always has wood"
+
+msgid "Leg ein Scheit nach und misch dir die Geräusche des Abends."
+msgstr "Put another log on and mix the sounds of the evening."
+
+msgid "Die Glut wird leise. Ein Scheit wäre schön."
+msgstr "The embers are growing quiet. A log would be nice."
+
+msgid "Das Feuer brennt ruhig."
+msgstr "The fire is burning steadily."
+
+msgid "Jetzt wird es richtig warm."
+msgstr "Now it is getting properly warm."
+
+msgid "Mehr passt gerade nicht hinein."
+msgstr "There is no room for more just now."
+
+msgid "Backstube"
+msgstr "Bakery"
+
+msgid "Bei Bruno, der zu viel Teig macht"
+msgstr "With Bruno, who makes too much dough"
+
+msgid "Verziere Plätzchen mit Zuckerguss, Streuseln und Perlen."
+msgstr "Decorate biscuits with icing, sprinkles and pearls."
+
+msgid "Aufs Blech gelegt. Bruno nickt anerkennend."
+msgstr "On the tray it goes. Bruno nods in approval."
+
+msgid "Das Blech war voll. Bruno hat das älteste gegessen."
+msgstr "The tray was full. Bruno has eaten the oldest one."
+
+msgid "Dein Blech ist noch leer."
+msgstr "Your tray is still empty."
+
+#, python-brace-format
+msgid "Plätzchen {n}"
+msgstr "Biscuit {n}"
+
+msgid "Spieluhrwerkstatt"
+msgstr "Music Box Workshop"
+
+msgid "Bei Tilda, die alles repariert"
+msgstr "With Tilda, who repairs everything"
+
+msgid "Stanze eine Melodie in den Papierstreifen und dreh die Kurbel."
+msgstr "Punch a tune into the paper strip and turn the crank."
+
+msgid "Kurbel drehen"
+msgstr "Turn the crank"
+
+msgid "Der Link zu deiner Melodie ist kopiert."
+msgstr "The link to your tune has been copied."
+
+msgid "Dein Link:"
+msgstr "Your link:"
+
+msgid "Ein leerer Streifen. Tippe hinein, wo es klingen soll."
+msgstr "An empty strip. Tap wherever you want to hear something."
+
+msgid "Puzzlezimmer"
+msgstr "Puzzle Room"
+
+msgid "Bei den Zwillingen Mats und Mina"
+msgstr "With the twins, Mats and Mina"
+
+msgid "Setz ein Winterbild zusammen, mit so vielen Teilen, wie du magst."
+msgstr "Put a winter picture together, with as many pieces as you like."
+
+msgid "Zieh die Teile an ihren Platz. Sie rasten von selbst ein."
+msgstr "Drag the pieces to their places. They click in by themselves."
+
+#, python-brace-format
+msgid "Noch {n} Teile."
+msgstr "{n} pieces to go."
+
+msgid "Noch ein Teil. Lass dir Zeit damit."
+msgstr "One more piece. Take your time with it."
+
+msgid "Fertig. Mats und Mina klatschen leise."
+msgstr "Finished. Mats and Mina clap quietly."
+
+msgid "Poststube"
+msgstr "Post Office"
+
+msgid "Bei Herrn Pfennig, der nie eilt"
+msgstr "With Mr Pfennig, who never hurries"
+
+msgid "Lies einen Brief aus dem Dorf oder schreib dir etwas von der Seele."
+msgstr "Read a letter from the village, or write something off your chest."
+
+msgid "Verbrannt. Es ist jetzt nur noch Wärme."
+msgstr "Burnt. Now it is only warmth."
+
+msgid "Weg ist er. Der Wind kennt die Adresse."
+msgstr "Off it goes. The wind knows the address."
+
+msgid "Liegt in deiner Schublade, nur auf diesem Gerät."
+msgstr "It is in your drawer, on this device only."
+
+msgid "Der Bogen ist noch leer. Ein Wort genügt."
+msgstr "The sheet is still blank. One word is enough."
+
+msgid "Die Schublade ist leer."
+msgstr "The drawer is empty."
+
+msgid "Herausnehmen"
+msgstr "Take it out"
+
+msgid "Über das Dorf"
+msgstr "About the village"
+
+msgid "Lichterdorf ist ein Weihnachtsgeschenk an alle, die gerade allein zu Hause sitzen und etwas Warmes brauchen. Man kann hier nichts gewinnen, nichts verpassen und nichts falsch machen."
+msgstr "Lichterdorf, the village of lights, is a Christmas present for everyone who is home alone right now and could do with something warm. There is nothing to win here, nothing to miss and nothing to get wrong."
+
+msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Klänge, Geschichten und Briefe hat Claude dafür gemacht. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
+msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, sounds, stories and letters. The people in the village are made up. The lights on the hill are not."
+
+msgid "Datenschutz"
+msgstr "Privacy"
+
+msgid "Es gibt kein Konto, keine Cookies, keine Werbung und keine Statistik. Was du hier tust, bleibt im Speicher deines Browsers: welche Häuser du besucht hast, dein Plätzchenblech, deine Briefe in der Schublade, dein Sternbild und der Name der Katze. Niemand sonst kann das sehen. Auf der Dorfseite kannst du alles löschen."
+msgstr "There is no account, no cookies, no advertising and no statistics. What you do here stays in your browser’s storage: which houses you have visited, your tray of biscuits, the letters in your drawer, your constellation and the cat’s name. Nobody else can see any of it. You can delete everything on the village page."
+
+msgid "Die Seite liegt auf den Servern von GitHub (GitHub Pages). Wie bei jedem Webseitenaufruf erfährt GitHub dabei deine IP-Adresse und speichert sie aus Sicherheitsgründen. Schriften und alles andere kommen von derselben Adresse, es werden keine weiteren Dienste eingebunden."
+msgstr "The site is hosted on GitHub’s servers (GitHub Pages). As with any visit to a website, GitHub receives your IP address and stores it for security reasons. The fonts and everything else come from the same address, and no other services are involved."
+
+msgid "Datenschutzerklärung von GitHub"
+msgstr "GitHub’s privacy statement"
+
+msgid "Beim Vorlesen in der Lesestube spricht die Stimme deines Geräts. Manche Browser lassen sie von einem Online-Dienst erzeugen. Welche Stimme verwendet wird, legst du in deinem Browser oder Betriebssystem fest."
+msgstr "When a story is read aloud, you hear your own device’s voice. Some browsers have it generated by an online service. You choose which voice is used in your browser or operating system."
+
+msgid "Lieder und Schriften"
+msgstr "Songs and fonts"
+
+msgid "Die Melodien in der Spieluhrwerkstatt sind alte, gemeinfreie Lieder. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License."
+msgstr "The tunes in the music box workshop are old songs in the public domain. The fonts Berkshire Swash, Alegreya and Alegreya Sans are licensed under the SIL Open Font License."
+
+msgid "Zurück ins Dorf"
+msgstr "Back to the village"
+
+msgid "Ein verschneites Dorf für stille Abende. Acht Häuser, in denen etwas Gemütliches wartet."
+msgstr "A snowy village for quiet evenings. Eight houses, each with something cosy inside."
+
+msgid "Ein verschneites Dorf für stille Abende. Klopf an, wo du magst."
+msgstr "A snowy village for quiet evenings. Knock wherever you like."
+
+msgid "Zum Inhalt"
+msgstr "Skip to content"
+
+msgid "Ins Dorf"
+msgstr "Village"
+
+msgid "Einstellungen"
+msgstr "Settings"
+
+msgid "Ton"
+msgstr "Sound"
+
+#, python-format
+msgid "Nebenan: %(name)s"
+msgstr "Next door: %(name)s"
+
+msgid "Dein Plätzchen auf dem Backbrett"
+msgstr "Your biscuit on the baking board"
+
+msgid "Ausstechform"
+msgstr "Cutter"
+
+msgid "Stern"
+msgstr "Star"
+
+msgid "Herz"
+msgstr "Heart"
+
+msgid "Mond"
+msgstr "Moon"
+
+msgid "Tannenbaum"
+msgstr "Christmas tree"
+
+msgid "Lebkuchenmännchen"
+msgstr "Gingerbread man"
+
+msgid "Häuschen"
+msgstr "Little house"
+
+msgid "Farbe"
+msgstr "Colour"
+
+msgid "Weiß"
+msgstr "White"
+
+msgid "Rosa"
+msgstr "Pink"
+
+msgid "Rot"
+msgstr "Red"
+
+msgid "Gelb"
+msgstr "Yellow"
+
+msgid "Grün"
+msgstr "Green"
+
+msgid "Hellblau"
+msgstr "Light blue"
+
+msgid "Schokolade"
+msgstr "Chocolate"
+
+msgid "Verzieren mit"
+msgstr "Decorate with"
+
+msgid "Spritztüte"
+msgstr "Piping bag"
+
+msgid "Feine Linie"
+msgstr "Fine line"
+
+msgid "Streusel"
+msgstr "Sprinkles"
+
+msgid "Perlen"
+msgstr "Pearls"
+
+msgid "Ganz überziehen"
+msgstr "Glaze it all"
+
+msgid "Aufs Blech legen"
+msgstr "Put it on the tray"
+
+msgid "Zurück"
+msgstr "Undo"
+
+msgid "Als Bild speichern"
+msgstr "Save as picture"
+
+msgid "Dein Blech"
+msgstr "Your tray"
+
+msgid "Holz nachlegen"
+msgstr "Add a log"
+
+msgid "Nur noch das Feuer"
+msgstr "Just the fire"
+
+msgid "Kaminfeuer"
+msgstr "Fire"
+
+msgid "Schneesturm draußen"
+msgstr "Snowstorm outside"
+
+msgid "Teekessel"
+msgstr "Kettle"
+
+msgid "Standuhr"
+msgstr "Grandfather clock"
+
+msgid "Schnurrende Katze"
+msgstr "Purring cat"
+
+msgid "Eine graue Katze mit weißem Kragen liegt auf einem Kissen."
+msgstr "A grey cat with a white collar is lying on a cushion."
+
+msgid "Kraulen"
+msgstr "Stroke her"
+
+msgid "Wollknäuel rollen"
+msgstr "Roll the yarn"
+
+msgid "Die Katze hat schon drei Namen. Bei dir heißt sie:"
+msgstr "The cat already has three names. With you she is called:"
+
+msgid "So heißt sie"
+msgstr "That’s her name"
+
+#, python-format
+msgid "Etwa %(n)s Minute."
+msgid_plural "Etwa %(n)s Minuten."
+msgstr[0] "About %(n)s minute."
+msgstr[1] "About %(n)s minutes."
+
+msgid "Für dich ist Post da"
+msgstr "There is post for you"
+
+msgid "Noch ein Brief"
+msgstr "Another letter"
+
+msgid "Schreib dir etwas von der Seele"
+msgstr "Write something off your chest"
+
+msgid "Niemand liest mit. Was hier steht, verlässt dein Gerät nicht."
+msgstr "Nobody is reading along. What you write here never leaves your device."
+
+msgid "Im Ofen verbrennen"
+msgstr "Burn it in the stove"
+
+msgid "Dem Wind mitgeben"
+msgstr "Give it to the wind"
+
+msgid "In die Schublade legen"
+msgstr "Put it in the drawer"
+
+msgid "Deine Schublade"
+msgstr "Your drawer"
+
+msgid "Fuchs mit Schal"
+msgstr "Fox with a scarf"
+
+msgid "Leuchtturm unter Polarlicht"
+msgstr "Lighthouse under northern lights"
+
+msgid "Zug über die Brücke"
+msgstr "Train on the viaduct"
+
+msgid "Das Lichterdorf"
+msgstr "The village of lights"
+
+msgid "Anzahl der Teile"
+msgstr "Number of pieces"
+
+msgid "Teile ordnen"
+msgstr "Tidy the pieces"
+
+msgid "Puzzletisch"
+msgstr "Puzzle table"
+
+msgid "Stille Nacht"
+msgstr "Silent Night"
+
+msgid "O Tannenbaum"
+msgstr "O Christmas Tree"
+
+msgid "Jingle Bells"
+msgstr "Jingle Bells"
+
+msgid "Morgen kommt der Weihnachtsmann"
+msgstr "Twinkle, Twinkle, Little Star"
+
+msgid "Freude, schöner Götterfunken"
+msgstr "Ode to Joy"
+
+msgid "Guten Abend, gut’ Nacht"
+msgstr "Brahms’ Lullaby"
+
+msgid "Leerer Streifen"
+msgstr "Empty strip"
+
+msgid "Papierstreifen mit Löchern. Von links nach rechts läuft die Zeit, oben sind die hohen Töne."
+msgstr "Paper strip with holes. Time runs from left to right, high notes are at the top."
+
+msgid "Tempo"
+msgstr "Tempo"
+
+msgid "Melodie verschicken"
+msgstr "Send this tune"
+
+msgid "Tippe auf den Streifen, um ein Loch zu stanzen oder zu schließen. Zieh ihn zur Seite, um weiterzublättern. Die Kurbel kannst du auch selbst drehen."
+msgstr "Tap the strip to punch or close a hole. Drag it sideways to leaf through. You can also turn the crank yourself."
+
+msgid "Eigener Himmel"
+msgstr "A sky of your own"
+
+msgid "Sternenhimmel"
+msgstr "Starry sky"
+
+msgid "Nächstes Sternbild"
+msgstr "Next constellation"
+
+msgid "Wie heißt dein Sternbild?"
+msgstr "What is your constellation called?"
+
+msgid "Über das Dorf hängen"
+msgstr "Hang it above the village"
+
+msgid "Neuer Himmel"
+msgstr "New sky"
+
+msgid "Zum Regal"
+msgstr "Bookshelf"
+
+msgid "Kleinere Schrift"
+msgstr "Smaller letters"
+
+msgid "Größere Schrift"
+msgstr "Larger letters"
+
+msgid "Zurück zum Regal"
+msgstr "Back to the bookshelf"
+
+#, python-format
+msgid "Weiterlesen: %(title)s"
+msgstr "Read on: %(title)s"
+
+msgid "Wo heute jemand zu Hause ist"
+msgstr "Who is at home tonight"
+
+msgid "Die Lichter am Hang"
+msgstr "The lights on the hill"
+
+msgid "Hinter dem Dorf liegt ein dunkler Hang. Dort leuchtet für jeden Menschen, der ein Licht dalässt, ein Fenster. Keines davon wird je erfunden sein, deshalb ist der Hang jetzt noch dunkel."
+msgstr "Behind the village lies a dark hill. A window will glow there for everyone who leaves a light. None of them will ever be made up, and that is why the hill is still dark."
+
+#, python-format
+msgid "Hinter dem Dorf leuchtet ein Fenster. Jemand, der hier war, hat dort Licht gemacht. Erfunden ist es nicht."
+msgid_plural "Hinter dem Dorf leuchten %(n)s Fenster. Menschen, die hier waren, haben dort Licht gemacht. Keines davon ist erfunden."
+msgstr[0] "A window is glowing behind the village. Somebody who was here lit it. It is not made up."
+msgstr[1] "%(n)s windows are glowing behind the village. People who were here lit them. None of them is made up."
+
+msgid "Wer ein GitHub-Konto hat, kann dem Dorf dort einen Stern geben. Ein paar Minuten später brennt am Hang ein Licht mehr, und alle, die herkommen, sehen es."
+msgstr "If you have a GitHub account, you can give the village a star there. A few minutes later one more light glows on the hill, and everyone who comes here can see it."
+
+msgid "Ein Licht anzünden"
+msgstr "Leave a light"
+
+msgid "Wenn der Abend schwer ist"
+msgstr "When the evening is hard"
+
+msgid "Ein Dorf im Browser ersetzt keine Stimme. Hier geht jemand ans Telefon, auch nachts und an Feiertagen, und du musst deinen Namen nicht sagen:"
+msgstr "A village in a browser is no substitute for a voice. Here somebody answers the phone, at night and on holidays too, and you don’t have to give your name:"
+
+msgid "Deutschland"
+msgstr "Germany"
+
+msgid "oder"
+msgstr "or"
+
+msgid "Österreich"
+msgstr "Austria"
+
+msgid "Schweiz"
+msgstr "Switzerland"
+
+msgid "Die Dargebotene Hand"
+msgstr "Die Dargebotene Hand"
+
+msgid "Großbritannien und Irland"
+msgstr "United Kingdom and Ireland"
+
+msgid "USA und Kanada"
+msgstr "USA and Canada"
+
+msgid "Überall sonst"
+msgstr "Anywhere else"
+
+msgid "Über das Dorf und Datenschutz"
+msgstr "About the village and privacy"
+
+msgid "Quelltext"
+msgstr "Source code"
+
+msgid "Alle Lichter löschen und von vorn beginnen"
+msgstr "Put out all lights and start over"
+
+msgid "Noch ist es in den meisten Häusern dunkel. Wo du anklopfst, geht das Licht an."
+msgstr "Most houses are still dark. Wherever you knock, the light comes on."
+
+#, python-brace-format
+msgid "Du hast in {n} von {all} Häusern Licht gemacht."
+msgstr "You have brought light to {n} of {all} houses."
+
+msgid "In allen Häusern brennt Licht. Jetzt leuchtet auch der Baum."
+msgstr "Every house is lit. Now the tree is glowing, too."
+
+msgid "Soll das Dorf dich wirklich vergessen? Lichter, Briefe, Plätzchen und Sternbilder auf diesem Gerät werden gelöscht."
+msgstr "Should the village really forget you? Lights, letters, biscuits and constellations on this device will be deleted."
+
+msgid "Der Schneemann sagt nichts, aber er steht bequem."
+msgstr "The snowman says nothing, but he is standing comfortably."
+
+msgid "„Schön, dass du da bist“, denkt der Schneemann sehr deutlich."
+msgstr "“Good to have you here,” the snowman thinks, very clearly."
+
+msgid "Der Schneemann hat heute noch nichts geschafft und sieht großartig aus."
+msgstr "The snowman has achieved nothing today and looks magnificent."
+
+msgid "Falls du heute wenig getrunken hast: Der Schneemann empfiehlt Wasser. Er ist befangen."
+msgstr "In case you haven’t had much to drink today: the snowman recommends water. He is biased."
+
+msgid "Der Schneemann hat den Fuchs gesehen. Er verrät nicht, wohin er ging."
+msgstr "The snowman has seen the fox. He won’t say where it went."
+
+msgid "Der Fuchs bleibt kurz stehen, nickt und hat zu tun."
+msgstr "The fox stops for a moment, nodding. It has things to do."
+
+msgid "Ein verschneites Dorf für stille Abende."
+msgstr "A snowy village for quiet evenings."

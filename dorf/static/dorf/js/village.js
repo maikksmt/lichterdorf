@@ -1,0 +1,165 @@
+import { $, $$, memory, text, random, calm, loop, fit } from "./core.js";
+import { audio } from "./audio.js";
+
+const SVG = "http://www.w3.org/2000/svg";
+const make = (name, attributes, parent) => {
+  const node = document.createElementNS(SVG, name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  parent?.append(node);
+  return node;
+};
+
+// ---- lights ---------------------------------------------------------------
+const houses = [...new Set($$("a[data-house]").map((a) => a.dataset.house))];
+
+function light() {
+  const visited = new Set(memory.get("visited", []));
+  for (const link of $$("a[data-house]")) link.classList.toggle("lit", visited.has(link.dataset.house));
+  const n = houses.filter((house) => visited.has(house)).length;
+  document.body.classList.toggle("festive", n === houses.length);
+  $("#status").textContent =
+    n === 0 ? text("none") : n === houses.length ? text("all") : text("some", { n, all: houses.length });
+}
+light();
+addEventListener("pageshow", light); // also after the back button
+
+$("#reset").addEventListener("click", () => {
+  if (!confirm(text("reset"))) return;
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("lichterdorf:")) localStorage.removeItem(key);
+    }
+  } catch { /* nothing was stored */ }
+  location.reload();
+});
+
+// ---- sky ------------------------------------------------------------------
+const stars = $("#stars");
+for (let i = 0; i < 150; i++) {
+  const y = -380 + Math.random() ** 0.9 * 690;
+  const star = make("circle", {
+    cx: random(0, 1600).toFixed(0),
+    cy: y.toFixed(0),
+    r: random(0.8, 2.3).toFixed(1),
+    opacity: Math.max(0.15, 0.95 - (y + 380) / 900).toFixed(2),
+  }, stars);
+  if (i % 5 === 0) {
+    star.classList.add("twinkle");
+    star.style.animationDelay = `${random(-6, 0).toFixed(1)}s`;
+  }
+}
+
+const own = memory.get("constellation");
+if (own?.stars?.length) {
+  const sky = $("#mysky");
+  const point = (i) => ({ x: own.stars[i][0] * 260, y: own.stars[i][1] * 190 });
+  for (const [a, b] of own.lines) {
+    const p = point(a), q = point(b);
+    make("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y }, sky);
+  }
+  for (const i of new Set(own.lines.flat())) {
+    const p = point(i);
+    make("circle", { cx: p.x, cy: p.y, r: 3.4 }, sky);
+  }
+  const used = [...new Set(own.lines.flat())].map(point);
+  const label = make("text", {
+    x: used.reduce((sum, p) => sum + p.x, 0) / used.length,
+    y: Math.max(...used.map((p) => p.y)) + 30,
+    "text-anchor": "middle",
+  }, sky);
+  label.textContent = own.name;
+}
+
+function shootingStar() {
+  if (!document.hidden && !calm.matches) {
+    const x = random(200, 1300), y = random(-60, 120);
+    const line = make("path", { d: `M${x} ${y}l-150 70`, class: "shooting" }, stars);
+    line.addEventListener("animationend", () => line.remove());
+  }
+  setTimeout(shootingStar, random(14000, 40000));
+}
+setTimeout(shootingStar, 6000);
+
+// ---- snow -----------------------------------------------------------------
+const canvas = $("#flakes");
+let width = 0, height = 0, flakes = [], pen;
+fit(canvas, (w, h, context) => {
+  pen = context;
+  width = w;
+  height = h;
+  const count = Math.min(220, Math.round((w * h) / 6500));
+  flakes = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    size: random(0.8, 3),
+    phase: random(0, 6.3),
+  }));
+  drawSnow(0, 0);
+});
+function drawSnow(time, delta) {
+  pen.clearRect(0, 0, width, height);
+  pen.fillStyle = "#fff";
+  for (const flake of flakes) {
+    flake.y += flake.size * 15 * delta;
+    flake.x += (Math.sin(time * 0.6 + flake.phase) * 9 - 5) * delta;
+    if (flake.y > height + 4) { flake.y = -4; flake.x = Math.random() * width; }
+    if (flake.x < -4) flake.x = width + 4;
+    pen.globalAlpha = 0.35 + flake.size * 0.18;
+    pen.beginPath();
+    pen.arc(flake.x, flake.y, flake.size, 0, 7);
+    pen.fill();
+  }
+}
+if (!calm.matches) loop(drawSnow);
+
+// ---- who is about ---------------------------------------------------------
+const bubble = $("#bubble");
+let hide;
+function speak(key) {
+  bubble.textContent = text(key);
+  bubble.hidden = false;
+  clearTimeout(hide);
+  hide = setTimeout(() => (bubble.hidden = true), 6500);
+}
+let line = Math.floor(random(0, 5));
+const snowman = $("#snowman");
+const greet = () => {
+  line = (line % 5) + 1;
+  speak(`snow${line}`);
+  audio.effect("step");
+  snowman.classList.remove("hop");
+  void snowman.getBoundingClientRect();
+  snowman.classList.add("hop");
+};
+snowman.addEventListener("click", greet);
+snowman.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    greet();
+  }
+});
+
+const fox = $("#fox");
+function foxWalk() {
+  if (!calm.matches && !document.hidden) fox.classList.add("out");
+}
+fox.addEventListener("animationend", (event) => {
+  if (event.target !== fox) return;
+  fox.classList.remove("out");
+  setTimeout(foxWalk, random(30000, 70000));
+});
+fox.addEventListener("click", () => speak("fox"));
+setTimeout(foxWalk, 9000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !fox.classList.contains("out")) setTimeout(foxWalk, 12000);
+});
+
+// On narrow screens the street is wider than the window: begin at the tree.
+const street = $(".street");
+const remembered = memory.get("street");
+const range = street.scrollWidth - street.clientWidth;
+if (range > 0) street.scrollLeft = (remembered ?? 0.5) * range;
+street.addEventListener("scroll", () => {
+  const now = street.scrollWidth - street.clientWidth;
+  if (now > 0) memory.set("street", street.scrollLeft / now);
+}, { passive: true });

@@ -1,0 +1,109 @@
+import json
+import re
+import shutil
+import tempfile
+from html.parser import HTMLParser
+from pathlib import Path
+
+from django.core.management import call_command
+from django.test import SimpleTestCase, override_settings
+from django.urls import reverse
+from django.utils.translation import override
+
+from . import content
+from .management.commands.build_site import all_paths
+from .rooms import ROOMS
+from .templatetags.village import hill_plots
+
+LANGUAGES = ("de", "en")
+
+
+class Links(HTMLParser):
+    """Collects every address a page refers to."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.found = set()
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name in ("href", "src", "data-picture", "data-worker") and value and value.startswith("/"):
+                self.found.add(value.split("#")[0])
+
+
+class PagesTest(SimpleTestCase):
+    def test_every_page_answers(self):
+        for path in all_paths():
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 200)
+
+    def test_unknown_house_is_not_found(self):
+        self.assertEqual(self.client.get("/de/tankstelle/").status_code, 404)
+        self.assertEqual(self.client.get("/de/lesestube/nichts/").status_code, 404)
+
+    def test_language_link_leads_to_the_same_room(self):
+        page = self.client.get("/de/kaminzimmer/").content.decode()
+        self.assertIn('id="language" href="/en/kaminzimmer/"', page)
+
+    def test_embedded_json_is_valid_in_both_languages(self):
+        for path in all_paths():
+            page = self.client.get(path).content.decode()
+            for block in re.findall(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', page, re.S):
+                with self.subTest(path=path):
+                    json.loads(block)
+
+    def test_every_room_is_translated(self):
+        for room in ROOMS:
+            with override("en"):
+                english = str(room.invitation)
+            with override("de"):
+                self.assertNotEqual(english, str(room.invitation))
+
+
+class ContentTest(SimpleTestCase):
+    def test_both_languages_have_the_same_texts(self):
+        self.assertEqual(*[[s.slug for s in content.stories(l)] for l in LANGUAGES])
+        self.assertEqual(*[[len(s.paragraphs) for s in content.stories(l)] for l in LANGUAGES])
+        self.assertEqual(*[len(content.letters(l)) for l in LANGUAGES])
+
+    def test_constellations_only_join_existing_stars(self):
+        for language in LANGUAGES:
+            for figure in content.constellations(language):
+                used = {star for line in figure["lines"] for star in line}
+                self.assertEqual(used, set(range(len(figure["stars"]))), figure["id"])
+
+
+class HillTest(SimpleTestCase):
+    """The hill shows exactly as many lights as there are, never more."""
+
+    def test_one_window_per_light(self):
+        self.assertEqual([len(hill_plots(n)) for n in (0, 1, 17)], [0, 1, 17])
+
+    @override_settings(HILL_LIGHTS=3)
+    def test_village_draws_the_real_number(self):
+        page = self.client.get("/de/").content.decode()
+        self.assertEqual(page.count('href="#farmhouse"'), 3)
+        self.assertIn("leuchten 3 Fenster", page)
+
+    def test_dark_hill_without_lights(self):
+        with self.settings(HILL_LIGHTS=0):
+            page = self.client.get("/de/").content.decode()
+        self.assertNotIn('href="#farmhouse"', page)
+
+
+class BuildTest(SimpleTestCase):
+    def test_finished_site_has_no_broken_links(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        output = folder / "site"
+        call_command("build_site", output=str(output), verbosity=0)
+        for page in output.rglob("*.html"):
+            for link in Links(page.read_text("utf-8")).found:
+                target = output / link.lstrip("/")
+                if link.endswith("/"):
+                    target /= "index.html"
+                with self.subTest(page=page.relative_to(output), link=link):
+                    self.assertTrue(target.is_file())
+        self.assertTrue((output / ".nojekyll").exists())
+        self.assertIn(reverse("village"), (output / "index.html").read_text("utf-8"))

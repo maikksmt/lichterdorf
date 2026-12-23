@@ -1,0 +1,13 @@
+{% extends "dorf/base.html" %}{% load static i18n village %}
+{% block title %}{{ room.name }} · Lichterdorf{% endblock %}
+{% block og_title %}{{ room.name }} · Lichterdorf{% endblock %}
+{% block description %}{{ room.invitation }}{% endblock %}
+{% block body_attributes %}class="room" data-room="{{ room.slug }}"{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static "dorf/css/rooms.css" %}">
+{% endblock %}
+{% block footer %}{% neighbour room as next %}<footer class="leave">
+<a href="{% url "village" %}">{% translate "Zurück ins Dorf" %}</a>
+<a href="{% url "room" next.slug %}">{% blocktranslate with name=next.name %}Nebenan: {{ name }}{% endblocktranslate %}</a>
+</footer>{% endblock %}
+{% block scripts %}{{ room.texts|json_script:"texts" }}{% if data %}{{ data|json_script:"data" }}{% endif %}
+<script type="module" src="{% static "dorf/js/"|add:room.slug|add:".js" %}"></script>{% endblock %}

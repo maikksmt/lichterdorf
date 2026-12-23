@@ -1,0 +1,15 @@
+{% extends "dorf/room.html" %}{% load i18n static %}
+{% block title %}{{ story.title }} · Lichterdorf{% endblock %}
+{% block og_title %}{{ story.title }}{% endblock %}
+{% block description %}{{ story.teaser }}{% endblock %}
+{% block theme %}#23443f{% endblock %}
+{% block bar_left %}<a class="back" href="{% url "room" "lesestube" %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>{% translate "Zum Regal" %}</a>{% endblock %}
+{% block main %}
+<article class="page" id="story">
+<h1>{{ story.title }}</h1>
+<div class="tools"><button type="button" id="read" hidden>{% translate "Vorlesen" %}</button><button type="button" class="quiet" id="smaller" aria-label="{% translate "Kleinere Schrift" %}">A−</button><button type="button" class="quiet" id="larger" aria-label="{% translate "Größere Schrift" %}">A+</button></div>
+{% for paragraph in story.paragraphs %}<p>{{ paragraph }}</p>
+{% endfor %}</article>
+{% endblock %}
+{% block footer %}<footer class="leave"><a href="{% url "room" "lesestube" %}">{% translate "Zurück zum Regal" %}</a><a href="{% url "story" next_story.slug %}">{% blocktranslate with title=next_story.title %}Weiterlesen: {{ title }}{% endblocktranslate %}</a></footer>{% endblock %}
+{% block scripts %}{{ room.texts|json_script:"texts" }}<script type="module" src="{% static "dorf/js/story.js" %}"></script>{% endblock %}

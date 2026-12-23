@@ -1,0 +1,8 @@
+{
+ "orion":{"name":"Orion","tale":"The hunter stands in the south all winter long. Betelgeuse glows reddish at his shoulder, Rigel shines blue-white at his foot. Ilse says he gave up hunting long ago. He only stands there so that everyone has a familiar face to look for in December."},
+ "dipper":{"name":"The Big Dipper","tale":"Seven bright stars that never set over central Europe. Follow the far edge of the bowl five times its length and you reach the North Star, and then you know where north is. Ilse has found her way home from the bakery like this. Twice."},
+ "cassiopeia":{"name":"Cassiopeia","tale":"A W that slowly turns into an M as the night goes on. In the old tale she is a queen on her throne. Ilse sees a mountain and its reflection instead. Both are allowed."},
+ "cygnus":{"name":"The Swan","tale":"In summer it flies high above us along the Milky Way. In winter it stands low in the west in the evening, neck towards the horizon. Albireo, its beak, turns out to be a pair in the telescope: one star golden, one blue."},
+ "gemini":{"name":"The Twins","tale":"Castor and Pollux stand close together, two heads of almost equal brightness. Pollux is a little brighter and warmer in tone. Mats and Mina have been arguing for years about which of them is which."},
+ "taurus":{"name":"The Bull","tale":"Aldebaran is its orange eye, and two long horns open out behind it. The light you see from Aldebaran tonight has been travelling for about 65 years. It took its time and arrived all the same."}
+}

@@ -1,0 +1,83 @@
+{# One drawing per house. Origin is the middle of the doorstep, moonlight comes from the right. #}
+{% if slug == "sternwarte" %}
+<ellipse class="halo" cy="-70" rx="150" ry="130" fill="url(#glow)"/>
+<path d="M-62 4-52-152H52L62 4z" fill="#8b84ae"/><path d="M-62 4-52-152H-8L-14 4z" fill="#665f8c"/>
+<path d="M18-120h20v9H18zM24-60h22v9H24zM-46-96h20v9h-20zM-50-38h20v9h-20zM12-28h18v9H12z" fill="#a59fc4" opacity=".6"/>
+<path d="M-68-150a68 66 0 0 1 136 0z" fill="#3f7482"/><path d="M-68-150a68 66 0 0 1 60-65.500Q-34-190-34-150z" fill="#2f5a69"/>
+<path d="M4-150V-215.500q14 1 26 7V-150z" fill="#1c2546"/>
+<g transform="translate(17 -168) rotate(38)"><path d="M-9-62h18V14H-9z" fill="#d8b46a"/><path d="M-9-62h7V14h-7z" fill="#a98545"/><path d="M-12-70h24v10h-24z" fill="#efd391"/></g>
+<path d="M-66-166q8-40 46-48 14-4 22-2-4 12-16 12-10 2-14 12-12-2-16 12-10-2-12 12-6-2-10 2zM32-207q22 8 33 40-8-6-12-2-4-14-12-14-4-14-9-14z" fill="url(#snow)"/>
+<path d="M-70-154H70v9H-70z" fill="#efe9fb"/>
+<path class="w w1" d="M-13-128a13 13 0 0 1 26 0v18h-26z"/><path class="w" d="M-44-78a10 10 0 0 1 20 0v14h-20zM26-88a10 10 0 0 1 20 0v14H26z"/>
+<path d="M-18 4v-38a18 18 0 0 1 36 0V4z" fill="#4c3357"/><path class="w" d="M-7-34a7 7 0 0 1 14 0v9H-7z"/>
+{% elif slug == "lesestube" %}
+<ellipse class="halo" cy="-70" rx="150" ry="130" fill="url(#glow)"/>
+<path d="M34-196h20v56H34z" fill="#8a4a55"/><path d="M31-202q13-8 26 0v8H31z" fill="url(#snow)"/>
+<path d="M-66 4v-112L0-214 66-108V4z" fill="#e7d5bd"/><path d="M-66 4v-112L0-214 V4z" fill="#c3a9a4"/>
+<path d="M-66-108H66v7H-66zM-66-52H66v7H-66zM-3-206h7V-52h-7zM-66-101h7V4h-7zM59-101h7V4h-7zM-30-101l5-3 24 49h-7zM32-101l-5-3-24 49h7zM-40-150H40v6h-80z" fill="#6b3b45"/>
+<path d="M0-232-86-100l13 7L0-203 73-93l13-7z" fill="#53415f"/><path d="M0-240q-8 4-12 12L-90-104q4 12 16 9 10-14 18-20 8 4 14-16 8 4 14-20 8 2 12-20 8 0 16-24 8 26 16 26 6 22 14 20 6 20 14 18 6 16 14 14 6 14 14 22 14 2 18-9L12-228q-4-8-12-12z" fill="url(#snow)"/>
+<path class="w w1" d="M-15-190 0-196l15 6v34h-30z"/><path class="w" d="M-52-94h34v34h-34zM18-94h34v34H18z"/><path class="w" d="M-56-40h38v34h-38z"/>
+<path d="M-53-10v-14h5v14zm7 0v-18h4v18zm6 0v-13h6v13zm8 0v-17h4v17zm6 0v-14h5v14z" fill="#8a3f52"/>
+<path d="M10 4v-44h34V4z" fill="#2f5a54"/><path class="w" d="M16-34h22v16H16z"/><circle cx="38" cy="-10" r="2" fill="#efd391"/>
+{% elif slug == "katzenhaus" %}
+<ellipse class="halo" cy="-60" rx="130" ry="110" fill="url(#glow)"/>
+<path d="M-44-150h17v44h-17z" fill="#8a4a55"/><path d="M-47-156q11-7 23 0v8h-23z" fill="url(#snow)"/>
+<path d="M-54 4-60-92 6-160 62-98 54 4z" fill="#d98a86"/><path d="M-54 4-60-92 6-160-2 4z" fill="#b06a77"/>
+<path d="M8-178-82-86l11 9L7-155 72-88l12-8z" fill="#5a3b57"/><path d="M8-186q-8 2-14 9l-82 82q4 14 17 10 8-16 20-18 6 6 14-14 10 2 16-18 8 2 12-14 8-6 14-12 10 6 16 18 8 2 14 16 8 4 14 16 8 2 14 14 12 2 17-8L22-176q-6-9-14-10z" fill="url(#snow)"/>
+<circle class="w w1" cx="5" cy="-122" r="12"/>
+<path class="w" d="M-44-80h46v46h-46z"/><path class="sill" d="M-48-34h54v6h-54z" fill="#f4edfb"/>
+<path d="M-30-34q-6-26 8-29l-3-12 8 6h6l7-6-2 12q12 6 6 29 8-2 10-14 3 14-10 15h-30z" fill="#3a2d4c"/>
+<path d="M16 4v-46a14 14 0 0 1 28 0V4z" fill="#4d6f7f"/><path d="M23 4v-11a7 7 0 0 1 14 0V4z" fill="#2b2745"/>
+{% elif slug == "poststube" %}
+<ellipse class="halo" cy="-64" rx="150" ry="120" fill="url(#glow)"/>
+<path d="M-74 4v-108H74V4z" fill="#eebd55"/><path d="M-74 4v-108h52V4z" fill="#c78f4f"/>
+<path d="M-26-104v-34L0-160l26 22v34z" fill="#eebd55"/><path d="M-26-104v-34L0-160v56z" fill="#c78f4f"/>
+<path d="M-88-98-60-146H-22L0-168l22 22H60L88-98H30v-36L0-156l-30 22v36z" fill="#465a86"/>
+<path d="M-92-98q-2-8 6-14l22-36q4-6 12-6h26L-8-170q8-8 16 0l18 16h26q8 0 12 6l22 36q8 6 6 14-10 6-18-2-8-14-14-6-8-16-16-6-6-10-14-12L0-152l-30 28q-8 2-14 12-8-10-16 6-6-8-14 6-8 8-18 2z" fill="url(#snow)"/>
+<circle cy="-126" r="13" fill="#fdf6e4"/><path d="M0-134v8l6 4" stroke="#3a2d4c" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+<path class="w w1" d="M-60-84h36v34h-36z"/><path class="w" d="M24-84h36v34H24zM24-38h36v30H24z"/>
+<path d="M-16 4v-54h32V4z" fill="#37456f"/><path class="w" d="M-10-44h20v20h-20z"/>
+<path d="M-62 4v-34q0-10 12-10t12 10V4z" fill="#b8434d"/><path d="M-58-26h16v4h-16z" fill="#3a2d4c"/><path d="M-64-34q2-12 14-12t14 12q-14-6-28 0z" fill="url(#snow)"/>
+{% elif slug == "kaminzimmer" %}
+<ellipse class="halo" cy="-56" rx="160" ry="110" fill="url(#glow)"/>
+<path d="M42-172h30v90H42z" fill="#8d86a6"/><path d="M42-172h12v90H42zM60-150h12v8H60zM56-128h12v8H56z" fill="#6c658b"/><path d="M38-180q19-10 38 0v10H38z" fill="url(#snow)"/>
+<path d="M-82 4v-86H82V4z" fill="#8a5a45"/><path d="M-82 4v-86h62V4z" fill="#6b4240"/>
+<path d="M-82-66H82M-82-49H82M-82-32H82M-82-15H82" stroke="#4d2f38" stroke-width="3"/>
+<path d="M-82-82-20-140 42-82z" fill="#8a5a45"/>
+<path d="M-104-76-34-148H50L104-76z" fill="#4c3650"/>
+<path d="M-110-76q0-8 8-14l58-58q4-6 14-6h78q8 0 12 6l44 58q8 8 6 15-10 7-20-2-8-12-16-1-10-14-20 0-10-16-22-1-10-14-22 1-10-16-22 0-12-14-22 1-12-14-22 0-10-12-22 1-10-10-18 1-8 8-16-1z" fill="url(#snow)"/>
+<path class="w w1" d="M-66-58h40v36h-40z"/><path class="w" d="M34-58h34v36H34z"/>
+<path d="M-12 4v-60h32V4z" fill="#3b5a56"/><path class="w" d="M-5-48h18v14H-5z"/>
+<g fill="#a87455" stroke="#5a3a3c" stroke-width="2"><circle cx="92" cy="-4" r="8"/><circle cx="108" cy="-4" r="8"/><circle cx="124" cy="-4" r="8"/><circle cx="100" cy="-18" r="8"/><circle cx="116" cy="-18" r="8"/></g><path d="M84-12q4-16 24-18 20 0 26 16-14-8-26-6-12-2-24 8z" fill="url(#snow)"/>
+{% elif slug == "backstube" %}
+<ellipse class="halo" cy="-70" rx="170" ry="130" fill="url(#glow)"/>
+<path d="M-66-196h28v70h-28z" fill="#9c5a5e"/><path d="M-71-204q19-10 38 0v10h-38z" fill="url(#snow)"/>
+<path d="M-84 4v-118H84V4z" fill="#f0dcd0"/><path d="M-84 4v-118h56V4z" fill="#cbaeb6"/>
+<path d="M-84-114H84L56-168H-56z" fill="#a34b54"/>
+<path d="M-100-106q-2-8 5-14l30-50q4-7 13-7H52q9 0 13 7l30 50q7 6 5 14-12 7-20-3-10-14-20-1-10-16-22-1-12-14-22 0-12-16-24 0-12-14-24 1-10-14-22 0-12-12-22 0-8 8-20 2z" fill="url(#snow)"/>
+<path class="w w1" d="M-16-158h32v28h-32z"/><path d="M-22-162h44v5h-44z" fill="#fff"/>
+<path class="w" d="M-72-64h76v48h-76z"/>
+<path d="M-66-24q8-14 18 0zM-46-24q10-18 22 0zM-22-24q8-12 18 0z" fill="#b4703f"/><path d="M-72-42H4v3h-76z" fill="#8a4a45"/><path d="M-64-42q7-11 14 0zM-46-42q7-11 14 0zM-28-42q7-11 14 0z" fill="#c98a4c"/>
+<path d="M-80-82h92l8 22h-108z" fill="#c9505a"/><path d="M-65-82h15l-3 22h-18zM-34-82h15l1 22h-17zM-3-82h15l8 22H1z" fill="#fff3ea"/>
+<path d="M28 4v-60h38V4z" fill="#6b3b45"/><path class="w" d="M34-50h26v28H34z"/>
+<g transform="translate(98 -88)"><path d="M-16-14H4" stroke="#2c2749" stroke-width="3"/><circle cy="4" r="19" fill="#fdf3e4"/><path d="M0 14Q-14 6-11-3q4-8 11 1 7-9 11-1Q14 6 0 14zM-7 10 5-2M7 10-5-2" fill="none" stroke="#b4703f" stroke-width="3.500" stroke-linecap="round"/></g>
+{% elif slug == "spieluhr" %}
+<ellipse class="halo" cy="-76" rx="150" ry="136" fill="url(#glow)"/>
+<path d="M-70 4v-104H70V4z" fill="#4f8a8b"/><path d="M-70 4v-104h46V4z" fill="#376872"/>
+<path d="M14-100h48v-66H14z" fill="#5d9a98"/><path d="M14-100h16v-66H14z" fill="#417580"/>
+<path d="M6-162 38-226l32 64z" fill="#7a3f5b"/><path d="M0-160q0-8 6-14l28-52q4-6 8 0l28 52q6 6 6 14-10 6-16-3-10-12-20 0-10-14-22 0-8 8-18 3z" fill="url(#snow)"/><path d="M38-228v-14" stroke="#2c2749" stroke-width="3"/><path d="M39-243q12 0 12 9" stroke="#efd391" stroke-width="3" fill="none"/><circle cx="37" cy="-240" r="4" fill="#efd391"/>
+<path d="M-84-94-58-140H14v46z" fill="#7a3f5b"/><path d="M-88-92q-2-8 6-14l20-34q4-7 12-7h64v50q-8 6-14-3-10-14-20 0-10-14-22 0-12-14-22 1-10-10-24 7z" fill="url(#snow)"/>
+<circle class="w w1" cx="38" cy="-134" r="15"/><path d="M38-149v30M23-134h30" stroke="#376872" stroke-width="3"/>
+<path class="w" d="M-58-78h64v50h-64z"/><path d="M-58-54H6" stroke="#376872" stroke-width="3"/>
+<g fill="none" stroke="#7a3f5b" stroke-width="3"><circle cx="-38" cy="-40" r="8" stroke-dasharray="4 2.300"/><circle cx="-22" cy="-46" r="5" stroke-dasharray="3 1.800"/></g><path d="M-14-30v-16l12 3v13z" fill="#7a3f5b"/>
+<path d="M22 4v-60h34V4z" fill="#efd391"/><path d="M22 4v-60h11V4z" fill="#c9a765"/><path class="w" d="M29-49h20v18H29z"/>
+{% elif slug == "puzzlezimmer" %}
+<ellipse class="halo" cy="-70" rx="150" ry="126" fill="url(#glow)"/>
+<path d="M-50-170h20v50h-20z" fill="#8a4a55"/><path d="M-54-177q14-8 28 0v9h-28z" fill="url(#snow)"/>
+<path d="M-76 4v-92L-38-150 0-88 38-150 76-88V4z" fill="#8fae7d"/><path d="M-76 4v-92L-38-150V4zM0 4v-92L38-150V4z" fill="#6d8f74"/>
+<path d="M-38-166-90-84l12 7 40-62 38 60 38-60 40 62 12-7L38-166 0-104z" fill="#55406a"/>
+<path d="M-38-174q-6 2-9 8l-48 76q2 14 16 10 8-16 14-14 8-20 14-18 6-14 13-18 8 6 14 20 8 0 12 16 6 2 12 12 6-10 12-12 4-16 12-16 6-14 14-20 7 4 13 18 6-2 14 18 6-2 14 14 14 4 16-10L47-166q-3-6-9-8-6 2-9 8L0-120l-29-46q-3-6-9-8z" fill="url(#snow)"/>
+<circle class="w w1" cx="-38" cy="-104" r="13"/><circle class="w" cx="38" cy="-104" r="13"/>
+<path class="w" d="M-62-68h42v38h-42z"/><path d="M-41-68v38M-62-49h42" stroke="#6d8f74" stroke-width="3"/><path class="w" d="M22-68h42v38H22z"/><path d="M43-68v38M22-49h42" stroke="#6d8f74" stroke-width="3"/>
+<path d="M-17 4v-48a17 17 0 0 1 34 0V4z" fill="#c9505a"/><path d="M-2-34a5 5 0 1 1 6 0v6h7v8a5 5 0 1 0 0 6V-6H-9v-8a5 5 0 1 1 0-6v-8h7z" fill="#ffe9d2"/>
+{% endif %}

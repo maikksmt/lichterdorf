@@ -1,0 +1,61 @@
+{% extends "dorf/base.html" %}{% load static i18n %}
+{% block body_attributes %}class="village"{% endblock %}
+{% block bar_left %}<span></span>{% endblock %}
+{% block main %}
+<section class="scene">
+<div class="intro">
+<h1>Lichterdorf</h1>
+<p>{% translate "Ein verschneites Dorf für stille Abende. Klopf an, wo du magst." %}</p>
+<p id="status" role="status"></p>
+</div>
+<div class="street" tabindex="-1">
+{% include "dorf/art/scene.svg" %}
+<canvas id="flakes" aria-hidden="true"></canvas>
+</div>
+<p id="bubble" role="status" hidden></p>
+</section>
+
+<section class="houses">
+<h2>{% translate "Wo heute jemand zu Hause ist" %}</h2>
+<ul>
+{% for room in rooms %}<li><a href="{% url "room" room.slug %}" data-house="{{ room.slug }}">
+<svg viewBox="0 0 44 56" aria-hidden="true"><path class="frame" d="M2 56V22a20 20 0 0 1 40 0v34z"/><path class="pane" d="M7 51V22a15 15 0 0 1 30 0v29z"/><path class="frame" d="M20.500 7h3v45h-3zM7 28h30v3H7z"/></svg>
+<span><strong>{{ room.name }}</strong><em>{{ room.resident }}</em>{{ room.invitation }}</span></a></li>
+{% endfor %}</ul>
+</section>
+
+<section class="hillside">
+<div>
+<h2>{% translate "Die Lichter am Hang" %}</h2>
+<p>{% if not hill_lights %}{% translate "Hinter dem Dorf liegt ein dunkler Hang. Dort leuchtet für jeden Menschen, der ein Licht dalässt, ein Fenster. Keines davon wird je erfunden sein, deshalb ist der Hang jetzt noch dunkel." %}{% else %}{% blocktranslate count n=hill_lights %}Hinter dem Dorf leuchtet ein Fenster. Jemand, der hier war, hat dort Licht gemacht. Erfunden ist es nicht.{% plural %}Hinter dem Dorf leuchten {{ n }} Fenster. Menschen, die hier waren, haben dort Licht gemacht. Keines davon ist erfunden.{% endblocktranslate %}{% endif %}</p>
+<p>{% translate "Wer ein GitHub-Konto hat, kann dem Dorf dort einen Stern geben. Ein paar Minuten später brennt am Hang ein Licht mehr, und alle, die herkommen, sehen es." %}</p>
+{% if repository_url %}<p><a class="button" href="{{ repository_url }}">{% translate "Ein Licht anzünden" %}</a></p>{% endif %}
+</div>
+<div>
+<h2>{% translate "Wenn der Abend schwer ist" %}</h2>
+<p>{% translate "Ein Dorf im Browser ersetzt keine Stimme. Hier geht jemand ans Telefon, auch nachts und an Feiertagen, und du musst deinen Namen nicht sagen:" %}</p>
+<dl>
+<div><dt>{% translate "Deutschland" %}</dt><dd>TelefonSeelsorge <a href="tel:08001110111">0800 111 0 111</a> {% translate "oder" %} <a href="tel:116123">116 123</a></dd></div>
+<div><dt>{% translate "Österreich" %}</dt><dd>TelefonSeelsorge <a href="tel:142">142</a></dd></div>
+<div><dt>{% translate "Schweiz" %}</dt><dd>{% translate "Die Dargebotene Hand" %} <a href="tel:143">143</a></dd></div>
+<div><dt>{% translate "Großbritannien und Irland" %}</dt><dd>Samaritans <a href="tel:116123">116 123</a></dd></div>
+<div><dt>{% translate "USA und Kanada" %}</dt><dd>988 Lifeline <a href="tel:988">988</a></dd></div>
+<div><dt>{% translate "Überall sonst" %}</dt><dd><a href="https://findahelpline.com" rel="noreferrer">findahelpline.com</a></dd></div>
+</dl>
+</div>
+</section>
+{% endblock %}
+{% block footer %}<footer class="ground"><a href="{% url "about" %}">{% translate "Über das Dorf und Datenschutz" %}</a>{% if repository_url %}<a href="{{ repository_url }}">{% translate "Quelltext" %}</a>{% endif %}<button type="button" id="reset">{% translate "Alle Lichter löschen und von vorn beginnen" %}</button></footer>{% endblock %}
+{% block scripts %}<script type="application/json" id="texts">{
+"none": "{% translate "Noch ist es in den meisten Häusern dunkel. Wo du anklopfst, geht das Licht an." %}",
+"some": "{% translate "Du hast in {n} von {all} Häusern Licht gemacht." %}",
+"all": "{% translate "In allen Häusern brennt Licht. Jetzt leuchtet auch der Baum." %}",
+"reset": "{% translate "Soll das Dorf dich wirklich vergessen? Lichter, Briefe, Plätzchen und Sternbilder auf diesem Gerät werden gelöscht." %}",
+"snow1": "{% translate "Der Schneemann sagt nichts, aber er steht bequem." %}",
+"snow2": "{% translate "„Schön, dass du da bist“, denkt der Schneemann sehr deutlich." %}",
+"snow3": "{% translate "Der Schneemann hat heute noch nichts geschafft und sieht großartig aus." %}",
+"snow4": "{% translate "Falls du heute wenig getrunken hast: Der Schneemann empfiehlt Wasser. Er ist befangen." %}",
+"snow5": "{% translate "Der Schneemann hat den Fuchs gesehen. Er verrät nicht, wohin er ging." %}",
+"fox": "{% translate "Der Fuchs bleibt kurz stehen, nickt und hat zu tun." %}"
+}</script>
+<script type="module" src="{% static "dorf/js/village.js" %}"></script>{% endblock %}

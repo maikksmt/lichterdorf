@@ -1,0 +1,63 @@
+"""Loads the texts of the village: stories, letters and star tales.
+
+They are plain files below ``content/<language>/`` so that anyone can add or
+correct one without touching Python.
+"""
+import json
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+
+
+@dataclass(frozen=True)
+class Story:
+    slug: str
+    title: str
+    teaser: str
+    paragraphs: tuple[str, ...]
+
+    @property
+    def minutes(self):
+        words = sum(len(p.split()) for p in self.paragraphs)
+        return max(1, round(words / 170))
+
+
+@dataclass(frozen=True)
+class Letter:
+    sender: str
+    paragraphs: tuple[str, ...]
+
+
+def _blocks(text):
+    return [b.strip().replace("\n", " ") for b in text.strip().split("\n\n") if b.strip()]
+
+
+@cache
+def stories(language):
+    """Every story file: title, blank line, teaser, blank line, paragraphs."""
+    result = []
+    for path in sorted((ROOT / language / "stories").glob("*.txt")):
+        title, teaser, *paragraphs = _blocks(path.read_text("utf-8"))
+        slug = path.stem.split("-", 1)[1]  # "1-katze.txt" -> "katze"
+        result.append(Story(slug, title, teaser, tuple(paragraphs)))
+    return result
+
+
+@cache
+def letters(language):
+    """letters.txt: letters separated by a line of three dashes, sender last."""
+    result = []
+    for chunk in (ROOT / language / "letters.txt").read_text("utf-8").split("\n---\n"):
+        *paragraphs, sender = _blocks(chunk)
+        result.append(Letter(sender, tuple(paragraphs)))
+    return result
+
+
+@cache
+def constellations(language):
+    """Star positions are shared, names and tales come per language."""
+    sky = json.loads((ROOT / "sky.json").read_text("utf-8"))
+    tales = json.loads((ROOT / language / "stars.json").read_text("utf-8"))
+    return [{**figure, **tales[figure["id"]]} for figure in sky]

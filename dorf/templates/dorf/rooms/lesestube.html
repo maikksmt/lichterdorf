@@ -1,0 +1,12 @@
+{% extends "dorf/room.html" %}{% load i18n %}
+{% block theme %}#23443f{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<ul class="shelf">
+{% for story in stories %}<li><a href="{% url "story" story.slug %}" class="cover c{{ forloop.counter }}">
+{% include "dorf/art/emblem.svg" with slug=story.slug %}
+<strong>{{ story.title }}</strong></a>
+<p>{{ story.teaser }} <span>{% blocktranslate count n=story.minutes %}Etwa {{ n }} Minute.{% plural %}Etwa {{ n }} Minuten.{% endblocktranslate %}</span></p></li>
+{% endfor %}</ul>
+{% endblock %}
+{% block scripts %}{% load static %}<script type="module" src="{% static "dorf/js/core.js" %}"></script>{% endblock %}

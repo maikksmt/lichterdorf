@@ -1,0 +1,24 @@
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b4a"/><stop offset=".45" stop-color="#4b4272"/><stop offset=".78" stop-color="#b0667f"/><stop offset="1" stop-color="#f0a884"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d739b"/><stop offset="1" stop-color="#b98aa3"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6a9e"/><stop offset="1" stop-color="#8c86b8"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c0e2"/><stop offset="1" stop-color="#8f93c6"/></linearGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e4f6"/><stop offset="1" stop-color="#a3a9d6"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f1fb"/><stop offset="1" stop-color="#c3c7e8"/></linearGradient>
+<linearGradient id="snow" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcc1e6"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffb869" stop-opacity=".28"/><stop offset="1" stop-color="#ffb869" stop-opacity="0"/></radialGradient>
+<radialGradient id="moonhalo"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+<symbol id="pine" viewBox="0 0 100 180" overflow="visible">
+<path d="M46 150h9v30h-9z" fill="#3d2f45"/>
+<path d="M50 4 82 66 68 63 92 112 76 108 100 156Q50 170 0 156L24 108 8 112 32 63 18 66z" fill="#2f5560"/>
+<path d="M50 4 82 66 68 63 92 112 76 108 100 156Q76 163 50 164z" fill="#3f6d73"/>
+<path d="M50 4 82 66Q72 57 64 62 56 50 50 58 44 48 36 60 28 56 18 66zM68 63 92 112Q80 102 72 108 62 94 52 104 42 92 30 106 20 100 8 112L32 63Q50 76 68 63zM76 108 100 156Q88 146 78 154 66 142 52 153 38 140 24 153 12 146 0 156L24 108Q50 122 76 108z" fill="url(#snow)" opacity=".93"/>
+</symbol>
+<symbol id="farmhouse" viewBox="-20 -26 40 26" overflow="visible">
+<path d="M-12 0v-10L0-19l12 9V0z" fill="#4e4678"/><path d="M-15-9 0-21 15-9l-2 2L0-17-13-7z" fill="#dcdcf2"/><circle r="17" cy="-5" fill="url(#glow)"/><path d="M-4-9h8v7h-8z" fill="#ffdf94"/>
+</symbol>
+<symbol id="lantern" viewBox="-60 -150 120 150" overflow="visible">
+<circle cy="-112" r="60" fill="url(#glow)"/><ellipse cy="2" rx="52" ry="9" fill="#ffd898" opacity=".45"/>
+<path d="M-3 0v-96h6V0zM-9 0h18l-3-9H-6z" fill="#2c2749"/><path d="M-10-126h20l-4 28H-6z" fill="#ffdf94"/><path d="M-13-126 0-138l13 12zM-7-98H7v4H-7z" fill="#2c2749"/><path d="M-13-126Q-8-137 0-141q8 4 13 15-6-4-13-4t-13 4z" fill="url(#snow)"/>
+</symbol>
+</defs>

@@ -1,0 +1,32 @@
+{% load i18n static %}<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lichterdorf</title>
+<meta name="description" content="Ein verschneites Dorf für stille Abende. A snowy village for quiet evenings.">
+<meta property="og:title" content="Lichterdorf">
+<meta property="og:description" content="Ein verschneites Dorf für stille Abende. A snowy village for quiet evenings.">
+{% if site_origin %}<meta property="og:image" content="{{ site_origin }}{% static "dorf/img/vorschau.jpg" %}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}<link rel="icon" href="{% static "dorf/img/icon.svg" %}" type="image/svg+xml">
+<link rel="manifest" href="{% url "manifest" %}">
+<link rel="stylesheet" href="{% static "dorf/css/dorf.css" %}">
+<script>
+{
+  let chosen = null;
+  try { chosen = JSON.parse(localStorage.getItem("lichterdorf:language")); } catch {}
+  const german = (navigator.languages || [navigator.language]).slice(0, 2).some((l) => /^de/i.test(l));
+  const language = chosen || (german ? "de" : "en");
+  location.replace(language === "de" ? "{% language "de" %}{% url "village" %}{% endlanguage %}" : "{% language "en" %}{% url "village" %}{% endlanguage %}");
+}
+</script>
+</head>
+<body class="plain">
+<main>
+<h1>Lichterdorf</h1>
+<p><a href="{% language "de" %}{% url "village" %}{% endlanguage %}">Auf Deutsch eintreten</a></p>
+<p><a lang="en" href="{% language "en" %}{% url "village" %}{% endlanguage %}">Enter in English</a></p>
+</main>
+</body>
+</html>

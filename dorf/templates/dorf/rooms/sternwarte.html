@@ -1,0 +1,14 @@
+{% extends "dorf/room.html" %}{% load i18n %}
+{% block theme %}#18213f{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+<div class="tools" id="figures">{% for figure in data %}<button type="button" class="quiet" data-figure="{{ figure.id }}">{{ figure.name }}</button>{% endfor %}<button type="button" class="quiet" data-figure="own">{% translate "Eigener Himmel" %}</button></div>
+<div class="stage dome">
+<svg id="sky" viewBox="0 0 1000 600" role="group" aria-label="{% translate "Sternenhimmel" %}"><defs><radialGradient id="deep" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#34406f"/><stop offset="1" stop-color="#121a36"/></radialGradient></defs>
+<path d="M-600-500h2200V1100H-600z" fill="url(#deep)"/><path d="M-600 760Q200 520 520 190T1600-300V20Q800 200 600 380T-100 1100H-600z" fill="#6d6aa8" opacity=".17"/>
+<g id="dust"></g><g id="lines"></g><line id="aim"/><g id="points"></g></svg>
+</div>
+<p id="caption" role="status"></p>
+<article id="tale" hidden><h2></h2><p></p><button type="button" id="next">{% translate "Nächstes Sternbild" %}</button></article>
+<form id="own" class="tools" hidden><label for="title">{% translate "Wie heißt dein Sternbild?" %}</label><input type="text" id="title" maxlength="28" autocomplete="off"><button>{% translate "Über das Dorf hängen" %}</button><button type="button" class="quiet" id="clear">{% translate "Neuer Himmel" %}</button></form>
+{% endblock %}
