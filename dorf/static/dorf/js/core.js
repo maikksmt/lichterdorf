@@ -84,18 +84,39 @@ export function at(event, element) {
 // ---- every page ----------------------------------------------------------
 
 const soundButton = $("#sound");
+audio.muted = memory.get("silent", false);
 function showSound() {
+  const waiting = !audio.muted && !audio.running;
+  soundButton.classList.toggle("waiting", waiting);
   soundButton.setAttribute("aria-pressed", String(!audio.muted));
+  $("span", soundButton).textContent = waiting ? soundButton.dataset.start : soundButton.dataset.name;
 }
-audio.muted = memory.get("muted", false);
 if (soundButton) {
   showSound();
+  audio.onchange(showSound);
   soundButton.addEventListener("click", () => {
-    audio.muted = !audio.muted;
-    memory.set("muted", audio.muted);
+    // The first press starts the sound, only later ones switch it off and on.
+    if (audio.running || audio.muted) {
+      audio.muted = !audio.muted;
+      memory.set("silent", audio.muted);
+    }
+    audio.start();
     showSound();
   });
 }
+
+/** What can be heard quietly in the background of each place. */
+const surroundings = {
+  village: { wind: 0.3 },
+  sternwarte: { wind: 0.22 },
+  lesestube: { fire: 0.4 },
+  katzenhaus: { fire: 0.28 },
+  backstube: { kettle: 0.4 },
+  puzzlezimmer: { fire: 0.4 },
+  poststube: { fire: 0.32, clock: 0.22 },
+};
+const place = document.body.dataset.room ?? document.body.className;
+for (const [name, volume] of Object.entries(surroundings[place] ?? {})) audio.ambience(name, volume, 1);
 
 $("#language")?.addEventListener("click", (event) => {
   memory.set("language", event.currentTarget.hreflang);

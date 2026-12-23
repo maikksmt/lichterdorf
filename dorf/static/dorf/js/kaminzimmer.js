@@ -166,7 +166,7 @@ $("#log").addEventListener("click", () => {
 
 // ---- sounds ---------------------------------------------------------------
 const sliders = $$("[data-sound]");
-const loudness = { fire: 1, wind: 0.5, kettle: 1.3, clock: 0.6, purr: 1 };
+const loudness = { fire: 1, wind: 0.7, kettle: 1, clock: 0.6, purr: 1 };
 function mix() {
   for (const slider of sliders) {
     const { sound } = slider.dataset;

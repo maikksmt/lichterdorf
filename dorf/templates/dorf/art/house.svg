@@ -1,4 +1,4 @@
-<a class="house" href="{% url "room" house.room.slug %}" data-house="{{ house.room.slug }}" aria-label="{{ house.room.name }}" transform="translate({{ house.x }} {{ house.y }}) scale({{ house.scale }})">
+<a class="house" href="{% url "room" house.room.slug %}" data-house="{{ house.room.slug }}" aria-label="{{ house.room.name }}" style="--tall:{{ house.tall }}" transform="translate({{ house.x }} {{ house.y }}) scale({{ house.scale }})">
 <ellipse cx="-16" cy="5" rx="104" ry="12" fill="#7f85bd" opacity=".5"/>
 <ellipse class="spill" cy="12" rx="92" ry="15" fill="#ffd898"/>
 {% if house.chimney %}<g class="smoke" transform="translate({{ house.chimney }})"><circle r="9"/><circle r="9"/><circle r="9"/></g>{% endif %}

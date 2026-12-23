@@ -7,16 +7,25 @@ let noiseBuffer = null;
 let muted = false;
 const waiting = [];
 
-const VOLUME = 0.8;
+const VOLUME = 1;
+
+const listeners = [];
+const report = () => listeners.forEach((listener) => listener());
 
 function start() {
   if (context) {
-    if (context.state === "suspended") context.resume();
+    // iPhones also know "interrupted", for example after a call.
+    if (context.state !== "running") context.resume().catch(() => {});
     return;
   }
   const Context = window.AudioContext || window.webkitAudioContext;
   if (!Context) return;
+  // Without this, an iPhone stays silent whenever its ring switch is off.
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+  } catch { /* older systems */ }
   context = new Context();
+  context.addEventListener("statechange", report);
   master = context.createGain();
   master.gain.value = muted ? 0 : VOLUME;
   const limiter = context.createDynamicsCompressor();
@@ -27,17 +36,21 @@ function start() {
   const samples = noiseBuffer.getChannelData(0);
   for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
 
+  if (context.state !== "running") context.resume().catch(() => {});
   waiting.splice(0).forEach((job) => job());
+  report();
 }
 
-// Browsers only allow sound after a touch, click or key press.
-for (const type of ["pointerup", "keydown", "click"]) {
-  addEventListener(type, start, { capture: true, passive: true });
+// Browsers only allow sound after a touch, click or key press. The sound
+// button is left out: it decides for itself what a press means.
+for (const type of ["pointerup", "touchend", "keydown", "click"]) {
+  addEventListener(type, (event) => {
+    if (!event.target.closest?.("#sound")) start();
+  }, { capture: true, passive: true });
 }
 document.addEventListener("visibilitychange", () => {
-  if (!context) return;
   // The fire may keep crackling in a background tab; that is the point of it.
-  if (!document.hidden && context.state === "suspended") context.resume();
+  if (context && !document.hidden && context.state !== "running") context.resume().catch(() => {});
 });
 
 const whenReady = (job) => (context ? job() : waiting.push(job));
@@ -88,10 +101,12 @@ function burst(output, { frequency, q = 1, length, volume, type = "bandpass", wh
 
 const recipes = {
   fire(output) {
-    noise().connect(filter("lowpass", 210)).connect(gain(0.55)).connect(output);
-    const hiss = gain(0.02);
+    noise().connect(filter("lowpass", 210)).connect(gain(0.6)).connect(output);
+    // Phone speakers cannot play the deep part, so the fire also breathes higher up.
+    noise().connect(filter("bandpass", 750, 0.6)).connect(gain(0.16)).connect(output);
+    const hiss = gain(0.05);
     noise().connect(filter("bandpass", 2600, 0.4)).connect(hiss).connect(output);
-    wobble(hiss.gain, 0.31, 0.012);
+    wobble(hiss.gain, 0.31, 0.03);
     const crackle = () => {
       if (output.gain.value > 0.01) {
         const many = Math.random() < 0.18 ? 5 : 1;
@@ -100,7 +115,7 @@ const recipes = {
             frequency: 900 + Math.random() * 3800,
             q: 2.5,
             length: 0.012 + Math.random() * 0.05,
-            volume: 0.12 + Math.random() ** 3 * 0.9,
+            volume: 0.3 + Math.random() ** 3 * 2,
             when: i * Math.random() * 0.09,
           });
         }
@@ -110,23 +125,23 @@ const recipes = {
     crackle();
   },
   wind(output) {
-    const body = filter("bandpass", 420, 1.6);
-    const level = gain(0.45);
+    const body = filter("bandpass", 560, 1.3);
+    const level = gain(1.1);
     noise().connect(body).connect(level).connect(output);
     wobble(body.frequency, 0.07, 190);
     wobble(body.frequency, 0.19, 70);
-    wobble(level.gain, 0.11, 0.22);
-    const whistle = gain(0.035);
+    wobble(level.gain, 0.11, 0.5);
+    const whistle = gain(0.1);
     noise().connect(filter("bandpass", 1150, 14)).connect(whistle).connect(output);
-    wobble(whistle.gain, 0.05, 0.035);
+    wobble(whistle.gain, 0.05, 0.09);
   },
   clock(output) {
     let tock = false;
     setInterval(() => {
       if (output.gain.value < 0.01) return;
       tock = !tock;
-      burst(output, { frequency: tock ? 1500 : 2100, q: 9, length: 0.05, volume: 1.4 });
-      burst(output, { frequency: 300, q: 3, length: 0.06, volume: 0.35 });
+      burst(output, { frequency: tock ? 1500 : 2100, q: 9, length: 0.05, volume: 3 });
+      burst(output, { frequency: 420, q: 3, length: 0.06, volume: 0.9 });
     }, 1000);
   },
   purr(output) {
@@ -134,15 +149,15 @@ const recipes = {
     const chop = gain(0.5);
     const breath = gain(0.6);
     noise().connect(filter("lowpass", 260)).connect(chop).connect(breath).connect(output);
-    noise().connect(filter("bandpass", 700, 0.8)).connect(gain(0.1)).connect(chop);
+    noise().connect(filter("bandpass", 620, 0.7)).connect(gain(0.5)).connect(chop);
     wobble(chop.gain, 25.5, 0.5);
     wobble(breath.gain, 0.42, 0.35);
   },
   kettle(output) {
-    const level = gain(0.1);
-    noise().connect(filter("bandpass", 520, 1.2)).connect(level).connect(output);
-    wobble(level.gain, 7.3, 0.035);
-    wobble(level.gain, 0.13, 0.04);
+    const level = gain(0.4);
+    noise().connect(filter("bandpass", 640, 1.2)).connect(level).connect(output);
+    wobble(level.gain, 7.3, 0.12);
+    wobble(level.gain, 0.13, 0.14);
     const bubble = () => {
       if (output.gain.value > 0.01) {
         const now = context.currentTime;
@@ -150,7 +165,7 @@ const recipes = {
         const from = 260 + Math.random() * 380;
         oscillator.frequency.setValueAtTime(from, now);
         oscillator.frequency.exponentialRampToValueAtTime(from * 1.9, now + 0.05);
-        const shape = gain(0.05);
+        const shape = gain(0.16);
         shape.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
         oscillator.connect(shape).connect(output);
         oscillator.start(now);
@@ -165,6 +180,14 @@ const recipes = {
 const running = new Map();
 
 export const audio = {
+  start,
+  /** True once the browser really lets sound out. */
+  get running() {
+    return context?.state === "running";
+  },
+  onchange(listener) {
+    listeners.push(listener);
+  },
   get muted() {
     return muted;
   },

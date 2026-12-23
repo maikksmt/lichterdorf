@@ -30,6 +30,13 @@ STREET = {
     "spieluhr": (1236, 754, "1.1", "", True),
     "puzzlezimmer": (1446, 784, "1.05", "-40 -186", True),
 }
+# On narrow, upright screens the houses climb the slope in two columns instead.
+STREET_TALL = {
+    "sternwarte": (556, -42, "1.08"), "poststube": (1044, -14, "1.1"),
+    "lesestube": (556, 266, "0.98"), "kaminzimmer": (1034, 246, "1.05"),
+    "backstube": (562, 556, "1.08"), "katzenhaus": (1046, 528, "1.06"),
+    "puzzlezimmer": (562, 834, "1.08"), "spieluhr": (1040, 838, "1.0"),
+}
 BAUBLES = [(-14, -206), (16, -190), (-4, -168), (-30, -150), (30, -146), (2, -128), (-44, -98),
            (22, -104), (48, -84), (-16, -86), (-56, -52), (-26, -46), (8, -56), (38, -40), (60, -36)]
 
@@ -38,8 +45,9 @@ def _houses(in_front):
     for room in ROOMS:
         x, y, scale, chimney, front = STREET[room.slug]
         if front == in_front:
+            tall = "translate({}px,{}px) scale({})".format(*STREET_TALL[room.slug])
             width = 2 * round(len(str(room.name)) * 5.2 + 12)  # even, so half stays whole
-            yield {"room": room, "x": x, "y": y, "scale": scale, "chimney": chimney,
+            yield {"room": room, "x": x, "y": y, "scale": scale, "chimney": chimney, "tall": tall,
                    "width": width, "half": width // 2}
 
 

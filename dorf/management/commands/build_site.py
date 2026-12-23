@@ -39,6 +39,8 @@ class Command(BaseCommand):
             shutil.rmtree(output)
         output.mkdir(parents=True)
 
+        call_command("collectstatic", interactive=False, clear=True, verbosity=0)
+
         client = Client()
         count = 0
         prefix = settings.BASE_PATH
@@ -54,7 +56,6 @@ class Command(BaseCommand):
             target.write_bytes(response.content)
             count += 1
 
-        call_command("collectstatic", interactive=False, clear=True, verbosity=0)
         shutil.copytree(settings.STATIC_ROOT, output / "static")
         (output / ".nojekyll").touch()  # serve the files exactly as they are
         self.stdout.write(self.style.SUCCESS(f"{count} pages written to {output}"))

@@ -64,3 +64,7 @@ TIME_ZONE = "Europe/Berlin"
 
 STATIC_URL = f"{BASE_PATH}/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+if not DEBUG:
+    # The finished site carries a fingerprint in every file name. GitHub Pages
+    # lets browsers keep files for a while; this way old and new never mix.
+    STORAGES = {"staticfiles": {"BACKEND": "dorf.storage.FingerprintStorage"}}

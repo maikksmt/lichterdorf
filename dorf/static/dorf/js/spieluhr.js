@@ -158,7 +158,7 @@ function advance(amount) {
   for (let step = Math.max(0, Math.ceil(before)); step < position && step < steps; step++) {
     for (let row = 0; row < ROWS; row++) {
       if (!holes.has(step * ROWS + row)) continue;
-      audio.pluck(SCALE[row] + OCTAVE_UP, { volume: 0.26 });
+      audio.pluck(SCALE[row] + OCTAVE_UP, { volume: 0.42 });
       ringing[row] = 1;
     }
   }
@@ -241,7 +241,7 @@ canvas.addEventListener("pointerup", (event) => {
       const hole = step * ROWS + row;
       if (!holes.delete(hole)) {
         holes.add(hole);
-        audio.pluck(SCALE[row] + OCTAVE_UP, { volume: 0.26 });
+        audio.pluck(SCALE[row] + OCTAVE_UP, { volume: 0.42 });
         ringing[row] = 1;
         if (step >= steps - 4 && steps < 288) steps += 16;
       }

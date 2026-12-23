@@ -267,6 +267,9 @@ msgstr "Settings"
 msgid "Ton"
 msgstr "Sound"
 
+msgid "Ton starten"
+msgstr "Start sound"
+
 #, python-format
 msgid "Nebenan: %(name)s"
 msgstr "Next door: %(name)s"

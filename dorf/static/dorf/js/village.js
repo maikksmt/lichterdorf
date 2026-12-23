@@ -35,13 +35,13 @@ $("#reset").addEventListener("click", () => {
 
 // ---- sky ------------------------------------------------------------------
 const stars = $("#stars");
-for (let i = 0; i < 150; i++) {
-  const y = -380 + Math.random() ** 0.9 * 690;
+for (let i = 0; i < 230; i++) {
+  const y = -680 + Math.random() * 980;
   const star = make("circle", {
     cx: random(0, 1600).toFixed(0),
     cy: y.toFixed(0),
     r: random(0.8, 2.3).toFixed(1),
-    opacity: Math.max(0.15, 0.95 - (y + 380) / 900).toFixed(2),
+    opacity: Math.max(0.15, 0.95 - (y + 680) / 1200).toFixed(2),
   }, stars);
   if (i % 5 === 0) {
     star.classList.add("twinkle");
@@ -153,13 +153,3 @@ setTimeout(foxWalk, 9000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !fox.classList.contains("out")) setTimeout(foxWalk, 12000);
 });
-
-// On narrow screens the street is wider than the window: begin at the tree.
-const street = $(".street");
-const remembered = memory.get("street");
-const range = street.scrollWidth - street.clientWidth;
-if (range > 0) street.scrollLeft = (remembered ?? 0.5) * range;
-street.addEventListener("scroll", () => {
-  const now = street.scrollWidth - street.clientWidth;
-  if (now > 0) memory.set("street", street.scrollLeft / now);
-}, { passive: true });
