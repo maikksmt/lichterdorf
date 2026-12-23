@@ -637,8 +637,8 @@ msgstr "Show me where they glow"
 msgid "Die Seite liegt auf den Servern von GitHub (GitHub Pages). Wie bei jedem Webseitenaufruf erfährt GitHub dabei deine IP-Adresse und speichert sie aus Sicherheitsgründen. Schriften, Bilder und Klänge kommen von derselben Adresse."
 msgstr "The site is hosted on GitHub's servers (GitHub Pages). As with every website you open, GitHub learns your IP address and stores it for security reasons. Fonts, pictures and sounds come from the same address."
 
-msgid "Auf der Dorfseite fragt dein Browser außerdem einen kleinen Zähldienst, wie viele Lichter am Hang brennen. Er läuft bei Cloudflare, das dabei deine IP-Adresse erfährt. Zündest du ein Licht an, speichert der Dienst den Zeitpunkt. Gegen Missbrauch merkt er sich höchstens etwa einen Tag lang einen verschlüsselten Abdruck deiner IP-Adresse, nicht die Adresse selbst."
-msgstr "On the village page your browser also asks a small counting service how many lights are burning on the hill. It runs at Cloudflare, which learns your IP address in the process. If you light a light, the service stores the time. To prevent misuse it keeps an encrypted imprint of your IP address for about a day at most, never the address itself."
+msgid "Auf der Dorfseite fragt dein Browser außerdem einen kleinen Zähldienst, wie viele Lichter am Hang brennen. Er läuft bei Cloudflare, das dabei deine IP-Adresse erfährt. Zündest du ein Licht an, zählt der Dienst es zur laufenden Stunde, mehr nicht. Gegen Missbrauch merkt er sich höchstens etwa einen Tag lang einen verschlüsselten Abdruck deiner IP-Adresse, nicht die Adresse selbst."
+msgstr "On the village page your browser also asks a small counting service how many lights are burning on the hill. It runs at Cloudflare, which learns your IP address in the process. If you light a light, the service adds it to the count for the current hour, nothing more. To prevent misuse it keeps an encrypted imprint of your IP address for about a day at most, never the address itself."
 
 msgid "Datenschutzerklärung von Cloudflare"
 msgstr "Cloudflare's privacy policy"

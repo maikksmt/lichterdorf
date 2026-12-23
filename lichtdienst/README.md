@@ -8,7 +8,7 @@ Danach die Adresse des Workers (`https://lichterdorf-lichtdienst.<name>.workers.
 
 ## Was gespeichert wird
 
-- **Je Licht ein Zeitpunkt.** Nach sieben Tagen erlischt es und wird gelöscht.
+- **Je Stunde die Anzahl der Lichter.** Nach sieben Tagen erlöschen sie und werden gelöscht.
 - **Gegen Missbrauch ein Streuwert der IP-Adresse**, gebildet mit einem zufälligen Schlüssel. Beides wird spätestens nach etwa einem Tag gelöscht. Die Adresse selbst wird nicht gespeichert.
 
 Keine Cookies, keine Protokolle. Ausprobieren: `npm install && npm run dev`.
