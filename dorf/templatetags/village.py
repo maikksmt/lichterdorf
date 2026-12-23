@@ -33,12 +33,25 @@ _PLOTS = [
 ]
 # These stand free of trees, roofs and text on every screen size, so they come
 # first: whoever leaves an early light can find it again, also on a phone.
-_CLEAR = [18, 35, 24, 44, 77, 45, 52, 93, 166, 73, 187, 134, 141, 125, 195, 189, 162, 159, 223, 182, 214]
+_CLEAR = [44, 35, 24, 77, 45, 52, 93, 166, 73, 187, 134, 141, 125, 195, 189, 162, 159, 223, 182, 214]
+# This one stays dark until the visitor lights it, then it is theirs.
+_OWN = 18
+_OWN_PLOT = _PLOTS[_OWN]
 _PLOTS = [(x, y, max(s, 1.05)) for x, y, s in map(_PLOTS.__getitem__, _CLEAR)] + [
-    plot for i, plot in enumerate(_PLOTS) if i not in _CLEAR
+    plot for i, plot in enumerate(_PLOTS) if i not in _CLEAR and i != _OWN
 ]
+
+
+def _plot(x, y, scale):
+    return {"x": x, "y": max(y, round(_crest(x) + 14)), "s": round(scale, 2)}
 
 
 @register.simple_tag
 def hill_plots(lights):
-    return [{"x": x, "y": max(y, round(_crest(x) + 14)), "s": round(s, 2)} for x, y, s in _PLOTS[: max(0, lights)]]
+    return [_plot(*plot) for plot in _PLOTS[: max(0, lights)]]
+
+
+@register.simple_tag
+def own_plot():
+    x, y, scale = _OWN_PLOT
+    return _plot(x, y, max(scale, 1.2))

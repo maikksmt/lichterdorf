@@ -10,7 +10,8 @@
 </div>
 <div class="street"><div class="panorama">
 {% include "dorf/art/scene.svg" %}
-</div>
+{% if light_service %}<button type="button" id="invite" hidden>{% translate "Zünde hier ein Licht an" %}</button>
+{% endif %}</div>
 </div>
 <canvas id="flakes" aria-hidden="true"></canvas>
 <div class="stops" role="group" aria-label="{% translate "Durch das Dorf gehen" %}">{% for n in "1234" %}<button type="button" aria-label="{% blocktranslate %}Dorfstraße, Abschnitt {{ n }}{% endblocktranslate %}"></button>{% endfor %}</div>
@@ -60,6 +61,7 @@
 "burning": "{% translate "Gerade brennen dort {n} Lichter." %}",
 "today_one": "{% translate "Eines davon kam in den letzten 24 Stunden dazu." %}",
 "today": "{% translate "{n} davon kamen in den letzten 24 Stunden dazu." %}",
+"lit": "{% translate "Dein Licht brennt. Alle, die herkommen, sehen es." %}",
 "mine": "{% translate "Deines ist dabei." %}",
 "enough": "{% translate "Von hier aus wurden heute schon genug Lichter angezündet. Morgen geht es wieder." %}",
 "blown": "{% translate "Das Streichholz ist ausgegangen. Versuch es gleich noch einmal." %}",

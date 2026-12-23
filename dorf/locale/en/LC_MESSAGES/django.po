@@ -675,3 +675,9 @@ msgstr "Enough lights have been lit from here today. You can light one again tom
 
 msgid "Das Streichholz ist ausgegangen. Versuch es gleich noch einmal."
 msgstr "The match went out. Try again in a moment."
+
+msgid "Zünde hier ein Licht an"
+msgstr "Light a window here"
+
+msgid "Dein Licht brennt. Alle, die herkommen, sehen es."
+msgstr "Your light is burning. Everybody who comes here can see it."

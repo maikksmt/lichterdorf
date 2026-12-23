@@ -77,7 +77,7 @@ function pulse(farmhouse) {
   const circle = make("circle", { cx: x, cy: y - 6, r: 4, class: "ring" }, hill);
   circle.addEventListener("animationend", () => circle.remove());
 }
-$("#showhill").addEventListener("click", () => ring($$("use", hill)));
+$("#showhill").addEventListener("click", () => ring([...$$("use", hill), ...$$("#own.lit")]));
 
 const { service, stars: starCount } = $(".hillside").dataset;
 if (service) {
@@ -88,12 +88,33 @@ if (service) {
   const stars = Number(starCount);
   let drawn = null;
 
+  // One farmhouse stays dark until the visitor lights it. It pulses softly, and
+  // for a few seconds a small label says what it is for.
+  const own = $("#own");
+  const invite = $("#invite");
+  function place() {
+    const house = $(".dark", own).getBoundingClientRect();
+    const frame = $(".panorama").getBoundingClientRect();
+    invite.style.left = `${house.x + house.width / 2 - frame.x}px`;
+    invite.style.top = `${house.y - frame.y - 8}px`;
+  }
+  addEventListener("resize", place);
+  setTimeout(() => {
+    invite.classList.add("shown");
+    setTimeout(() => invite.classList.remove("shown"), 12_000);
+  }, 2500);
+
   const mine = () => Date.now() - memory.get("light", 0) < WEEK;
 
   function draw({ lights, today }) {
     const total = stars + lights;
     const known = drawn;
-    drawn = Math.min(total, plots.length);
+    const lit = mine() && lights > 0;
+    drawn = Math.min(total - lit, plots.length);
+    own.classList.remove("hidden");
+    own.classList.toggle("lit", lit);
+    invite.hidden = mine();
+    if (!lit) place();
     const houses = $$("use", hill);
     houses.slice(drawn).forEach((house) => house.remove());
     for (const { x, y, s } of plots.slice(houses.length, drawn)) {
@@ -101,7 +122,7 @@ if (service) {
       house.setAttribute("transform", `translate(${x} ${y}) scale(${s})`);
       if (known !== null) pulse(house); // somebody has just lit it
     }
-    $("#showhill").parentElement.hidden = !drawn;
+    $("#showhill").parentElement.hidden = !total;
     burning.textContent = [
       total === 0 ? text("burning_none") : total === 1 ? text("burning_one") : text("burning", { n: total }),
       today === 0 || total < 2 ? "" : today === 1 ? text("today_one") : text("today", { n: today }),
@@ -118,23 +139,36 @@ if (service) {
     } catch { /* without the service the stars still shine */ }
   }
 
-  $("button", offer).addEventListener("click", async (event) => {
-    const button = event.currentTarget;
-    button.disabled = true;
+  let busy = false;
+  /** Lights the visitor's farmhouse. Says how it went. */
+  async function light() {
+    if (busy || mine()) return null;
+    busy = true;
     try {
       const response = await fetch(`${service}/lights`, { method: "POST" });
-      if (response.status === 429) burning.textContent = text("enough");
-      else if (!response.ok) throw new Error(response.status);
-      else {
-        memory.set("light", Date.now());
-        draw(await response.json());
-        ring($$("use", hill).slice(-1));
-      }
+      if (response.status === 429) return "enough";
+      if (!response.ok) return "blown";
+      memory.set("light", Date.now());
+      draw(await response.json());
+      return "lit";
     } catch {
-      burning.textContent = text("blown");
+      return "blown";
+    } finally {
+      busy = false;
     }
-    button.disabled = false;
+  }
+  $("button", offer).addEventListener("click", async () => {
+    const result = await light();
+    if (result === "lit") ring([own]);
+    else if (result) burning.textContent = text(result);
   });
+  const onHill = async () => {
+    const result = await light();
+    if (result === "lit") pulse(own);
+    if (result) speak(result);
+  };
+  own.addEventListener("click", onHill);
+  invite.addEventListener("click", onHill);
 
   look();
   setInterval(look, 90_000);

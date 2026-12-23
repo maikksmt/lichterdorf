@@ -121,6 +121,7 @@ class HillTest(SimpleTestCase):
             page = self.client.get("/de/").content.decode()
             self.assertIn('data-service="https://licht.example"', page)
             self.assertIn('id="lightup"', page)
+            self.assertIn('id="own"', page)
             self.assertIn("Cloudflare", self.client.get("/de/ueber/").content.decode())
         self.assertNotIn("Cloudflare", self.client.get("/de/ueber/").content.decode())
 

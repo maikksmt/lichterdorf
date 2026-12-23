@@ -90,6 +90,16 @@ button,input,textarea,select{font:inherit;color:inherit}
 .scene{min-height:100vw}.stops button:nth-child(n+3){display:none}}
 .ring{fill:none;stroke:#ffe9b0;stroke-width:3;opacity:0;animation:ring 1.6s ease-out 4}
 @keyframes ring{0%{opacity:0;r:4px}25%{opacity:1}100%{opacity:0;r:44px}}
+/* The dark farmhouse on the hill that waits for the visitor's own light. */
+#own.hidden,#own .light,#own.lit .dark,#own.lit .beckon,#own.lit .touch{display:none}
+#own.lit .light{display:inline}
+#own{cursor:pointer}#own.lit{cursor:auto}
+#own .touch{fill:transparent}
+#own .beckon{fill:#ffe9b0;opacity:.22;animation:beckon 3.6s ease-in-out infinite}
+@keyframes beckon{0%,100%{opacity:.08;r:13px}50%{opacity:.5;r:21px}}
+#invite{position:absolute;translate:-50% -100%;padding:6px 12px;border:0;border-radius:11px;background:#fff6e4;color:var(--ink);font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
+#invite::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:6px solid transparent;border-top-color:#fff6e4;border-bottom:0}
+#invite.shown,#invite:focus-visible,.panorama:has(#own:hover) #invite{opacity:1;pointer-events:auto}
 .intro{position:absolute;z-index:2;left:var(--gutter);top:calc(52px + env(safe-area-inset-top,0px));max-width:min(540px,82vw);color:var(--snow);pointer-events:none;text-shadow:0 1px 14px #1d2b4acc}
 .intro h1{font-size:clamp(46px,7vw,88px);margin-bottom:.12em;color:#fff3d6}
 .intro p{font-size:clamp(18px,1.6vw,21px);line-height:1.35;margin-bottom:.4em}
