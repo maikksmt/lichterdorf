@@ -5,6 +5,7 @@ import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
+from django.contrib.staticfiles.finders import find
 from django.core.management import call_command
 from django.test import SimpleTestCase, override_settings
 from django.test.utils import override_script_prefix
@@ -81,6 +82,22 @@ class ContentTest(SimpleTestCase):
             for figure in content.constellations(language):
                 used = {star for line in figure["lines"] for star in line}
                 self.assertEqual(used, set(range(len(figure["stars"]))), figure["id"])
+
+
+class NarrationTest(SimpleTestCase):
+    """Every story has been recorded with both voices, word for word as printed."""
+
+    def test_recordings_match_the_texts(self):
+        for language in LANGUAGES:
+            for story in content.stories(language):
+                record = content.narration(language)[story.slug]
+                with self.subTest(story=story.slug, language=language):
+                    self.assertEqual(record["text"], story.fingerprint, "The text has changed: record it again.")
+                    for voice in content.VOICES:
+                        cues = record["cues"][voice]
+                        self.assertEqual(len(cues), len(story.paragraphs) + 1)
+                        self.assertEqual(cues, sorted(cues))
+                        self.assertTrue(find(f"dorf/voice/{language}/{story.slug}-{voice}.mp3"))
 
 
 class HillTest(SimpleTestCase):

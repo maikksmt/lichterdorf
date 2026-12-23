@@ -83,32 +83,61 @@ export function at(event, element) {
 
 // ---- every page ----------------------------------------------------------
 
+// The slider goes from 0 to 100. At 70 everything sounds as it was mixed.
 const soundButton = $("#sound");
+const panel = $("#loudness");
+const slider = $("#volume");
+const switchOff = $("#mute");
+const levelOf = (value) => (value / 70) ** 1.5;
+audio.level = levelOf(memory.get("volume", 70));
 audio.muted = memory.get("silent", false);
+
 function showSound() {
   const waiting = !audio.muted && !audio.running;
   soundButton.classList.toggle("waiting", waiting);
-  soundButton.setAttribute("aria-pressed", String(!audio.muted));
+  soundButton.classList.toggle("off", audio.muted || audio.level === 0);
   $("span", soundButton).textContent = waiting ? soundButton.dataset.start : soundButton.dataset.name;
+  switchOff.textContent = audio.muted ? switchOff.dataset.on : switchOff.dataset.off;
+}
+function openPanel(open) {
+  panel.hidden = !open;
+  soundButton.setAttribute("aria-expanded", String(open));
+}
+export function silence(silent) {
+  audio.muted = silent;
+  memory.set("silent", silent);
 }
 if (soundButton) {
+  slider.value = memory.get("volume", 70);
   showSound();
   audio.onchange(showSound);
   soundButton.addEventListener("click", () => {
-    // The first press starts the sound, only later ones switch it off and on.
-    if (audio.running || audio.muted) {
-      audio.muted = !audio.muted;
-      memory.set("silent", audio.muted);
-    }
+    // The first press starts the sound, later ones open the volume control.
+    const first = !audio.running && !audio.muted;
     audio.start();
+    if (!first) openPanel(panel.hidden);
     showSound();
+  });
+  slider.addEventListener("input", () => {
+    if (audio.muted) silence(false);
+    audio.level = levelOf(slider.value);
+    memory.set("volume", Number(slider.value));
+  });
+  switchOff.addEventListener("click", () => silence(!audio.muted));
+  addEventListener("pointerdown", (event) => {
+    if (!panel.hidden && !event.target.closest("#loudness, #sound")) openPanel(false);
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || panel.hidden) return;
+    openPanel(false);
+    soundButton.focus();
   });
 }
 
 /** What can be heard quietly in the background of each place. */
 const surroundings = {
-  village: { wind: 0.3 },
-  sternwarte: { wind: 0.22 },
+  village: { wind: 0.15 },
+  sternwarte: { wind: 0.11 },
   lesestube: { fire: 0.6 },
   katzenhaus: { fire: 0.4 },
   backstube: { kettle: 0.4 },

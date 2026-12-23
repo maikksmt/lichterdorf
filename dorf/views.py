@@ -86,13 +86,20 @@ def room(request, slug):
 
 
 def story(request, slug):
-    shelf = content.stories(get_language())
+    language = get_language()
+    shelf = content.stories(language)
     for index, item in enumerate(shelf):
         if item.slug == slug:
             context = {
                 "story": item,
                 "next_story": shelf[(index + 1) % len(shelf)],
                 "room": ROOMS_BY_SLUG["lesestube"],
+                "narration": {
+                    "cues": content.narration(language)[slug]["cues"],
+                    "files": {
+                        voice: static(f"dorf/voice/{language}/{slug}-{voice}.mp3") for voice in content.VOICES
+                    },
+                },
             }
             return render(request, "dorf/rooms/story.html", context)
     raise Http404(slug)

@@ -41,6 +41,8 @@ ROOMS = [
         {
             "read": _("Vorlesen"),
             "stop": _("Anhalten"),
+            "resume": _("Weiter vorlesen"),
+            "unheard": _("Die Aufnahme lässt sich gerade nicht laden. Bist du mit dem Internet verbunden?"),
         },
     ),
     Room(
@@ -92,6 +94,8 @@ ROOMS = [
         {
             "play": _("Kurbel drehen"),
             "stop": _("Anhalten"),
+            "resume": _("Weiter vorlesen"),
+            "unheard": _("Die Aufnahme lässt sich gerade nicht laden. Bist du mit dem Internet verbunden?"),
             "copied": _("Der Link zu deiner Melodie ist kopiert."),
             "link": _("Dein Link:"),
             "blank": _("Ein leerer Streifen. Tippe hinein, wo es klingen soll."),

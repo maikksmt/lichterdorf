@@ -7,9 +7,11 @@
 {% block main %}
 <article class="page" id="story">
 <h1>{{ story.title }}</h1>
-<div class="tools"><button type="button" id="read" hidden>{% translate "Vorlesen" %}</button><button type="button" class="quiet" id="smaller" aria-label="{% translate "Kleinere Schrift" %}">A−</button><button type="button" class="quiet" id="larger" aria-label="{% translate "Größere Schrift" %}">A+</button></div>
+<div class="tools"><button type="button" id="read">{% translate "Vorlesen" %}</button><button type="button" class="quiet" id="smaller" aria-label="{% translate "Kleinere Schrift" %}">A−</button><button type="button" class="quiet" id="larger" aria-label="{% translate "Größere Schrift" %}">A+</button>
+<fieldset class="voices"><legend>{% translate "Wer liest vor?" %}</legend><label><input type="radio" name="voice" value="frau" checked><span>{% translate "Eine Frau" %}</span></label><label><input type="radio" name="voice" value="mann"><span>{% translate "Ein Mann" %}</span></label></fieldset></div>
+<p id="caption" role="status"></p>
 {% for paragraph in story.paragraphs %}<p>{{ paragraph }}</p>
 {% endfor %}</article>
 {% endblock %}
 {% block footer %}<footer class="leave"><a href="{% url "room" "lesestube" %}">{% translate "Zurück zum Regal" %}</a><a href="{% url "story" next_story.slug %}">{% blocktranslate with title=next_story.title %}Weiterlesen: {{ title }}{% endblocktranslate %}</a></footer>{% endblock %}
-{% block scripts %}{{ room.texts|json_script:"texts" }}<script type="module" src="{% static "dorf/js/story.js" %}"></script>{% endblock %}
+{% block scripts %}{{ room.texts|json_script:"texts" }}{{ narration|json_script:"narration" }}<script type="module" src="{% static "dorf/js/story.js" %}"></script>{% endblock %}

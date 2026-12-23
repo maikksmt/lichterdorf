@@ -40,9 +40,16 @@ button,input,textarea,select{font:inherit;color:inherit}
 .bar a:hover,.bar button:hover{background:color-mix(in srgb,currentColor 13%,transparent)}
 .bar svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .bar .back{margin-left:-12px}
+.bar a,.bar button{white-space:nowrap}
+@media (max-width:389px){.bar{gap:4px}.bar nav{gap:0}.bar a,.bar button{padding-inline:8px;gap:5px}.bar .back{margin-left:-8px}#loudness button{gap:0}}
 #sound.waiting{background:var(--light);color:#2c2749}
-#sound .mute,#sound[aria-pressed=false] .waves{display:none}
-#sound[aria-pressed=false] .mute{display:inline}
+#sound .mute,#sound.off .waves{display:none}
+#sound.off .mute{display:inline}
+#loudness{--text:#fff3d6;--wall:#2c2749;--key:#e9a93a;position:absolute;z-index:5;top:calc(100% - 2px);right:var(--gutter);width:min(300px,calc(100vw - 2*var(--gutter)));padding:14px 18px;border-radius:16px;background:#2c2749;color:#fff3d6;box-shadow:0 8px 30px #120e2a88}
+#loudness[hidden]{display:none}
+#loudness label{font-weight:700}
+#loudness button{justify-content:center;width:100%;background:#4a4374}
+#loudness button:hover{background:#5a5289}
 
 .leave{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:18px var(--gutter) calc(22px + env(safe-area-inset-bottom,0px));font-weight:700}
 .leave a{padding:10px 0}

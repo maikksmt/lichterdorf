@@ -3,12 +3,14 @@
 They are plain files below ``content/<language>/`` so that anyone can add or
 correct one without touching Python.
 """
+import hashlib
 import json
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+VOICES = ("frau", "mann")
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,11 @@ class Story:
     def minutes(self):
         words = sum(len(p.split()) for p in self.paragraphs)
         return max(1, round(words / 170))
+
+    @property
+    def fingerprint(self):
+        """Changes with every word, so that no recording outlives its text."""
+        return hashlib.sha256("\n".join((self.title, *self.paragraphs)).encode()).hexdigest()[:16]
 
 
 @dataclass(frozen=True)
@@ -43,6 +50,12 @@ def stories(language):
         slug = path.stem.split("-", 1)[1]  # "1-katze.txt" -> "katze"
         result.append(Story(slug, title, teaser, tuple(paragraphs)))
     return result
+
+
+@cache
+def narration(language):
+    """For every story and voice, the second at which each paragraph begins."""
+    return json.loads((ROOT / language / "narration.json").read_text("utf-8"))
 
 
 @cache

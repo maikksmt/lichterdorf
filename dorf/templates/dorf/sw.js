@@ -7,6 +7,7 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || !request.url.startsWith(self.location.origin + HOME)) return;
+  if (request.headers.has("range")) return; // recordings are streamed, the browser does that best
   event.respondWith(
     fetch(request)
       .then((response) => {

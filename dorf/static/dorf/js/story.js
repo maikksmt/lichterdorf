@@ -1,7 +1,8 @@
-import { $, $$, memory, text, clamp, calm } from "./core.js";
+import { $, $$, memory, text, say, silence, clamp, calm } from "./core.js";
+import { audio } from "./audio.js";
 
 const page = $("#story");
-const paragraphs = $$("p", page);
+const paragraphs = $$("p:not(#caption)", page);
 
 // ---- letter size ----------------------------------------------------------
 let size = memory.get("letters", 21);
@@ -14,47 +15,105 @@ resize(0);
 $("#smaller").addEventListener("click", () => resize(-2));
 $("#larger").addEventListener("click", () => resize(2));
 
-// ---- reading aloud with the voice of the device ---------------------------
+// ---- reading aloud ---------------------------------------------------------
+// The stories were recorded beforehand, once with each voice. `cues` holds the
+// second at which every paragraph begins; the first cue is the title.
+const { cues, files } = JSON.parse($("#narration").textContent);
 const button = $("#read");
-const voice = window.speechSynthesis;
-const { language } = document.body.dataset;
-let current = -1;
+const choices = $$("[name=voice]");
+const narrator = new Audio();
+narrator.preload = "none";
 
-if (voice) {
-  button.hidden = false;
-  voice.cancel();
-  addEventListener("pagehide", () => voice.cancel());
-  button.addEventListener("click", () => (current >= 0 ? stop() : speak(startingPoint())));
+let voice = memory.get("voice", "frau") in files ? memory.get("voice", "frau") : "frau";
+let reading = false;
+let marked = -1;
+let pending = null; // where the other voice goes on after a change during a pause
+choices.forEach((choice) => (choice.checked = choice.value === voice));
+
+const followVolume = () => {
+  narrator.muted = audio.muted;
+  narrator.volume = Math.min(1, audio.level);
+};
+followVolume();
+audio.onchange(followVolume);
+
+/** Loads the chosen recording and goes on from there. */
+function play(from) {
+  if (from !== null) narrator.src = `${files[voice]}#t=${from.toFixed(2)}`;
+  narrator.play().catch((error) => error.name !== "AbortError" && failed());
+}
+function failed() {
+  narrator.removeAttribute("src");
+  say("unheard");
 }
 
-/** Begin with the first paragraph that is still on screen. */
+/** The title if the page is at its top, otherwise the first paragraph in view. */
 function startingPoint() {
   const index = paragraphs.findIndex((p) => p.getBoundingClientRect().bottom > 80);
-  return Math.max(0, index);
+  return cues[voice][index > 0 ? index + 1 : 0];
 }
 
-function stop() {
-  current = -1;
-  voice.cancel();
-  button.textContent = text("read");
-  for (const p of paragraphs) p.classList.remove("spoken");
+function show() {
+  button.textContent = text(reading ? "stop" : narrator.src ? "resume" : "read");
+  // The fire steps back while somebody is reading.
+  audio.ambience("fire", reading ? 0.2 : 0.6, 1);
+  if (!reading) mark(-1);
 }
 
-function speak(index) {
-  if (index >= paragraphs.length) return stop();
-  current = index;
-  button.textContent = text("stop");
+function mark(index) {
+  if (index === marked) return;
+  marked = index;
   paragraphs.forEach((p, i) => p.classList.toggle("spoken", i === index));
+  if (index < 0) return;
   const box = paragraphs[index].getBoundingClientRect();
   if (box.bottom > innerHeight - 60 || box.top < 60) {
     paragraphs[index].scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
   }
-  const words = new SpeechSynthesisUtterance(paragraphs[index].textContent);
-  words.lang = language === "de" ? "de-DE" : "en-GB";
-  const voices = voice.getVoices().filter((v) => v.lang.toLowerCase().startsWith(language));
-  words.voice = voices.find((v) => v.localService && v.default) ?? voices.find((v) => v.localService) ?? voices[0] ?? null;
-  words.rate = 0.92;
-  words.onend = () => current === index && speak(index + 1);
-  words.onerror = () => current === index && stop();
-  voice.speak(words);
+}
+
+button.addEventListener("click", () => {
+  if (reading) return narrator.pause();
+  say("");
+  if (audio.muted) silence(false); // whoever asks to be read to wants to hear it
+  play(pending ?? (narrator.src ? null : startingPoint()));
+  pending = null;
+});
+for (const choice of choices) {
+  choice.addEventListener("change", () => {
+    const before = cues[voice];
+    const spoken = before.findLastIndex((start) => start <= narrator.currentTime + 0.05);
+    voice = choice.value;
+    memory.set("voice", voice);
+    if (!narrator.src) return;
+    // The other voice takes over at the beginning of the same paragraph.
+    const start = cues[voice][Math.max(0, spoken)];
+    if (reading) play(start);
+    else pending = start;
+  });
+}
+narrator.addEventListener("playing", () => {
+  reading = true;
+  show();
+});
+narrator.addEventListener("pause", () => {
+  reading = false;
+  show();
+});
+narrator.addEventListener("ended", () => {
+  narrator.removeAttribute("src");
+  pending = null;
+  reading = false;
+  show();
+});
+narrator.addEventListener("error", () => {
+  if (!narrator.getAttribute("src")) return;
+  reading = false;
+  failed();
+  show();
+});
+narrator.addEventListener("timeupdate", () => {
+  if (reading) mark(cues[voice].findLastIndex((start) => start <= narrator.currentTime + 0.05) - 1);
+});
+if ("mediaSession" in navigator && window.MediaMetadata) {
+  navigator.mediaSession.metadata = new MediaMetadata({ title: $("h1", page).textContent, artist: "Lichterdorf" });
 }

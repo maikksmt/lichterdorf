@@ -10,7 +10,12 @@ let noiseBuffer = null;
 let muted = false;
 const waiting = [];
 
-const VOLUME = 1;
+let level = 1; // the visitor's own volume: 1 is what the village was mixed for
+const loudness = () => (muted ? 0 : level);
+const adjust = () => {
+  if (context) out.gain.setTargetAtTime(loudness(), context.currentTime, 0.06);
+  report();
+};
 
 const listeners = [];
 const report = () => listeners.forEach((listener) => listener());
@@ -29,7 +34,7 @@ function start() {
   } catch { /* older systems */ }
   context = new Context();
   context.addEventListener("statechange", report);
-  out = gain(muted ? 0 : VOLUME);
+  out = gain(loudness());
   out.connect(context.destination);
   master = gain(1);
   master.connect(context.createDynamicsCompressor()).connect(out);
@@ -210,7 +215,14 @@ export const audio = {
   },
   set muted(value) {
     muted = value;
-    if (context) out.gain.setTargetAtTime(muted ? 0 : VOLUME, context.currentTime, 0.08);
+    adjust();
+  },
+  get level() {
+    return level;
+  },
+  set level(value) {
+    level = value;
+    adjust();
   },
 
   get time() {
