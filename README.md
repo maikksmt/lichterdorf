@@ -21,7 +21,9 @@ Wo man anklopft, geht im Dorf das Licht an. Das merkt sich nur der eigene Browse
 
 ## Die Lichter am Hang
 
-Hinter dem Dorf leuchtet für jeden GitHub-Stern dieses Repositorys ein Fenster. Wer einen Stern vergibt, macht dort also für alle sichtbar Licht. Die Zahl kommt beim Bauen der Seite direkt von GitHub und wird nie geschönt.
+Hinter dem Dorf leuchtet für jeden Menschen, der ein Licht dalässt, ein Fenster, und alle Besucher sehen es. Dafür genügt ein Knopfdruck im Dorf, ohne Konto; das Licht brennt sieben Tage. Wer dem Repository auf GitHub einen Stern gibt, zündet ein Licht an, das bleibt. Keine der beiden Zahlen wird geschönt.
+
+Die Sterne zählt GitHub beim Bauen der Seite. Die übrigen Lichter zählt der kleine Dienst in [`lichtdienst/`](lichtdienst/), der bei Cloudflare läuft.
 
 ## Wie es funktioniert
 
@@ -43,6 +45,7 @@ python manage.py build_site        # fertige Seite in _site/
 | `dorf/templates/dorf/art/` | Die Zeichnungen des Dorfes |
 | `dorf/static/dorf/js/` | Ein Modul pro Haus, dazu `core.js` und `audio.js` |
 | `dorf/locale/en/` | Englische Übersetzung |
+| `lichtdienst/` | Zähler für die Lichter am Hang (Cloudflare Worker mit SQLite) |
 
 Eine neue Geschichte braucht nur je eine Datei in `dorf/content/de/stories/` und `dorf/content/en/stories/`: Titel, Leerzeile, ein Satz zum Einstieg, Leerzeile, Text.
 
