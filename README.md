@@ -51,7 +51,7 @@ Eine neue Geschichte braucht nur je eine Datei in `dorf/content/de/stories/` und
 
 ## In English
 
-A small snowy village in the browser for anyone who is home alone and could do with something cosy: a fire to tend, a cat to stroke, biscuits to ice, jigsaws, constellations, a music box, short stories and letters. No account, no ads, no tracking. It is a Django project rendered to static files and served by GitHub Pages. Every GitHub star lights one window on the hill behind the village.
+A small snowy village in the browser for anyone who is home alone and could do with something cosy: a fire to tend, a cat to stroke, biscuits to ice, jigsaws, constellations, a music box, short stories and letters. No account, no ads, no tracking. It is a Django project rendered to static files and served by GitHub Pages. Anyone can light a window on the hill behind the village, and every visitor sees it. A GitHub star lights one that stays.
 
 ## Herkunft
 
