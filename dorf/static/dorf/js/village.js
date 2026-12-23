@@ -39,20 +39,22 @@ const stops = $$(".stops button");
 const walk = (n, smooth = true) =>
   street.scrollTo({ left: n * street.clientWidth, behavior: smooth && !calm.matches ? "smooth" : "instant" });
 let here = -1;
+let place = Number(memory.get("street", 0)) || 0; // in window widths
 function arrived() {
   if (street.scrollWidth <= street.clientWidth + 1) return;
-  const n = Math.round(street.scrollLeft / street.clientWidth);
+  place = street.scrollLeft / street.clientWidth;
+  const n = Math.round(place);
   if (n === here) return;
   here = n;
   $(".scene").classList.toggle("walking", n > 0);
   stops.forEach((stop, i) => (i === n ? stop.setAttribute("aria-current", "true") : stop.removeAttribute("aria-current")));
-  memory.set("street", n);
 }
-walk(Number(memory.get("street", 0)) || 0, false);
+walk(place, false);
+addEventListener("pagehide", () => memory.set("street", place));
 arrived();
 street.addEventListener("scroll", arrived, { passive: true });
 addEventListener("resize", () => {
-  walk(Math.max(0, here), false);
+  walk(place, false);
   here = -1;
   arrived();
 });

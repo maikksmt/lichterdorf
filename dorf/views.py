@@ -30,8 +30,8 @@ STREET = {
     "spieluhr": (1236, 754, "1.1", "", True),
     "puzzlezimmer": (1446, 784, "1.05", "-40 -186", True),
 }
-# On upright phones the street is swiped sideways, one window's width (400 units)
-# at a time. Every stop shows two whole houses: one further up, one in front.
+# On upright phones the street is swiped sideways. Each window's width (400 units)
+# holds two whole houses: one further up, one in front.
 STREET_PHONE = {
     "sternwarte": (108, 640, "0.84"), "puzzlezimmer": (294, 812, "0.9"),
     "lesestube": (506, 640, "0.88"), "katzenhaus": (696, 812, "0.92"),
