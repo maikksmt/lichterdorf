@@ -77,7 +77,7 @@ function keep() {
 function dye(colour) {
   ink = colour;
   for (const pot of $$("[data-ink]")) pot.setAttribute("aria-pressed", String(pot.dataset.ink === colour));
-  $("#lines").style.setProperty("--ink", colour);
+  $("#lines").style.setProperty("--thread", colour);
 }
 
 let mode, points = [], wanted = new Set(), drawn = new Set(), selected = null, dragging = null;
@@ -119,7 +119,7 @@ function open(id) {
     const figure = data.find((item) => item.id === id);
     points = project(figure.stars);
     wanted = new Set(figure.lines.map(([a, b]) => key(a, b)));
-    $("#lines").style.removeProperty("--ink");
+    $("#lines").style.removeProperty("--thread");
     say("start");
   }
   markTabs();

@@ -219,7 +219,7 @@ const own = memory.get("constellation");
 if (own?.stars?.length) {
   const sky = $("#mysky");
   const point = (i) => ({ x: own.stars[i][0] * 260, y: own.stars[i][1] * 156 });
-  if (own.ink) sky.style.setProperty("--ink", own.ink);
+  if (own.ink) sky.style.setProperty("--thread", own.ink);
   for (const [a, b] of own.lines) {
     const p = point(a), q = point(b);
     make("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y }, sky);
