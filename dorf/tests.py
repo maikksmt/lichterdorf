@@ -75,7 +75,13 @@ class ContentTest(SimpleTestCase):
     def test_both_languages_have_the_same_texts(self):
         self.assertEqual(*[[s.slug for s in content.stories(l)] for l in LANGUAGES])
         self.assertEqual(*[[len(s.paragraphs) for s in content.stories(l)] for l in LANGUAGES])
-        self.assertEqual(*[len(content.letters(l)) for l in LANGUAGES])
+        self.assertEqual(*[[letter.day for letter in content.letters(l)] for l in LANGUAGES])
+
+    def test_old_post_names_title_and_author(self):
+        for language in LANGUAGES:
+            for letter in content.old_post(language):
+                self.assertTrue(letter.title and letter.sender and letter.paragraphs)
+                self.assertRegex(letter.sender, r"\b1[5-9]\d\d\b")
 
     def test_constellations_only_join_existing_stars(self):
         for language in LANGUAGES:

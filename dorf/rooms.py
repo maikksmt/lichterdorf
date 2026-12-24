@@ -118,13 +118,15 @@ ROOMS = [
         "poststube",
         _("Poststube"),
         _("Bei Herrn Pfennig, der nie eilt"),
-        _("Lies einen Brief aus dem Dorf oder schreib dir etwas von der Seele."),
+        _("Lies Post aus dem Dorf, verschick eine Karte oder schreib dir etwas von der Seele."),
         {
             "burned": _("Verbrannt. Es ist jetzt nur noch Wärme."),
             "flown": _("Weg ist er. Der Wind kennt die Adresse."),
             "kept": _("Liegt in deiner Schublade, nur auf diesem Gerät."),
             "blank": _("Der Bogen ist noch leer. Ein Wort genügt."),
             "drawer": _("Die Schublade ist leer."),
+            # Greetings for the postcard, separated by "|".
+            "wishes": _("Ich denke an dich.|Frohe Weihnachten! Hier brennt ein Licht für dich.|Schön, dass es dich gibt.|Hab einen gemütlichen Abend.|Viele Grüße aus dem Schnee!|Dicke Socken, warmer Tee und ein Gruß von mir.|Lange nichts gehört. Wie geht es dir?|Komm gut ins neue Jahr!"),
             "remove": _("Herausnehmen"),
         },
     ),

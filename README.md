@@ -15,7 +15,7 @@ Ein kleines, verschneites Dorf im Browser für alle, die gerade allein zu Hause 
 | Backstube | Plätzchen verzieren und als Bild speichern |
 | Spieluhrwerkstatt | 18 alte Lieder abspielen oder eigene Melodien in einen Papierstreifen stanzen und verschicken |
 | Puzzlezimmer | Vier Winterbilder mit 12 bis 108 Teilen |
-| Poststube | Briefe aus dem Dorf lesen und eigene schreiben, verbrennen oder aufheben |
+| Poststube | Briefe aus dem Dorf und alte Post mit bekannten Wintergedichten lesen, Postkarten verschicken und eigene Briefe schreiben, verbrennen oder aufheben |
 
 Wo man anklopft, geht im Dorf das Licht an. Das merkt sich nur der eigene Browser.
 

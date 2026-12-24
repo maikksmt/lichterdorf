@@ -228,8 +228,8 @@ msgstr "Post Office"
 msgid "Bei Herrn Pfennig, der nie eilt"
 msgstr "With Mr Pfennig, who never hurries"
 
-msgid "Lies einen Brief aus dem Dorf oder schreib dir etwas von der Seele."
-msgstr "Read a letter from the village, or write something off your chest."
+msgid "Lies Post aus dem Dorf, verschick eine Karte oder schreib dir etwas von der Seele."
+msgstr "Read mail from the village, send a card or write something off your chest."
 
 msgid "Verbrannt. Es ist jetzt nur noch Wärme."
 msgstr "Burnt. Now it is only warmth."
@@ -255,8 +255,8 @@ msgstr "About the village"
 msgid "Lichterdorf ist ein Weihnachtsgeschenk an alle, die gerade allein zu Hause sitzen und etwas Warmes brauchen. Man kann hier nichts gewinnen, nichts verpassen und nichts falsch machen."
 msgstr "Lichterdorf, the village of lights, is a Christmas present for everyone who is home alone right now and could do with something warm. There is nothing to win here, nothing to miss and nothing to get wrong."
 
-msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Dorfgeschichten und Briefe hat Claude dafür gemacht, die alten Märchen stammen von den Brüdern Grimm. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
-msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, the village stories and the letters; the old fairy tales are by the Brothers Grimm. The people in the village are made up. The lights on the hill are not."
+msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Dorfgeschichten und Briefe hat Claude dafür gemacht, die alten Märchen stammen von den Brüdern Grimm und die Gedichte in der Poststube von bekannten Dichterinnen und Dichtern. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
+msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, the village stories and the letters; the old fairy tales are by the Brothers Grimm and the poems in the post office by well-known poets. The people in the village are made up. The lights on the hill are not."
 
 msgid "Datenschutz"
 msgstr "Privacy"
@@ -438,6 +438,27 @@ msgstr "There is post for you"
 
 msgid "Noch ein Brief"
 msgstr "Another letter"
+
+msgid "Alte Post"
+msgstr "Old post"
+
+msgid "Deine Postkarte"
+msgstr "Your postcard"
+
+msgid "Schick jemandem eine Karte"
+msgstr "Send somebody a card"
+
+msgid "Anderer Gruß"
+msgstr "Another greeting"
+
+msgid "Karte verschicken"
+msgstr "Send the card"
+
+msgid "Die Karte entsteht nur auf deinem Gerät. Verschickt wird sie erst, wenn du es tust."
+msgstr "The card is made on your device only. It isn’t sent until you send it."
+
+msgid "Ich denke an dich.|Frohe Weihnachten! Hier brennt ein Licht für dich.|Schön, dass es dich gibt.|Hab einen gemütlichen Abend.|Viele Grüße aus dem Schnee!|Dicke Socken, warmer Tee und ein Gruß von mir.|Lange nichts gehört. Wie geht es dir?|Komm gut ins neue Jahr!"
+msgstr "Thinking of you.|Merry Christmas! There’s a light on for you here.|I’m glad you exist.|Have a cosy evening.|Greetings from the snow!|Thick socks, hot tea and a hello from me.|It’s been a while. How are you?|Have a happy new year!"
 
 msgid "Schreib dir etwas von der Seele"
 msgstr "Write something off your chest"

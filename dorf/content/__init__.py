@@ -41,6 +41,8 @@ class Story:
 class Letter:
     sender: str
     paragraphs: tuple[str, ...]
+    title: str = ""
+    day: str = ""
 
 
 def _blocks(text):
@@ -66,11 +68,28 @@ def narration(language):
 
 @cache
 def letters(language):
-    """letters.txt: letters separated by a line of three dashes, sender last."""
+    """letters.txt: letters separated by a line of three dashes, sender last.
+
+    A first line such as "@12-24" keeps a letter for that one day of the year.
+    """
     result = []
     for chunk in (ROOT / language / "letters.txt").read_text("utf-8").split("\n---\n"):
         *paragraphs, sender = _blocks(chunk)
-        result.append(Letter(sender, tuple(paragraphs)))
+        day = paragraphs.pop(0)[1:] if paragraphs[0].startswith("@") else ""
+        result.append(Letter(sender, tuple(paragraphs), day=day))
+    return result
+
+
+@cache
+def old_post(language):
+    """old_post.txt: poems and letters by real people, out of copyright.
+
+    Title after "# ", then stanzas or paragraphs, author last. Line breaks count.
+    """
+    result = []
+    for chunk in (ROOT / language / "old_post.txt").read_text("utf-8").split("\n---\n"):
+        title, *paragraphs, author = [b.strip() for b in chunk.strip().split("\n\n") if b.strip()]
+        result.append(Letter(author, tuple(paragraphs), title=title.removeprefix("# ")))
     return result
 
 

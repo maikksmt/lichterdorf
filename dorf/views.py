@@ -1,3 +1,5 @@
+from dataclasses import asdict
+
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
@@ -76,10 +78,10 @@ def room(request, slug):
     if slug == "lesestube":
         context["stories"] = content.stories(language)
     elif slug == "poststube":
-        context["data"] = [
-            {"sender": letter.sender, "paragraphs": letter.paragraphs}
-            for letter in content.letters(language)
-        ]
+        context["data"] = {
+            "village": [asdict(letter) for letter in content.letters(language)],
+            "old": [asdict(letter) for letter in content.old_post(language)],
+        }
     elif slug == "sternwarte":
         context["data"] = content.constellations(language)
     return render(request, f"dorf/rooms/{slug}.html", context)
