@@ -316,6 +316,54 @@ fox.addEventListener("animationend", (event) => {
 });
 fox.addEventListener("click", () => speak("fox"));
 setTimeout(foxWalk, 9000);
+
+// The sleigh comes up behind the hill, passes the moon and leaves on the right.
+// Its way is a chain of curves: a start, then two handles and an end for each.
+const sleigh = $("#sleigh");
+const WAYS = {
+  phone: [[225, 500], [320, 470], [400, 385], [570, 349], [850, 342], [1200, 328], [1480, 328], [1600, 328], [1700, 330], [1800, 330]],
+  tablet: [[-170, 330], [-60, 200], [20, 98], [136, 72], [600, 72], [1200, 110], [1800, 60]],
+  wide: [[690, 350], [880, 230], [1040, 185], [1235, 185], [1340, 185], [1370, 218], [1500, 218], [1900, 218], [2300, 200], [2700, 150]],
+};
+function flight([start, ...rest], size) {
+  const points = [start];
+  for (let i = 0, from = start; i < rest.length; from = rest[i + 2], i += 3) {
+    for (let step = 1; step <= 30; step++) {
+      const t = step / 30, u = 1 - t;
+      points.push([0, 1].map((k) => u ** 3 * from[k] + 3 * u * u * t * rest[i][k] + 3 * u * t * t * rest[i + 1][k] + t ** 3 * rest[i + 2][k]));
+    }
+  }
+  let length = 0;
+  const far = points.map(([x, y], i) => (length += i ? Math.hypot(x - points[i - 1][0], y - points[i - 1][1]) : 0));
+  const frames = points.map(([x, y], i) => {
+    const [ax, ay] = points[Math.max(0, i - 1)], [bx, by] = points[Math.min(points.length - 1, i + 1)];
+    return { offset: far[i] / length, transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${Math.atan2(by - ay, bx - ax).toFixed(3)}rad) scale(${size})` };
+  });
+  return { frames, duration: length * 12 };
+}
+function sleighRide() {
+  if (calm.matches || document.hidden) return setTimeout(sleighRide, 20000);
+  const upright = matchMedia("(orientation:portrait)").matches;
+  const way = upright && innerWidth <= 600 ? "phone" : upright && innerWidth <= 820 ? "tablet" : "wide";
+  const { frames, duration } = flight(WAYS[way], way === "phone" ? 0.6 : 0.85);
+  sleigh.classList.add("out");
+  audio.sleighBells(Math.min(duration / 1000, 14), 0.05);
+  sleigh.animate(frames, { duration }).onfinish = () => {
+    sleigh.classList.remove("out");
+    setTimeout(sleighRide, random(45000, 90000));
+  };
+}
+setTimeout(sleighRide, 14000);
+let wave = Math.floor(random(0, 3));
+sleigh.addEventListener("click", () => {
+  wave = (wave % 3) + 1;
+  speak(`sleigh${wave}`);
+  audio.sleighBells(1.7, 0.2);
+  const ride = $(".ride", sleigh);
+  ride.classList.remove("cheer");
+  void ride.getBoundingClientRect();
+  ride.classList.add("cheer");
+});
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !fox.classList.contains("out")) setTimeout(foxWalk, 12000);
 });

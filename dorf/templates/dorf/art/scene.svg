@@ -4,6 +4,17 @@
 <g id="stars"></g>
 <g id="mysky"></g>
 <g id="moon"><circle cx="1235" cy="150" r="190" fill="url(#moonhalo)"/><circle cx="1235" cy="150" r="50" fill="#fff3d6"/><path d="M1218 128a13 13 0 1 0 .1 0zM1252 162a9 9 0 1 0 .1 0zM1246 122a6 6 0 1 0 .1 0z" fill="#ecd9bd" opacity=".7"/></g>
+<g id="sleigh" aria-hidden="true"><g class="ride">
+<rect x="-112" y="-62" width="250" height="92" fill="#fff" fill-opacity="0"/>
+<g class="sparks" fill="#ffe9b0"><circle cx="-116" cy="6" r="2.600"/><circle cx="-134" cy="-6" r="1.800"/><circle cx="-146" cy="12" r="2.200"/><circle cx="-164" cy="2" r="1.500"/><circle cx="-180" cy="14" r="1.700"/><circle cx="-200" cy="6" r="1.200"/></g>
+<path d="M-26-16Q30-6 92-18M-26-12Q10 2 44-12" stroke="#e9b949" stroke-width="1.600" fill="none"/>
+<use href="#reindeer" x="24" y="-44" width="60" height="56"/><use class="second" href="#reindeer" x="76" y="-48" width="60" height="56"/><circle cx="133" cy="-29" r="3.400" fill="#ff6b5e"/><circle cx="133" cy="-29" r="8" fill="#ff8a70" opacity=".3"/>
+<path d="M-94-24q-8-26 8-32 16-2 18 14l2 18z" fill="#9a6b4a"/><path d="M-88-52q6 4 14 0" stroke="#e9b949" stroke-width="2.500" fill="none"/>
+<path d="M-64-14q-4-24 12-26 16 2 14 26z" fill="#d6474f"/><path d="M-46-28l16 8-3 6-16-7z" fill="#d6474f"/><circle cx="-30" cy="-17" r="3.400" fill="#fff"/>
+<circle cx="-50" cy="-44" r="7.500" fill="#f3c9ae"/><path d="M-55-42q2 14 9 12 7-2 5-11-6 3-14-1z" fill="#fff"/><path d="M-59-47q0-14 12-14-10 4 6 13z" fill="#d6474f"/><path d="M-60-49h19v4h-19z" fill="#fff"/><circle cx="-62" cy="-53" r="3" fill="#fff"/><path d="M-59-48q-3-2-3-5l9-7z" fill="#d6474f"/>
+<path d="M-104-34q10 0 12 12 20 6 40 2 12-2 13-12 12 2 11 16-2 18-20 18h-36q-18-4-20-36z" fill="#b8333f"/><path d="M-98-8q30 8 68-2" stroke="#e9b949" stroke-width="3" fill="none"/>
+<path d="M-102 14h72q14 0 14-12M-84 2v12M-44 2v12" stroke="#e9b949" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g></g>
 <g class="up">
 <g class="peaks"><use href="#peak" x="-1560" y="250" width="420" height="230"/><use href="#peak" x="-1200" y="272" width="380" height="208"/><use href="#peak" x="-820" y="238" width="460" height="242"/><use href="#peak" x="-430" y="276" width="360" height="204"/><use href="#peak" x="20" y="296" width="330" height="184"/><use href="#peak" x="330" y="302" width="280" height="178"/><use href="#peak" x="870" y="246" width="360" height="234"/><use href="#peak" x="1130" y="268" width="300" height="212"/><use href="#peak" x="1290" y="222" width="420" height="258"/><use href="#peak" x="1640" y="262" width="340" height="218"/><use href="#peak" x="1900" y="236" width="460" height="244"/><use href="#peak" x="2300" y="270" width="380" height="210"/><use href="#peak" x="2620" y="244" width="440" height="236"/></g>
 <path d="{% hill_path %}" fill="url(#hill)"/>

@@ -115,6 +115,7 @@ function burst(output, { frequency, q = 1, length, volume, type = "bandpass", wh
 
 // ---- recordings ------------------------------------------------------------
 
+const shakes = [];
 const tapes = new Map();
 /** Loads a recording once. Gives null if it cannot be had, then it stays quiet. */
 function tape(name) {
@@ -276,6 +277,39 @@ export const audio = {
     source.playbackRate.value = 0.96 + Math.random() * 0.08;
     source.connect(gain(volume)).connect(recorded);
     source.start();
+  },
+
+  /** Sleigh bells: every shake is a handful of small, bright bells, never quite
+      together. Swells and fades over the given seconds. */
+  sleighBells(seconds, volume) {
+    if (!context || context.state !== "running") return;
+    if (!shakes.length) {
+      const rate = context.sampleRate;
+      for (let n = 0; n < 4; n++) {
+        const buffer = context.createBuffer(1, Math.round(rate * 0.5), rate);
+        const data = buffer.getChannelData(0);
+        for (let bell = 0; bell < 26; bell++) {
+          const begin = Math.round(rate * 0.09 * Math.random() ** 1.6);
+          const pitch = 2500 + Math.random() * 2300;
+          const level = (0.25 + Math.random() * 0.75) / 26;
+          const fade = 0.035 + Math.random() * 0.075;
+          for (let i = begin; i < data.length; i++) {
+            const t = (i - begin) / rate;
+            const ring = Math.sin(6.2832 * pitch * t) + 0.55 * Math.sin(6.2832 * pitch * 1.52 * t) + 0.3 * Math.sin(6.2832 * pitch * 2.31 * t);
+            data[i] += level * ring * Math.exp(-t / fade) * Math.min(1, t * 1500);
+          }
+        }
+        shakes.push(buffer);
+      }
+    }
+    for (let at = 0, i = 0; at < seconds; at += i % 2 ? 0.2 : 0.36, i++) {
+      const source = context.createBufferSource();
+      source.buffer = shakes[Math.floor(Math.random() * shakes.length)];
+      source.playbackRate.value = 0.97 + Math.random() * 0.06;
+      const swell = Math.sin(Math.PI * Math.min(1, (at + 0.3) / (seconds + 0.3))) ** 0.8;
+      source.connect(gain(volume * swell * (i % 2 ? 0.6 : 1) * 3)).connect(master);
+      source.start(context.currentTime + at + Math.random() * 0.015);
+    }
   },
 
   /** Small everyday noises. */

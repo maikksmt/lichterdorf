@@ -16,6 +16,7 @@
 </symbol>
 <symbol id="peak" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 120 90 0l110 120z" fill="url(#far)"/><path d="m90 0 62 68-22-7-14 9-18-25-20 15-20-4z" fill="#efdfe9" opacity=".6"/></symbol>
 <symbol id="thicket" viewBox="0 0 84 40" preserveAspectRatio="none"><path d="M0 40l10-26 10 26 9-32 11 32 10-24 11 24 8-34 12 34z"/></symbol>
+<symbol id="reindeer" viewBox="-20 -38 60 56" overflow="visible"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g class="gait a" stroke="#7a4f3c" stroke-width="3.200"><path d="M13-3l11 5 8-3M10-2l9 9 7-1M-11-3l-9 6-7-1M-8-2l-8 9-7 1"/></g><g class="gait b" stroke="#7a4f3c" stroke-width="3.200"><path d="M13-3l3 8-6 5M10-2l-1 9-6 3M-11-3l3 8 6 4M-8-2l5 7 6 2"/></g><path d="M23-26l-4-10M21-31l-6-2M27-26l3-10M28-31l6-2" stroke="#e8d3b0" stroke-width="2"/></g><path d="M-15-11q13-7 27-2l7-11q3-5 9-3l8 4q2 3-2 5l-8 1-7 13q-4 6-12 6h-13q-10-1-9-13z" fill="#a8704f"/><path d="M-15-10l-5-5 6 1z" fill="#f3e4d6"/><path d="M19-24l-4-5 7 2z" fill="#a8704f"/><circle cx="28" cy="-22" r="1.300" fill="#2c2749"/><path d="M1-15v14M17-19l6 6" stroke="#d6474f" stroke-width="2.600"/></symbol>
 <symbol id="farmhouse" viewBox="-20 -26 40 26" overflow="visible">
 <path d="M-12 0v-10L0-19l12 9V0z" fill="#4e4678"/><path d="M-15-9 0-21 15-9l-2 2L0-17-13-7z" fill="#dcdcf2"/><circle r="17" cy="-5" fill="url(#glow)"/><path d="M-4-9h8v7h-8z" fill="#ffdf94"/>
 </symbol>

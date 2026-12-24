@@ -690,3 +690,12 @@ msgstr "lights"
 
 msgid "am Hang"
 msgstr "on the hill"
+
+msgid "„Ho, ho, ho!“, ruft es von oben. Dann klingelt es nur noch leise."
+msgstr "“Ho, ho, ho!” somebody calls from above. Then there is only a soft jingling."
+
+msgid "Der Weihnachtsmann winkt. Er kennt jedes Fenster hier unten, auch deins."
+msgstr "Santa waves. He knows every window down here, yours included."
+
+msgid "Das vorderste Rentier nickt dir zu. Es findet den Weg auch ohne Karte."
+msgstr "The reindeer in front gives you a nod. It finds the way without a map."
