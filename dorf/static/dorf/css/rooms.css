@@ -61,6 +61,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 
 /* stars: details */
 .dome{height:clamp(300px,60svh,680px)}
+@media(min-width:701px){#figures{gap:8px}#figures button{min-height:34px;padding:5px 13px;font-size:.9rem}}
 #sky{overflow:visible}
 #sky{touch-action:none;-webkit-user-select:none;user-select:none}
 #dust{fill:#dfe3ff}
