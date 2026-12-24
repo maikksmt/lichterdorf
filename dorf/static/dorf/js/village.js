@@ -576,6 +576,205 @@ squirrel.addEventListener("click", () => {
   speak(`squirrel${chatter}`);
 });
 
+// ---- between the two rows of houses ------------------------------------------
+// Mr Pfennig on his round and the cat with three names. Both walk behind the tree
+// and the front houses and come to the doors past the side of the signs. Further
+// down the picture is nearer, so there they are a little larger.
+const DOORS = {
+  wide: { sternwarte: [142, 529], lesestube: [573, 569], poststube: [1096, 535], kaminzimmer: [1412, 553] },
+  upright: { sternwarte: [108, 647], lesestube: [530, 648], poststube: [1092, 638], kaminzimmer: [1477, 640] },
+};
+/** Walks point by point and turns to where it is going. */
+async function wander(node, points, speed, sizeAt) {
+  let length = 0;
+  const far = points.map(([x, y], i) => (length += i ? Math.hypot(x - points[i - 1][0], y - points[i - 1][1]) : 0));
+  if (!length) return;
+  const put = ([x, y]) => `translate(${x}px,${y}px) scale(${sizeAt(y).toFixed(3)})`;
+  const time = (length / speed) * 1000;
+  const turns = points.slice(1).map(([x], i) => [x - points[i][0], (far[i] / length) * time]).filter(([way]) => way)
+    .map(([way, when]) => setTimeout(() => node.classList.toggle("left", way < 0), when));
+  node.classList.add("walk");
+  const walk = node.animate(points.map((point, i) => ({ offset: far[i] / length, transform: put(point) })), { duration: time, fill: "forwards" });
+  await walk.finished;
+  turns.forEach(clearTimeout);
+  node.style.transform = put(points.at(-1));
+  walk.cancel();
+  node.classList.remove("walk");
+}
+const houseNode = (slug) => $(`.house[data-house="${slug}"]`);
+/** Somebody opens the door: for a moment it is bright inside. */
+function glimpse(slug) {
+  const house = houseNode(slug);
+  house.classList.add("glimpse");
+  setTimeout(() => house.classList.remove("glimpse"), 2600);
+}
+const fade = (node, from, to) => node.animate([{ opacity: from }, { opacity: to }], { duration: 450, fill: to ? "none" : "forwards" }).finished;
+/** The part of the street in view, in units of the picture. */
+function inView() {
+  if (!upright()) return [-side, 1600 + side];
+  const scale = 1600 / street.scrollWidth;
+  return [street.scrollLeft * scale, (street.scrollLeft + street.clientWidth) * scale];
+}
+
+const postman = $("#postman");
+const letters = $("#letters");
+const manSize = (y) => (upright() ? 0.8 + (y - 640) * 0.0013 : 0.84 + (y - 530) * 0.0015);
+/** Each round: where it starts, then the ways, each ending at a house that gets a letter, then the way out. */
+function round() {
+  const doors = DOORS[upright() ? "upright" : "wide"];
+  const [from, to] = inView();
+  if (!upright()) {
+    return Math.random() < 0.6
+      ? { door: "poststube", ways: [
+        { to: "lesestube", path: [doors.poststube, [1012, 541], [996, 600], [940, 645], [700, 650], [645, 610], [628, 574], [600, 571]] },
+        { to: "sternwarte", path: [[600, 571], [630, 576], [628, 620], [570, 652], [330, 652], [246, 600], [226, 540], [170, 531]] },
+      ], out: [[170, 531], [226, 540], [238, 600], [170, 645], [from - 90, 645]] }
+      : { door: "poststube", ways: [
+        { to: "kaminzimmer", path: [doors.poststube, [1176, 541], [1192, 600], [1290, 612], [1316, 560], [1384, 555]] },
+      ], out: [[1384, 555], [1500, 560], [1560, 590], [to + 90, 610]] };
+  }
+  const choices = {
+    sternwarte: { ways: [{ to: "sternwarte", path: [[to + 60, 735], [215, 735], [196, 690], [186, 656], [136, 649]] }], out: [[136, 649], [186, 656], [190, 700], [130, 735], [from - 90, 735]] },
+    lesestube: { ways: [{ to: "lesestube", path: [[to + 60, 735], [620, 735], [592, 696], [586, 657], [556, 650]] }], out: [[556, 650], [592, 656], [592, 705], [530, 738], [from - 90, 738]] },
+    poststube: { door: "poststube", ways: [{ to: "backstube", path: [doors.poststube, [1016, 645], [1014, 700], [1017, 803]] }], out: [[1017, 803], [1012, 738], [from - 90, 735]] },
+    kaminzimmer: { ways: [{ to: "kaminzimmer", path: [[from - 60, 735], [1395, 735], [1396, 690], [1394, 648], [1450, 642]] }], out: [[1450, 642], [1552, 648], [1572, 700], [to + 90, 735]] },
+  };
+  const seen = Object.keys(choices).filter((slug) => doors[slug][0] > from + 40 && doors[slug][0] < to - 40);
+  return choices[seen[Math.floor(Math.random() * seen.length)] ?? "poststube"];
+}
+/** The letter leaves his hand and goes in at the door. */
+async function deliver(slug, [x, y]) {
+  const door = DOORS[upright() ? "upright" : "wide"][slug]?.[0] ?? x - 28;
+  postman.classList.toggle("left", door < x);
+  await pause(350);
+  postman.classList.add("post");
+  await pause(700);
+  const size = manSize(y), start = [x + (door < x ? -17 : 17) * size, y - 41 * size];
+  const letter = make("path", { d: "M-6-4H6V4H-6z", fill: "#fff" }, letters);
+  postman.classList.remove("post");
+  audio.effect("tap");
+  await letter.animate([
+    { transform: `translate(${start[0]}px,${start[1]}px)`, opacity: 1 },
+    { transform: `translate(${(start[0] + door) / 2}px,${start[1] - 5}px) rotate(160deg)`, opacity: 1, offset: 0.6 },
+    { transform: `translate(${door}px,${y - 24 * size}px) rotate(180deg) scale(.5)`, opacity: 0 },
+  ], 520).finished;
+  letter.remove();
+  glimpse(slug);
+  await pause(1300);
+}
+async function postRound() {
+  if (calm.matches || document.hidden) return setTimeout(postRound, 20000);
+  if (upright() && stray.classList.contains("out")) return setTimeout(postRound, 3000); // one at a time at each door
+  const { door, ways, out } = round();
+  const [x, y] = ways[0].path[0];
+  postman.classList.toggle("left", ways[0].path[1][0] < x);
+  postman.style.transform = `translate(${x}px,${y}px) scale(${manSize(y)})`;
+  postman.classList.add("out");
+  if (door) {
+    glimpse(door);
+    await fade(postman, 0, 1);
+    await pause(600);
+  }
+  for (const { to, path } of ways) {
+    await wander(postman, path, 48, manSize);
+    await deliver(to, path.at(-1));
+  }
+  await wander(postman, out, 48, manSize);
+  postman.classList.remove("out");
+  setTimeout(postRound, random(45000, 80000));
+}
+setTimeout(postRound, 5000);
+let news = Math.floor(random(0, 3));
+postman.addEventListener("click", () => {
+  news = (news % 3) + 1;
+  speak(`post${news}`);
+  once(postman, "salute");
+});
+
+// The cat goes from one of its homes to the next. On the way it sits down and
+// washes, at the door it waits until somebody lets it in.
+const stray = $("#stray");
+const catSize = (y) => (upright() ? 0.95 + (y - 640) * 0.0012 : 0.92 + (y - 530) * 0.0014);
+const PATHS = {
+  // Kaminzimmer, behind the Spieluhr workshop, Lesestube; "sit" marks a place to wash
+  wide: [["kaminzimmer", 1412, 554], ["sit", 1346, 556], ["", 1318, 560], ["", 1296, 610], ["spieluhr", 1236, 650], ["sit", 1104, 652], ["", 900, 652], ["", 700, 648], ["sit", 641, 621], ["", 632, 598], ["", 626, 573], ["lesestube", 573, 570]],
+  // One stretch in each window's width: from behind the front house to the door
+  upright: {
+    sternwarte: [["", 294, 738], ["", 205, 738], ["sit", 166, 726], ["", 188, 695], ["", 184, 654], ["sternwarte", 108, 648]],
+    lesestube: [["", 696, 738], ["", 620, 738], ["sit", 580, 728], ["", 596, 695], ["", 592, 654], ["lesestube", 530, 649]],
+    poststube: [["", 908, 738], ["", 990, 738], ["sit", 1028, 728], ["", 1008, 695], ["", 1010, 644], ["poststube", 1092, 639]],
+    kaminzimmer: [["", 1308, 738], ["", 1395, 738], ["sit", 1430, 728], ["", 1398, 695], ["", 1392, 646], ["kaminzimmer", 1477, 641]],
+  },
+};
+let home = Math.random() < 0.5 ? "kaminzimmer" : "spieluhr"; // where it was let in last
+const indoors = new Set(); // on phones: houses it is in at the moment
+function catWay() {
+  if (!upright()) {
+    const { wide } = PATHS;
+    const homes = ["kaminzimmer", "spieluhr", "lesestube"].filter((slug) => slug !== home);
+    const next = homes[Math.floor(Math.random() * homes.length)];
+    const [a, b] = [home, next].map((slug) => wide.findIndex(([name]) => name === slug));
+    home = next;
+    return a < b ? wide.slice(a, b + 1) : wide.slice(b, a + 1).reverse();
+  }
+  const [from, to] = inView();
+  const seen = Object.keys(PATHS.upright).filter((slug) => DOORS.upright[slug][0] > from + 40 && DOORS.upright[slug][0] < to - 40);
+  const slug = seen[Math.floor(Math.random() * seen.length)] ?? "lesestube";
+  const way = PATHS.upright[slug];
+  return indoors.delete(slug) ? [...way].reverse() : (indoors.add(slug), way);
+}
+async function wash() {
+  stray.classList.add("sit");
+  await pause(random(600, 1100));
+  stray.classList.add("wash");
+  await pause(random(2800, 4200));
+  stray.classList.remove("wash");
+  await pause(random(500, 1100));
+  stray.classList.remove("sit");
+}
+async function catWalk() {
+  if (calm.matches || document.hidden) return setTimeout(catWalk, 20000);
+  if (upright() && postman.classList.contains("out")) return setTimeout(catWalk, 3000);
+  const way = catWay();
+  const door = ([name]) => name && name !== "sit" && name !== "spieluhr"; // into the workshop it goes by the back door
+  const [, x, y] = way[0];
+  stray.classList.toggle("left", way[1][1] < x);
+  stray.style.transform = `translate(${x}px,${y}px) scale(${catSize(y)})`;
+  stray.classList.add("out");
+  if (door(way[0])) {
+    glimpse(way[0][0]);
+    await fade(stray, 0, 1);
+    await pause(500);
+  }
+  let stretch = [way[0]];
+  for (const point of way.slice(1)) {
+    stretch.push(point);
+    if (point[0] !== "sit" && point !== way.at(-1)) continue;
+    await wander(stray, stretch.map(([, px, py]) => [px, py]), 58, catSize);
+    if (point[0] === "sit") await wash();
+    stretch = [point];
+  }
+  const last = way.at(-1);
+  if (door(last)) {
+    stray.classList.add("sit");
+    await pause(random(1200, 2200));
+    glimpse(last[0]);
+    await pause(500);
+    stray.classList.remove("sit");
+    const gone = fade(stray, 1, 0);
+    await gone;
+    stray.getAnimations().forEach((animation) => animation.cancel());
+  }
+  stray.classList.remove("out");
+  setTimeout(catWalk, random(35000, 65000));
+}
+setTimeout(catWalk, 19000);
+let purr = Math.floor(random(0, 3));
+stray.addEventListener("click", () => {
+  purr = (purr % 3) + 1;
+  speak(`stray${purr}`);
+});
+
 // The sleigh comes up behind the hill, passes the moon and leaves on the right.
 // Its way is a chain of curves: a start, then two handles and an end for each.
 const sleigh = $("#sleigh");

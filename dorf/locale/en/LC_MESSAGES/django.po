@@ -804,3 +804,21 @@ msgstr "The Moon Has Risen"
 
 msgid "Weißt du, wie viel Sternlein stehen"
 msgstr "Can You Count the Stars"
+
+msgid "„Keine Rechnungen heute“, sagt Herr Pfennig. „Ich habe zweimal nachgesehen.“"
+msgstr "“No bills today,” says Mr Pfennig. “I checked twice.”"
+
+msgid "Herr Pfennig tippt sich an die Mütze. In einundvierzig Jahren ist noch jeder Brief angekommen."
+msgstr "Mr Pfennig touches his cap. In forty-one years, every letter has arrived."
+
+msgid "„Eilig?“, fragt Herr Pfennig. „Ein lieber Brief ist morgen auch noch lieb.“"
+msgstr "“In a hurry?” asks Mr Pfennig. “A kind letter will still be kind tomorrow.”"
+
+msgid "Schraube? Kapitän? Madame Bovary? Sie hört auf alle drei Namen und kommt bei keinem."
+msgstr "Screw? Captain? Madame Bovary? She answers to all three names and comes to none of them."
+
+msgid "Die Katze ist auf dem Weg zum Abendessen. Zum dritten."
+msgstr "The cat is on her way to dinner. Her third."
+
+msgid "Sie blinzelt dich langsam an. Unter Katzen heißt das: Du bist in Ordnung."
+msgstr "She blinks at you slowly. Among cats that means: you’re all right."

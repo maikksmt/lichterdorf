@@ -207,6 +207,23 @@ button,input,textarea,select{font:inherit;color:inherit}
 #squirrel.sit .sitting{animation:perk .3s ease-out}
 @keyframes perk{from{transform:scaleY(.72)}60%{transform:scaleY(1.07)}}
 #hoard{pointer-events:none}
+#postman,#stray{visibility:hidden;cursor:pointer}#postman.out,#stray.out{visibility:visible}
+#postman.left .turn,#stray.left .turn{transform:scaleX(-1)}
+#postman .letter{visibility:hidden}#postman.post .letter{visibility:visible}
+#postman.walk .leg{animation:pace .52s ease-in-out infinite alternate}#postman.walk .leg.b{animation-delay:-.52s}
+#postman.walk .body{animation:plod .52s ease-in-out infinite alternate}
+@keyframes pace{from{transform:rotate(-23deg)}to{transform:rotate(23deg)}}
+@keyframes plod{50%{transform:translateY(-1.5px)}}
+#postman .arm{transition:transform .45s ease-in-out}#postman.post .arm{transform:rotate(-72deg)}
+#postman.salute .cap{animation:salute 1.3s ease-in-out}
+@keyframes salute{25%,65%{transform:translate(2px,-7px) rotate(14deg)}}
+#stray .sitting,#stray.sit .walking{display:none}#stray.sit .sitting{display:inline}
+#stray.walk .leg{animation:pace .3s linear infinite alternate}#stray.walk .leg.b{animation-delay:-.3s}
+#stray .paw{visibility:hidden}#stray.wash .paw{visibility:visible;animation:lick .55s ease-in-out infinite alternate}
+#stray.wash .wash{animation:nibble .55s ease-in-out infinite alternate}
+@keyframes lick{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@keyframes nibble{from{transform:rotate(6deg)}to{transform:rotate(17deg)}}
+.house.glimpse .w1{fill:#fff0b8}.house.glimpse .halo{opacity:1}
 #bubble{position:absolute;z-index:3;left:50%;bottom:20px;translate:-50% 0;width:max-content;max-width:min(520px,calc(100% - 40px));margin:0;padding:13px 20px;border-radius:16px;background:#fff;color:var(--ink);font:italic 19px/1.35 var(--book);text-align:center;box-shadow:0 6px 0 #a3a9d6}
 
 .houses,.hillside{padding:clamp(40px,6vw,76px) var(--gutter)}
