@@ -1,14 +1,15 @@
 import { $, $$, memory, say, loop, fit, random, clamp, calm } from "./core.js";
 import { audio } from "./audio.js";
 
-// The picture is 1200 x 600 and always centred, like the SVG behind the canvas.
+// The picture is 1200 x 600, centred and always as high as the stage, like the
+// SVG behind the canvas.
 const stage = $(".stage");
 const canvas = $("canvas", stage);
 let width = 0, height = 0, scale = 1;
 const pen = fit(canvas, (w, h) => {
   width = w;
   height = h;
-  scale = Math.max(w / 1200, h / 600);
+  scale = h / 600;
 });
 
 let heat = clamp(memory.get("heat", 0.6), 0.3, 1);

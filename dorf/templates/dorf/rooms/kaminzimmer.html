@@ -3,11 +3,11 @@
 {% block main %}
 <div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
 <div class="stage hearth">
-<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<path d="M0 0h1200v600H0z" fill="#5a3348"/><path d="M0 0h1200v600H0z" fill="url(#paper)"/>
+<svg id="hearth" viewBox="0 0 1200 600" aria-hidden="true">
+<path d="M-2000 0h5200v600h-5200z" fill="#5a3348"/><path d="M-2000 0h5200v600h-5200z" fill="url(#paper)"/>
 <defs><pattern id="paper" width="80" height="96" patternUnits="userSpaceOnUse"><path d="M40 14q12 14 0 30-12-16 0-30zM40 44v22M40 54q12 0 14-10-12 0-14 10zM40 60q-12 0-14-10 12 0 14 10zM0 62q12 14 0 30-12-16 0-30zM80 62q12 14 0 30-12-16 0-30z" fill="#6d4156" stroke="#6d4156" stroke-width="2"/></pattern>
 <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b4a"/><stop offset="1" stop-color="#6b5688"/></linearGradient></defs>
-<path d="M0 520h1200v80H0z" fill="#6b4240"/><path d="M0 520h1200v10H0z" fill="#8a5a45"/><path d="M0 556h1200M150 530v26M420 556v44M800 556v44M1040 530v26" stroke="#54323a" stroke-width="3"/>
+<path d="M-2000 520h5200v80h-5200z" fill="#6b4240"/><path d="M-2000 520h5200v10h-5200z" fill="#8a5a45"/><path d="M-2000 556h5200M-640 530v26M-300 556v44M1420 556v44M1700 530v26M150 530v26M420 556v44M800 556v44M1040 530v26" stroke="#54323a" stroke-width="3"/>
 <g><path d="M60 110h220v270H60z" fill="#8a5a45"/><path d="M74 124h192v242H74z" fill="url(#dusk)"/><path d="M74 320q60-40 110-14t82-10v70H74z" fill="#c3c0e2"/><path d="m108 326 20-46 20 46zM200 312l16-40 18 40z" fill="#3f6d73"/><circle cx="226" cy="168" r="17" fill="#fff3d6"/><path d="M164 124h12v242h-12zM74 236h192v12H74z" fill="#8a5a45"/><path d="M74 366q14-20 40-16 30-14 50 6 30-16 50-2 34-12 52 12z" fill="#fff"/><path d="M48 378h244v16H48z" fill="#a87455"/>
 <path d="M40 96q30 130-6 290h54q34-130 0-276zM300 96q-30 130 6 290h-54q-34-130 0-276z" fill="#b8434d"/><path d="M40 96q30 130-6 290h20q30-150 4-284zM300 96q-30 130 6 290h-20q-30-150-4-284z" fill="#8f3547"/><path d="M26 88h290v10H26z" fill="#d8b46a"/></g>
 <path d="M330 150h540v44H330z" fill="#8a5a45"/><path d="M330 150h540v12H330z" fill="#a87455"/>

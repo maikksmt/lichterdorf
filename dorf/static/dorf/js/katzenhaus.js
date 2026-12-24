@@ -11,6 +11,7 @@ let joy = 0; // 0 to 1, rises while she is stroked
 let idle = 0; // seconds without attention
 let blink = random(2, 5);
 let slow = 0;
+let bliss = false;
 let look = { x: 0, y: 0 };
 let gaze = { x: 0, y: 0 };
 let ball = { x: 890, speed: 0, turn: 0 };
@@ -49,7 +50,7 @@ let lastHeart = 0;
 function heart(event) {
   if (performance.now() - lastHeart < 420) return;
   lastHeart = performance.now();
-  const box = cat.getBoundingClientRect();
+  const box = $("#hearts").parentElement.getBoundingClientRect();
   const node = document.createElement("i");
   node.textContent = "♥";
   node.style.left = `${event.clientX - box.left + random(-20, 20)}px`;
@@ -160,10 +161,11 @@ function draw(time, delta) {
     blink = random(2.5, 6);
     if (joy > 0.6) slow = 1.3; // the slow blink that means trust
   }
-  const shut = asleep || blink < 0 || slow > 0;
+  bliss = joy > (bliss ? 0.7 : 0.85); // so content that her eyes stay closed
+  const shut = asleep || bliss || blink < 0 || slow > 0;
   cat.classList.toggle("shut", shut);
   cat.classList.toggle("asleep", asleep);
-  lids.style.transform = `translateY(${(joy * 13).toFixed(1)}px)`;
+  lids.style.transform = `translateY(${(joy * 11).toFixed(1)}px)`;
 
   const still = calm.matches ? 0 : 1;
   const breath = Math.sin(time * (asleep ? 1.3 : 1.9)) * still;
