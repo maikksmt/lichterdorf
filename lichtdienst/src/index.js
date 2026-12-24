@@ -79,8 +79,10 @@ let latest = { time: 0, count: null };
 
 export default {
   async fetch(request, env) {
+    const allowed = env.ALLOWED_ORIGINS.split(" ");
+    const origin = request.headers.get("Origin");
     const headers = {
-      "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN,
+      "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0],
       "Cache-Control": "no-store",
       Vary: "Origin",
     };
@@ -100,7 +102,7 @@ export default {
       return answer(latest.count);
     }
     if (request.method === "POST") {
-      if (request.headers.get("Origin") !== env.ALLOWED_ORIGIN) return answer({ error: "forbidden" }, 403);
+      if (!allowed.includes(origin)) return answer({ error: "forbidden" }, 403);
       const result = await hill.light(household(request.headers.get("CF-Connecting-IP") ?? "unknown"));
       latest.time = 0;
       return answer(result, result.lit ? 201 : 429);

@@ -6,7 +6,7 @@
   "workers_dev": true,
   "observability": { "enabled": false }, // no request logs
   "vars": {
-    "ALLOWED_ORIGIN": "https://maikksmt.github.io"
+    "ALLOWED_ORIGINS": "https://lichterdorf.org https://maikksmt.github.io" // separated by spaces
   },
   "durable_objects": { "bindings": [{ "name": "HILL", "class_name": "Hill" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hill"] }]

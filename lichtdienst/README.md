@@ -4,7 +4,7 @@ Zählt die Lichter, die Besucher ohne GitHub-Konto am Hang hinter dem [Lichterdo
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/maikksmt/lichterdorf/tree/main/lichtdienst)
 
-Für das Lichterdorf selbst steht die Adresse schon in `.github/workflows/deploy.yml`. In einer eigenen Kopie des Dorfes trägst du die Adresse deines Workers (`https://lichterdorf-lichtdienst.<name>.workers.dev`) als Repository-Variable `LIGHT_SERVICE_URL` ein (Settings → Secrets and variables → Actions → Variables) und passt `ALLOWED_ORIGIN` in `wrangler.jsonc` an. Ohne Adresse zeigt das Dorf nur die Lichter der GitHub-Sterne.
+Für das Lichterdorf selbst steht die Adresse schon in `.github/workflows/deploy.yml`. In einer eigenen Kopie des Dorfes trägst du die Adresse deines Workers (`https://lichterdorf-lichtdienst.<name>.workers.dev`) als Repository-Variable `LIGHT_SERVICE_URL` ein (Settings → Secrets and variables → Actions → Variables) und passt `ALLOWED_ORIGINS` in `wrangler.jsonc` an. Ohne Adresse zeigt das Dorf nur die Lichter der GitHub-Sterne.
 
 ## Was gespeichert wird
 
