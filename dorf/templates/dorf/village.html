@@ -55,7 +55,7 @@
 </section>
 {% endblock %}
 {% block footer %}<footer class="ground"><a href="{% url "about" %}">{% translate "Über das Dorf und Datenschutz" %}</a>{% if repository_url %}<a href="{{ repository_url }}">{% translate "Quelltext" %}</a>{% endif %}<button type="button" id="reset">{% translate "Alle Lichter löschen und von vorn beginnen" %}</button></footer>{% endblock %}
-{% block scripts %}{% if light_service %}{% hill_plots 240 as plots %}{{ plots|json_script:"plots" }}{% endif %}<script type="application/json" id="texts">{
+{% block scripts %}{% if light_service %}{% hill_plots as plots %}{{ plots|json_script:"plots" }}{% endif %}<script type="application/json" id="texts">{
 "burning_none": "{% translate "Gerade ist es dort noch dunkel." %}",
 "burning_one": "{% translate "Gerade brennt dort ein Licht." %}",
 "burning": "{% translate "Gerade brennen dort {n} Lichter." %}",

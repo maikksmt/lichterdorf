@@ -177,10 +177,11 @@ if (service) {
 
 // ---- sky ------------------------------------------------------------------
 const stars = $("#stars");
-for (let i = 0; i < 230; i++) {
+const side = Math.max(0, (innerWidth / $("#scene").clientWidth - 1) * 800); // sky beside the picture
+for (let i = 0; i < 230 * (1 + side / 800); i++) {
   const y = -680 + Math.random() * 980;
   const star = make("circle", {
-    cx: random(0, 1600).toFixed(0),
+    cx: random(-side, 1600 + side).toFixed(0),
     cy: y.toFixed(0),
     r: random(0.8, 2.3).toFixed(1),
     opacity: Math.max(0.15, 0.95 - (y + 680) / 1200).toFixed(2),

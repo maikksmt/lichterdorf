@@ -1,21 +1,20 @@
 {% load i18n village %}<svg id="scene" viewBox="0 0 1600 900" role="group" aria-label="{% translate "Das Dorf bei Nacht. Jedes Haus ist eine Tür." %}">
 {% include "dorf/art/defs.svg" %}
-<path d="M0-1400h1600V20H0z" fill="#1d2b4a"/><path class="up" d="M0 0h1600v560H0z" fill="url(#sky)"/>
+<path d="M-1600-1400H3200V20H-1600z" fill="#1d2b4a"/><path class="up" d="M-1600 0H3200v560H-1600z" fill="url(#sky)"/>
 <g id="stars"></g>
 <g id="mysky"></g>
 <g id="moon"><circle cx="1235" cy="150" r="190" fill="url(#moonhalo)"/><circle cx="1235" cy="150" r="50" fill="#fff3d6"/><path d="M1218 128a13 13 0 1 0 .1 0zM1252 162a9 9 0 1 0 .1 0zM1246 122a6 6 0 1 0 .1 0z" fill="#ecd9bd" opacity=".7"/></g>
 <g class="up">
-<g class="peaks"><path d="M0 430 110 330l70 52 120-130 104 112 78-58 128 120 96-70 130 92 104-134 90 88 84-62 132 128 96-78 158 116V600H0z" fill="url(#far)"/>
-<path d="m300 252 104 112-34-10-22 14-26-38-34 22-30 6zM940 314l90 88-34-14-20 10-22-34-26 26-20 2zM110 330l70 52-30-4-18 8-24-20-30 6z" fill="#efdfe9" opacity=".75"/></g>
-<path d="M0 420q190-50 420-8t470-14q300-52 710 28v174H0z" fill="url(#hill)"/>
-<g fill="#59578b"><path d="M0 446l10-26 10 26 9-32 11 32 10-24 11 24 8-34 12 34 9-26 11 26zM1420 470l10-28 10 28 10-36 11 36 10-26 10 26 10-38 12 38 10-28 10 28 10-34 12 34 10-26 10 26 15-30v30zM640 436l9-24 9 24 9-30 10 30 9-22 10 22z"/></g>
+<g class="peaks"><use href="#peak" x="-1560" y="250" width="420" height="230"/><use href="#peak" x="-1200" y="272" width="380" height="208"/><use href="#peak" x="-820" y="238" width="460" height="242"/><use href="#peak" x="-430" y="276" width="360" height="204"/><use href="#peak" x="20" y="296" width="330" height="184"/><use href="#peak" x="330" y="302" width="280" height="178"/><use href="#peak" x="870" y="246" width="360" height="234"/><use href="#peak" x="1130" y="268" width="300" height="212"/><use href="#peak" x="1290" y="222" width="420" height="258"/><use href="#peak" x="1640" y="262" width="340" height="218"/><use href="#peak" x="1900" y="236" width="460" height="244"/><use href="#peak" x="2300" y="270" width="380" height="210"/><use href="#peak" x="2620" y="244" width="440" height="236"/></g>
+<path d="{% hill_path %}" fill="url(#hill)"/>
+<g fill="#59578b"><use href="#thicket" x="-1290" y="318" width="90" height="40"/><use href="#thicket" x="-520" y="338" width="100" height="42"/><use href="#thicket" x="18" y="322" width="74" height="34"/><use href="#thicket" x="646" y="284" width="60" height="30"/><use href="#thicket" x="1500" y="306" width="96" height="40"/><use href="#thicket" x="1960" y="290" width="84" height="38"/><use href="#thicket" x="2420" y="336" width="100" height="40"/></g>
 <g id="hill-lights">{% hill_plots hill_lights as plots %}{% for p in plots %}<use href="#farmhouse" x="-20" y="-26" width="40" height="26" transform="translate({{ p.x }} {{ p.y }}) scale({{ p.s|stringformat:".2f" }})"/>{% endfor %}</g>
 {% if light_service %}{% own_plot as own %}<g id="own" class="hidden" transform="translate({{ own.x }} {{ own.y }}) scale({{ own.s|stringformat:".2f" }})"><circle class="touch" cy="-10" r="40"/><circle class="beckon" cy="-6" r="15"/><use class="dark" href="#farmhouse-dark" x="-20" y="-26" width="40" height="26"/><use class="light" href="#farmhouse" x="-20" y="-26" width="40" height="26"/></g>{% endif %}
-<path d="M0 500q140-46 300-34 150 10 260 62 190-34 420-14 180 16 300-14 170-42 320-22V900H0z" fill="url(#mid)"/>
-<path d="M0 520q120-34 250-30-90 40-110 120L0 640z" fill="#fff" opacity=".14"/>
+<path d="M-1600 470q300-40 600 0 200 26 500-10 360 86 500 40 140-46 300-34 150 10 260 62 190-34 420-14 180 16 300-14 170-42 320-22 150 20 400 0 300-24 600 10t600-10V900H-1600z" fill="url(#mid)"/>
+<path d="M-420 560q240 0 420-40 120-34 250-30-90 40-110 120-220 10-560-50z" fill="#fff" opacity=".14"/>
 <g><use href="#pine" x="-14" y="372" width="70" height="126"/><use href="#pine" x="262" y="388" width="66" height="118"/><use href="#pine" x="330" y="418" width="48" height="86"/><use href="#pine" x="640" y="420" width="60" height="108"/><use href="#pine" x="838" y="402" width="70" height="126"/><use href="#pine" x="890" y="436" width="50" height="90"/><use href="#pine" x="1196" y="392" width="72" height="130"/><use href="#pine" x="940" y="412" width="54" height="98"/><use href="#pine" x="1468" y="338" width="84" height="152"/><use href="#pine" x="1530" y="372" width="70" height="126"/></g></g>
 {% for house in houses_back %}{% include "dorf/art/house.svg" %}{% endfor %}
-<g class="nearer"><path d="M0 640q200-60 420-30 180 26 360-8 260-44 480 6 180 38 340 2v290H0z" fill="url(#near)"/>
+<g class="nearer"><path d="M-1600 610q300-40 600 0 200 27 500 0 300 90 500 30 200-60 420-30 180 26 360-8 260-44 480 6 180 38 340 2 200-45 500 10 250 46 500 10t600 0V930H-1600z" fill="url(#near)"/>
 <path class="wide" d="M430 900q60-120 210-160 90-24 110-70 10-40-90-60 150 6 150 62 0 40-60 78-70 50-70 150zM800 690q130-24 300-10 160 12 330-8-140 40-330 34-180-8-300 14zM760 700q-130-30-330-6-60 8-140 6 90 30 220 20 150-10 250 6z" fill="#b9bde3" opacity=".75"/>
 </g>
 <g id="tree" transform="translate(790 712)">
@@ -36,6 +35,7 @@
 <use class="one" href="#lantern" x="612" y="512" width="120" height="150"/><use class="two" href="#lantern" x="822" y="558" width="120" height="150"/><use class="three" href="#lantern" x="1290" y="654" width="120" height="150"/>
 {% for house in houses_front %}{% include "dorf/art/house.svg" %}{% endfor %}
 <g id="fox" aria-hidden="true"><g class="trot"><path d="M-34-20q-26 2-34-12 0 20 22 22z" fill="#d9733f"/><path d="M-68-32q0 8 5 13 2-7-5-13z" fill="#fff"/><path d="M-36-24q20-10 44-3l10-9 3-9 6 7 5-6v10l12 9-13 5q-3 9-13 9h-38q-14-2-16-13z" fill="#d9733f"/><path d="m40-22-12 2-9 9h-3q-2-9 6-13z" fill="#fff"/><circle cx="29" cy="-27" r="1.600" fill="#2c2749"/><path class="legs a" d="M-26-9-32 0m44-9 5 9" stroke="#5a3038" stroke-width="4" stroke-linecap="round"/><path class="legs b" d="M-20-9-15 0m22-9-4 9" stroke="#7a4038" stroke-width="4" stroke-linecap="round"/></g></g>
-<path class="front" d="M0 852q260-34 560-6 220 22 440 6 320-14 600 12v90H0z" fill="url(#front)"/>
+<path class="front" d="M-1600 850q300-34 600 0 200 23 500 0 260 36 500 2 260-34 560-6 220 22 440 6 320-14 600 12 250 23 500 0 300-28 600 8t500-6V960H-1600z" fill="url(#front)"/>
+<g class="wide"><use href="#pine" x="-190" y="500" width="74" height="133"/><use href="#pine" x="-330" y="470" width="58" height="104"/><use href="#pine" x="-470" y="512" width="86" height="155"/><use href="#pine" x="-760" y="486" width="64" height="115"/><use href="#pine" x="-900" y="500" width="80" height="144"/><use href="#pine" x="-1240" y="480" width="70" height="126"/><use href="#pine" x="1650" y="488" width="72" height="130"/><use href="#pine" x="1790" y="470" width="56" height="101"/><use href="#pine" x="1900" y="500" width="84" height="151"/><use href="#pine" x="2180" y="484" width="64" height="115"/><use href="#pine" x="2330" y="506" width="82" height="148"/><use href="#pine" x="2680" y="486" width="70" height="126"/></g>
 <g class="wide" opacity=".96"><use href="#pine" x="-70" y="560" width="190" height="342"/><use href="#pine" x="1536" y="590" width="180" height="324"/></g>
 </svg>

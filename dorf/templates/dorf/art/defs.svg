@@ -14,6 +14,8 @@
 <path d="M50 4 82 66 68 63 92 112 76 108 100 156Q76 163 50 164z" fill="#3f6d73"/>
 <path d="M50 4 82 66Q72 57 64 62 56 50 50 58 44 48 36 60 28 56 18 66zM68 63 92 112Q80 102 72 108 62 94 52 104 42 92 30 106 20 100 8 112L32 63Q50 76 68 63zM76 108 100 156Q88 146 78 154 66 142 52 153 38 140 24 153 12 146 0 156L24 108Q50 122 76 108z" fill="url(#snow)" opacity=".93"/>
 </symbol>
+<symbol id="peak" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 120 90 0l110 120z" fill="url(#far)"/><path d="m90 0 62 68-22-7-14 9-18-25-20 15-20-4z" fill="#efdfe9" opacity=".6"/></symbol>
+<symbol id="thicket" viewBox="0 0 84 40" preserveAspectRatio="none"><path d="M0 40l10-26 10 26 9-32 11 32 10-24 11 24 8-34 12 34z"/></symbol>
 <symbol id="farmhouse" viewBox="-20 -26 40 26" overflow="visible">
 <path d="M-12 0v-10L0-19l12 9V0z" fill="#4e4678"/><path d="M-15-9 0-21 15-9l-2 2L0-17-13-7z" fill="#dcdcf2"/><circle r="17" cy="-5" fill="url(#glow)"/><path d="M-4-9h8v7h-8z" fill="#ffdf94"/>
 </symbol>
