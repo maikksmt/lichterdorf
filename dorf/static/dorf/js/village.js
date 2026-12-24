@@ -34,6 +34,23 @@ $("#reset").addEventListener("click", () => {
 });
 
 // ---- walking along the street (upright phones and tablets) -------------------
+// Folding toolbars change the window's height while somebody scrolls down. On
+// touchscreens the picture keeps the height it had until the width changes.
+const ruler = document.createElement("i");
+ruler.style.cssText = "position:absolute;visibility:hidden;height:100svh";
+let measured = 0;
+function hold() {
+  if (innerWidth === measured) return false;
+  measured = innerWidth;
+  if (matchMedia("(pointer: coarse)").matches) {
+    document.body.append(ruler);
+    document.body.style.setProperty("--screen", `${ruler.offsetHeight}px`);
+    ruler.remove();
+  }
+  return true;
+}
+hold();
+
 const street = $(".street");
 const stops = $$(".stops button");
 const walk = (n, smooth = true) =>
@@ -54,6 +71,7 @@ addEventListener("pagehide", () => memory.set("street", place));
 arrived();
 street.addEventListener("scroll", arrived, { passive: true });
 addEventListener("resize", () => {
+  if (!hold()) return;
   walk(place, false);
   here = -1;
   arrived();
@@ -77,7 +95,10 @@ function pulse(farmhouse) {
   const circle = make("circle", { cx: x, cy: y - 6, r: 4, class: "ring" }, hill);
   circle.addEventListener("animationend", () => circle.remove());
 }
-$("#showhill").addEventListener("click", () => ring([...$$("use", hill), ...$$("#own.lit")]));
+const count = $("#count");
+for (const button of [$("#showhill"), count]) {
+  button.addEventListener("click", () => ring([...$$("use", hill), ...$$("#own.lit")]));
+}
 
 const { service, stars: starCount } = $(".hillside").dataset;
 if (service) {
@@ -122,7 +143,9 @@ if (service) {
       house.setAttribute("transform", `translate(${x} ${y}) scale(${s})`);
       if (known !== null) pulse(house); // somebody has just lit it
     }
-    $("#showhill").parentElement.hidden = !total;
+    $("#showhill").parentElement.hidden = count.hidden = !total;
+    $("b", count).textContent = total;
+    $(".word", count).textContent = text(total === 1 ? "light" : "lights");
     burning.textContent = [
       total === 0 ? text("burning_none") : total === 1 ? text("burning_one") : text("burning", { n: total }),
       today === 0 || total < 2 ? "" : today === 1 ? text("today_one") : text("today", { n: today }),

@@ -1,6 +1,6 @@
 {% extends "dorf/base.html" %}{% load static i18n village %}
 {% block body_attributes %}class="village"{% endblock %}
-{% block bar_left %}<span></span>{% endblock %}
+{% block bar_left %}<span><button type="button" id="count" title="{% translate "Zeig mir, wo es leuchtet" %}"{% if light_service or not hill_lights %} hidden{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3 1.500 11.500l1.700 2L5 12v9h14v-9l1.800 1.500 1.700-2zM9.500 13h5v5h-5z"/></svg><span><b>{{ hill_lights }}</b> <span class="word">{% if hill_lights == 1 %}{% translate "Licht" %}{% else %}{% translate "Lichter" %}{% endif %}</span> <span class="where">{% translate "am Hang" %}</span></span></button></span>{% endblock %}
 {% block main %}
 <section class="scene">
 <div class="intro">
@@ -56,6 +56,8 @@
 {% endblock %}
 {% block footer %}<footer class="ground"><a href="{% url "about" %}">{% translate "Über das Dorf und Datenschutz" %}</a>{% if repository_url %}<a href="{{ repository_url }}">{% translate "Quelltext" %}</a>{% endif %}<button type="button" id="reset">{% translate "Alle Lichter löschen und von vorn beginnen" %}</button></footer>{% endblock %}
 {% block scripts %}{% if light_service %}{% hill_plots as plots %}{{ plots|json_script:"plots" }}{% endif %}<script type="application/json" id="texts">{
+"light": "{% translate "Licht" %}",
+"lights": "{% translate "Lichter" %}",
 "burning_none": "{% translate "Gerade ist es dort noch dunkel." %}",
 "burning_one": "{% translate "Gerade brennt dort ein Licht." %}",
 "burning": "{% translate "Gerade brennen dort {n} Lichter." %}",

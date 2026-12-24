@@ -42,6 +42,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 .bar .back{margin-left:-12px}
 .bar a,.bar button{white-space:nowrap}
 @media (max-width:389px){.bar{gap:4px}.bar nav{gap:0}.bar a,.bar button{padding-inline:8px;gap:5px}.bar .back{margin-left:-8px}#loudness button{gap:0}}
+#count{margin-left:-12px;color:var(--light);font-variant-numeric:tabular-nums}
+#count[hidden]{display:none}
+#count svg{fill:currentColor;stroke:none}
+@media (max-width:619px){#count .where{display:none}}
+@media (max-width:389px){#count{margin-left:-8px}#count svg{display:none}}
+@media (max-width:345px){#count svg{display:inline}#count .word{display:none}}
 #sound.waiting{background:var(--light);color:#2c2749}
 #sound .mute,#sound.off .waves{display:none}
 #sound.off .mute{display:inline}
@@ -60,7 +66,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* The picture stands on the lower edge; whatever is left above it is night sky.
    It fits the window's width, so no house is cut off, and in low, wide windows it
    shrinks until its highest roof (.381 of its width up) stays below the text. */
-.village{--h:min(max(100svh,min(520px,66vw)),1100px);--title:clamp(46px,min(7vw,10svh),88px);--sky:calc(140px + 1.2*var(--title) + env(safe-area-inset-top,0px))}
+/* --screen: village.js fixes it on touchscreens, so that nothing moves when the
+   browser folds its toolbars away while scrolling. */
+.village{--screen:100svh;--h:min(max(var(--screen),min(520px,66vw)),1100px);--title:clamp(46px,min(7vw,.1*var(--screen)),88px);--sky:calc(140px + 1.2*var(--title) + env(safe-area-inset-top,0px))}
 .scene{position:relative;height:var(--h);background:var(--night);overflow:hidden}
 .street,.panorama{position:absolute;inset:0;overflow:hidden}
 #scene{position:absolute;left:50%;translate:-50%;bottom:0;display:block;width:min(100%,(var(--h) - var(--sky))/.381);height:auto;aspect-ratio:16/9;overflow:visible}
@@ -69,7 +77,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* Upright phones and tablets: swipe freely along the street. It is 4 windows
    wide on phones and 2 on tablets, and nothing is cut off at either end. */
 @media (max-width:820px) and (orientation:portrait){
-.scene{--wide:200vw;height:100svh;min-height:168vw}#scene{width:100%}
+.scene{--wide:200vw;height:var(--screen);min-height:168vw}#scene{width:100%}
 .street{overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
 .street::-webkit-scrollbar{display:none}
 .panorama{right:auto;width:var(--wide)}
@@ -81,12 +89,13 @@ button,input,textarea,select{font:inherit;color:inherit}
 .one{transform:translate(56px,814px) scale(.82) translate(-672px,-662px)}
 .two{transform:translate(1530px,814px) scale(.82) translate(-882px,-708px)}
 .three{transform:translate(846px,640px) scale(.82) translate(-1350px,-804px)}
-.stops{position:absolute;z-index:2;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:center}
+.stops{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:center}
 .stops button{all:unset;box-sizing:border-box;width:44px;height:36px;display:grid;place-items:center;cursor:pointer}
 .stops button::before{content:"";width:11px;height:15px;border-radius:6px 6px 2px 2px;background:#8a86b8}
 .stops button[aria-current]::before{width:15px;height:20px;border-radius:8px 8px 2px 2px;background:#e9a93a;box-shadow:0 0 0 2px #3a2d4c,0 0 14px 4px #ffd89a}
 .stops button:focus-visible{outline:3px solid #3a2d4c;outline-offset:-3px;border-radius:8px}
 }
+@media (display-mode:standalone){.stops{bottom:env(safe-area-inset-bottom,0px)}}
 @media (max-width:600px) and (orientation:portrait){.scene{--wide:400vw}}
 @media (min-width:601px) and (max-width:820px) and (orientation:portrait){
 .scene{min-height:100vw}.stops button:nth-child(n+3){display:none}}

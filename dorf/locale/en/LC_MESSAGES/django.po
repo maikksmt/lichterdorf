@@ -681,3 +681,12 @@ msgstr "Light a window here"
 
 msgid "Dein Licht brennt. Alle, die herkommen, sehen es."
 msgstr "Your light is burning. Everybody who comes here can see it."
+
+msgid "Licht"
+msgstr "light"
+
+msgid "Lichter"
+msgstr "lights"
+
+msgid "am Hang"
+msgstr "on the hill"
