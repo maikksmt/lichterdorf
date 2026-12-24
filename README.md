@@ -9,7 +9,7 @@ Ein kleines, verschneites Dorf im Browser für alle, die gerade allein zu Hause 
 | Haus | Was dort wartet |
 | --- | --- |
 | Sternwarte | Echte Sternbilder verbinden und ein eigenes über das Dorf hängen |
-| Lesestube | Vier Geschichten aus dem Dorf und sechs Märchen der Brüder Grimm, auch zum Vorlesenlassen |
+| Lesestube | Acht Geschichten aus dem Dorf und sechs Märchen der Brüder Grimm, auch zum Vorlesenlassen |
 | Katzenhaus | Eine Katze, die gekrault werden möchte |
 | Kaminzimmer | Ein Feuer zum Nachlegen und ein Mischpult für Abendgeräusche |
 | Backstube | Plätzchen verzieren und als Bild speichern |

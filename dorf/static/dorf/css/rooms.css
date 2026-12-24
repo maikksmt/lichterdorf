@@ -114,6 +114,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 .cover svg{width:62%;margin:6% auto 0}
 .cover strong{font:400 clamp(26px,2.4vw,31px)/1.1 var(--display);text-wrap:balance}
 .cover.drei-namen{--cover:#7a3f5b}.cover.stuhl{--cover:#a34b3c}.cover.licht-gegenueber{--cover:#2f3b66}.cover.ohne-adresse{--cover:#3f7482}
+.cover.schneemann{--cover:#4c6690}.cover.luecke{--cover:#8c3f4f}.cover.bank{--cover:#3b5d50}.cover.elch{--cover:#54467e}
 .cover.sterntaler{--cover:#33335f}.cover.frau-holle{--cover:#4a7391}.cover.wichtelmaenner{--cover:#3d6b4f}.cover.stadtmusikanten{--cover:#8a5a2b}.cover.suesser-brei{--cover:#8c3f4f}.cover.goldener-schluessel{--cover:#574a80}
 .cover.stadtmusikanten strong{font-size:clamp(23px,2.1vw,27px)}
 .shelf+h2{margin-top:56px}
