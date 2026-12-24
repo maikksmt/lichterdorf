@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 VOICES = ("frau", "mann")
+# Tales by the Brothers Grimm; every other story was written for the village.
+GRIMM = {"sterntaler", "frau-holle", "wichtelmaenner", "stadtmusikanten", "suesser-brei", "goldener-schluessel"}
 
 
 @dataclass(frozen=True)
@@ -19,6 +21,10 @@ class Story:
     title: str
     teaser: str
     paragraphs: tuple[str, ...]
+
+    @property
+    def is_fairy_tale(self):
+        return self.slug in GRIMM
 
     @property
     def minutes(self):
@@ -45,7 +51,7 @@ def _blocks(text):
 def stories(language):
     """Every story file: title, blank line, teaser, blank line, paragraphs."""
     result = []
-    for path in sorted((ROOT / language / "stories").glob("*.txt")):
+    for path in sorted((ROOT / language / "stories").glob("*.txt"), key=lambda p: int(p.stem.split("-")[0])):
         title, teaser, *paragraphs = _blocks(path.read_text("utf-8"))
         slug = path.stem.split("-", 1)[1]  # "1-katze.txt" -> "katze"
         result.append(Story(slug, title, teaser, tuple(paragraphs)))

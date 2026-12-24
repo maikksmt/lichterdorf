@@ -112,7 +112,11 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 .cover:hover{transform:translateY(-8px)}
 .cover svg{width:62%;margin:6% auto 0}
 .cover strong{font:400 clamp(26px,2.4vw,31px)/1.1 var(--display);text-wrap:balance}
-.c1{--cover:#7a3f5b}.c2{--cover:#a34b3c}.c3{--cover:#2f3b66}.c4{--cover:#3f7482}
+.cover.drei-namen{--cover:#7a3f5b}.cover.stuhl{--cover:#a34b3c}.cover.licht-gegenueber{--cover:#2f3b66}.cover.ohne-adresse{--cover:#3f7482}
+.cover.sterntaler{--cover:#33335f}.cover.frau-holle{--cover:#4a7391}.cover.wichtelmaenner{--cover:#3d6b4f}.cover.stadtmusikanten{--cover:#8a5a2b}.cover.suesser-brei{--cover:#8c3f4f}.cover.goldener-schluessel{--cover:#574a80}
+.cover.stadtmusikanten strong{font-size:clamp(23px,2.1vw,27px)}
+.shelf+h2{margin-top:56px}
+.page .source{margin-top:2em;padding-top:1em;border-top:1px solid #33283a33;font:italic 18px/1.5 var(--book)}
 .shelf p{margin:0;padding:24px 4px 0;border-top:14px solid #7a4a3c;margin-inline:-15px;padding-inline:19px;font:italic 19px/1.4 var(--book)}
 .shelf p span{display:block;font:16px/1.5 "Alegreya Sans",sans-serif;opacity:.85}
 @media(max-width:560px){.shelf .cover{flex-direction:row-reverse;align-items:center;aspect-ratio:auto;min-height:150px}.shelf .cover svg{width:88px;flex:none;margin:0}.shelf p{padding-top:14px}}

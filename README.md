@@ -9,7 +9,7 @@ Ein kleines, verschneites Dorf im Browser für alle, die gerade allein zu Hause 
 | Haus | Was dort wartet |
 | --- | --- |
 | Sternwarte | Echte Sternbilder verbinden und ein eigenes über das Dorf hängen |
-| Lesestube | Vier kurze Geschichten, auch zum Vorlesenlassen |
+| Lesestube | Vier Geschichten aus dem Dorf und sechs Märchen der Brüder Grimm, auch zum Vorlesenlassen |
 | Katzenhaus | Eine Katze, die gekrault werden möchte |
 | Kaminzimmer | Ein Feuer zum Nachlegen und ein Mischpult für Abendgeräusche |
 | Backstube | Plätzchen verzieren und als Bild speichern |
@@ -56,6 +56,8 @@ A small snowy village in the browser for anyone who is home alone and could do w
 ## Herkunft
 
 Die Geschichten werden von zwei Computerstimmen vorgelesen. Ihre Aufnahmen liegen in `dorf/static/dorf/voice/`, die Anfangszeiten der Absätze in `dorf/content/<sprache>/narration.json`. Wer einen Text ändert, muss ihn neu einlesen; ein Test erinnert daran. Eingelesen wurden sie mit [Supertonic 3](https://github.com/supertone-inc/supertonic) von Supertone (Modell unter OpenRAIL-M) über [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
+
+Die Märchen stammen aus den Kinder- und Hausmärchen der Brüder Grimm (Ausgabe von 1857), auf Englisch in der Übersetzung von Margaret Hunt (1884). Beide sind gemeinfrei und wurden leicht an die heutige Sprache angepasst.
 
 Positionen und Helligkeiten der Sterne stammen aus der [HYG Database](https://github.com/astronexus/HYG-Database) (CC BY-SA).
 

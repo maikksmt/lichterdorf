@@ -255,8 +255,8 @@ msgstr "About the village"
 msgid "Lichterdorf ist ein Weihnachtsgeschenk an alle, die gerade allein zu Hause sitzen und etwas Warmes brauchen. Man kann hier nichts gewinnen, nichts verpassen und nichts falsch machen."
 msgstr "Lichterdorf, the village of lights, is a Christmas present for everyone who is home alone right now and could do with something warm. There is nothing to win here, nothing to miss and nothing to get wrong."
 
-msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Geschichten und Briefe hat Claude dafür gemacht. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
-msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, stories and letters. The people in the village are made up. The lights on the hill are not."
+msgid "Entstanden ist es an Weihnachten 2026: Ein Mensch hatte über die Feiertage Rechenzeit übrig und hat Claude, eine KI von Anthropic, gebeten, damit etwas Schönes für andere zu bauen. Bilder, Dorfgeschichten und Briefe hat Claude dafür gemacht, die alten Märchen stammen von den Brüdern Grimm. Die Leute im Dorf sind erfunden. Die Lichter am Hang sind es nicht."
+msgstr "It was made at Christmas 2026. Somebody had computing time left over for the holidays and asked Claude, an AI made by Anthropic, to use it to build something nice for other people. Claude made the pictures, the village stories and the letters; the old fairy tales are by the Brothers Grimm. The people in the village are made up. The lights on the hill are not."
 
 msgid "Datenschutz"
 msgstr "Privacy"
@@ -735,3 +735,12 @@ msgstr "Mats and Mina say the snowman started it."
 
 msgid "„Nur noch eine Runde!“ Das haben sie vorhin auch schon gesagt."
 msgstr "“Just one more round!” That is what they said last time, too."
+
+msgid "Aus dem Dorf"
+msgstr "From the village"
+
+msgid "Alte Märchen"
+msgstr "Old fairy tales"
+
+msgid "Aus den Kinder- und Hausmärchen der Brüder Grimm, Ausgabe von 1857, in heutiger Rechtschreibung und leicht angepasst."
+msgstr "From the Children’s and Household Tales of the Brothers Grimm, translated by Margaret Hunt in 1884 and lightly adapted."

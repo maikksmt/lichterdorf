@@ -2,11 +2,13 @@
 {% block theme %}#23443f{% endblock %}
 {% block main %}
 <div class="head"><h1>{{ room.name }}</h1><p>{{ room.resident }}</p></div>
+{% regroup stories by is_fairy_tale as shelves %}{% for shelf in shelves %}<h2>{% if shelf.grouper %}{% translate "Alte Märchen" %}{% else %}{% translate "Aus dem Dorf" %}{% endif %}</h2>
 <ul class="shelf">
-{% for story in stories %}<li><a href="{% url "story" story.slug %}" class="cover c{{ forloop.counter }}">
+{% for story in shelf.list %}<li><a href="{% url "story" story.slug %}" class="cover {{ story.slug }}">
 {% include "dorf/art/emblem.svg" with slug=story.slug %}
 <strong>{{ story.title }}</strong></a>
 <p>{{ story.teaser }} <span>{% blocktranslate count n=story.minutes %}Etwa {{ n }} Minute.{% plural %}Etwa {{ n }} Minuten.{% endblocktranslate %}</span></p></li>
 {% endfor %}</ul>
+{% endfor %}
 {% endblock %}
 {% block scripts %}{% load static %}<script type="module" src="{% static "dorf/js/core.js" %}"></script>{% endblock %}
