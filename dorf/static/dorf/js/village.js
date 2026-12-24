@@ -479,6 +479,103 @@ children.forEach((child, i) => child.addEventListener("click", () => {
   if (yard && !child.classList.contains("run")) throwOne(i);
 }));
 
+// The squirrel dashes in, hides an acorn or digs up the one it hid before, has a
+// quick look around and is gone again.
+const squirrel = $("#squirrel");
+const hoard = $("#hoard");
+const PANTRY = {
+  wide: { spots: [474, 742, 1112], y: 867, size: 1 },
+  upright: { spots: [120, 520, 1080, 1480], y: 851, size: 1 },
+};
+const mounds = new Map(); // spot -> the little heap of snow over an acorn
+function heap(spot, y) {
+  const node = make("g", { transform: `translate(${spot} ${y})` }, hoard);
+  make("path", { d: "M-19 3q3-6 9-7 4-6 11-5 8 0 11 6 6 1 8 6-19 6-39 0z", fill: "#b3aede" }, node);
+  make("path", { d: "M-16 1q3-5 8-5 4-6 10-5 7 1 9 6 4 0 5 4-16 4-32 0z", fill: "#fff" }, node);
+  mounds.set(spot, node);
+  return node;
+}
+async function dig(x, y, left, times) {
+  squirrel.classList.add("dig");
+  for (let i = 0; i < times; i++) {
+    puff([x + (left ? -14 : 14), y - 3]);
+    if (i % 3 === 0) audio.effect("snow");
+    await pause(170);
+  }
+  squirrel.classList.remove("dig");
+}
+/** Sits up and looks both ways: has anybody seen this? */
+async function lookAround(left) {
+  squirrel.classList.add("sit");
+  await pause(random(450, 700));
+  squirrel.classList.toggle("left", !left);
+  await pause(random(400, 650));
+  squirrel.classList.toggle("left", left);
+  await pause(random(250, 450));
+  squirrel.classList.remove("sit");
+}
+async function squirrelDash() {
+  if (calm.matches || document.hidden) return setTimeout(squirrelDash, 20000);
+  if (kids.classList.contains("out")) return setTimeout(squirrelDash, 3000);
+  const phone = upright();
+  const { spots, y, size } = PANTRY[phone ? "upright" : "wide"];
+  const scale = 1600 / street.scrollWidth;
+  const from = phone ? street.scrollLeft * scale : -side;
+  const to = phone ? (street.scrollLeft + street.clientWidth) * scale : 1600 + side;
+  const inView = spots.filter((spot) => spot > from + 50 && spot < to - 50);
+  const middle = (from + to) / 2;
+  const spot = inView.find((x) => mounds.has(x)) ?? inView[Math.floor(Math.random() * inView.length)]
+    ?? spots.reduce((a, b) => (Math.abs(b - middle) < Math.abs(a - middle) ? b : a));
+  const mound = mounds.get(spot);
+  // In from the nearer side on wide screens, so that nobody waits for it.
+  const left = phone ? Math.random() < 0.5 : spot > middle;
+  const start = left ? to + 60 : from - 60;
+  const stand = spot + (left ? 16 : -16); // the paws reach the spot
+  const dash = async (a, b, speed) => {
+    squirrel.classList.toggle("left", b < a);
+    squirrel.classList.add("dash");
+    await stroll(squirrel, [[a, y], [b, y]], speed, size);
+    squirrel.classList.remove("dash");
+  };
+  squirrel.classList.toggle("carry", !mound);
+  squirrel.style.transform = `translate(${start}px,${y}px) scale(${size})`;
+  squirrel.classList.add("out");
+  // Halfway it stops dead for a moment, as squirrels do.
+  const halt = start + (stand - start) * 0.6;
+  await dash(start, halt, 290);
+  await pause(random(250, 500));
+  await dash(halt, stand, 290);
+  if (mound) {
+    await dig(stand, y, left, 9);
+    mound.remove();
+    mounds.delete(spot);
+    squirrel.classList.add("carry");
+    await lookAround(left);
+  } else {
+    await lookAround(left);
+    await dig(stand, y, left, 6);
+    squirrel.classList.remove("carry");
+    heap(spot, y).animate([{ opacity: 0 }, { opacity: 1 }], 300);
+    await dig(stand, y, left, 4);
+    await lookAround(left);
+  }
+  // Off again, on the shorter way out.
+  await dash(stand, stand - from < to - stand ? from - 60 : to + 60, 350);
+  squirrel.classList.remove("out", "carry");
+  setTimeout(squirrelDash, random(35000, 70000));
+}
+// Half of the visitors find an acorn that has been in the snow for a while.
+if (Math.random() < 0.5) {
+  const { spots, y } = PANTRY[upright() ? "upright" : "wide"];
+  heap(spots[upright() ? 0 : 1], y);
+}
+setTimeout(squirrelDash, 33000);
+let chatter = Math.floor(random(0, 3));
+squirrel.addEventListener("click", () => {
+  chatter = (chatter % 3) + 1;
+  speak(`squirrel${chatter}`);
+});
+
 // The sleigh comes up behind the hill, passes the moon and leaves on the right.
 // Its way is a chain of curves: a start, then two handles and an end for each.
 const sleigh = $("#sleigh");

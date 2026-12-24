@@ -191,6 +191,22 @@ button,input,textarea,select{font:inherit;color:inherit}
 #fox.out .legs{animation:trot .5s ease-in-out infinite alternate}
 #fox.out .b{animation-delay:-.5s}
 @keyframes trot{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+/* The squirrel is the fastest of all. village.js sends it out to hide an acorn or to dig one up. */
+#squirrel{visibility:hidden;cursor:pointer}#squirrel.out{visibility:visible}
+#squirrel.left .turn{transform:scaleX(-1)}
+#squirrel .sitting,#squirrel.sit .running{display:none}#squirrel.sit .sitting{display:inline}
+#squirrel .nut{visibility:hidden}#squirrel.out.carry .nut{visibility:visible}
+#squirrel.dash .running{animation:bound .24s cubic-bezier(.3,.6,.7,.6) infinite alternate}
+@keyframes bound{from{transform:translateY(0) rotate(5deg)}to{transform:translateY(-13px) rotate(-7deg)}}
+#squirrel.dash .f{animation:reach .24s linear infinite alternate}#squirrel.dash .b{animation:reach .24s linear -.24s infinite alternate}
+#squirrel .late{animation-duration:.21s}#squirrel .leg{transform-box:fill-box;transform-origin:0 0}#squirrel .leg.b{transform-origin:100% 0}
+@keyframes reach{from{transform:rotate(42deg)}to{transform:rotate(-46deg)}}
+#squirrel.dig .running{transform:translate(-4px,-1px) rotate(17deg)}
+#squirrel.dig .f{animation:scrape .11s linear infinite alternate}#squirrel.dig .f.late{animation-delay:-.11s}
+@keyframes scrape{from{transform:rotate(-50deg)}to{transform:rotate(28deg)}}
+#squirrel.sit .sitting{animation:perk .3s ease-out}
+@keyframes perk{from{transform:scaleY(.72)}60%{transform:scaleY(1.07)}}
+#hoard{pointer-events:none}
 #bubble{position:absolute;z-index:3;left:50%;bottom:20px;translate:-50% 0;width:max-content;max-width:min(520px,calc(100% - 40px));margin:0;padding:13px 20px;border-radius:16px;background:#fff;color:var(--ink);font:italic 19px/1.35 var(--book);text-align:center;box-shadow:0 6px 0 #a3a9d6}
 
 .houses,.hillside{padding:clamp(40px,6vw,76px) var(--gutter)}

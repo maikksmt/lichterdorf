@@ -757,6 +757,15 @@ msgstr "Mats and Mina say the snowman started it."
 msgid "„Nur noch eine Runde!“ Das haben sie vorhin auch schon gesagt."
 msgstr "“Just one more round!” That is what they said last time, too."
 
+msgid "Das Eichhörnchen sieht dich streng an. Du hast hier nichts gesehen."
+msgstr "The squirrel gives you a stern look. You didn’t see anything here."
+
+msgid "Es kennt drei seiner Verstecke. Die anderen vierzig sind eine Überraschung."
+msgstr "It knows three of its hiding places. The other forty are a surprise."
+
+msgid "Keine Zeit, keine Zeit! So ein Vorrat verwaltet sich nicht von selbst."
+msgstr "No time, no time! A pantry like this doesn’t run itself."
+
 msgid "Aus dem Dorf"
 msgstr "From the village"
 
