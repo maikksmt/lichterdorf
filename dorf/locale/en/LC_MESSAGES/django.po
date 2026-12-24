@@ -699,3 +699,21 @@ msgstr "Santa waves. He knows every window down here, yours included."
 
 msgid "Das vorderste Rentier nickt dir zu. Es findet den Weg auch ohne Karte."
 msgstr "The reindeer in front gives you a nod. It finds the way without a map."
+
+msgid "Der Elch schnaubt leise. Das heißt wohl: Schön habt ihr es hier."
+msgstr "The moose gives a quiet snort. It probably means: nice place you have here."
+
+msgid "In seinem Geweih hängt eine Christbaumkugel. Der Elch hat noch nichts gemerkt."
+msgstr "There is a Christmas bauble hanging from its antlers. The moose hasn’t noticed yet."
+
+msgid "Der Elch hat es nicht eilig. Er kommt an, wenn er da ist."
+msgstr "The moose is in no hurry. It will arrive when it gets there."
+
+msgid "„Daneben!“, ruft jemand und lacht."
+msgstr "“Missed!” somebody shouts, laughing."
+
+msgid "Mats und Mina sagen, der Schneemann habe angefangen."
+msgstr "Mats and Mina say the snowman started it."
+
+msgid "„Nur noch eine Runde!“ Das haben sie vorhin auch schon gesagt."
+msgstr "“Just one more round!” That is what they said last time, too."

@@ -332,6 +332,7 @@ export const audio = {
         }
       },
       step: () => burst(master, { frequency: 700, q: 0.8, length: 0.13, volume: 0.3 }),
+      snow: () => burst(master, { frequency: 900, q: 0.6, length: 0.09, volume: 0.07 }),
       tap: () => burst(master, { frequency: 1900, q: 5, length: 0.03, volume: 0.4 }),
       whoosh: () => {
         const now = context.currentTime;

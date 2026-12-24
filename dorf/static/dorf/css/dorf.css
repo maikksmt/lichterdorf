@@ -158,6 +158,26 @@ button,input,textarea,select{font:inherit;color:inherit}
 #snowman{cursor:pointer;outline-offset:6px}
 .hop{animation:hop .5s}
 @keyframes hop{40%{translate:0 -14px}}
+/* The elk strolls behind the houses, the children come out for a snowball fight. */
+#elk,#kids{visibility:hidden;cursor:pointer}#elk.out,#kids.out{visibility:visible}
+#elk.walk .leg{animation:stride 1.5s ease-in-out infinite alternate}#elk.walk .leg.b{animation-delay:-1.5s}
+#elk.walk .sway{animation:sway .75s ease-in-out infinite alternate}
+#elk .sway{transition:transform .5s}#elk.nod .sway{animation:nod 1.2s ease-in-out}
+@keyframes stride{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
+@keyframes sway{to{transform:translateY(-2px)}}
+@keyframes nod{30%{transform:rotate(-5deg)}60%{transform:rotate(2deg)}}
+.kid.left .turn{transform:scaleX(-1)}
+.kid.run .leg{animation:run .17s linear infinite alternate}.kid.run .leg.b{animation-delay:-.17s}
+.kid.run .body{animation:hurry .17s ease-out infinite alternate}
+@keyframes run{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+@keyframes hurry{to{transform:translateY(-3px)}}
+.kid.throw .arm{animation:throw .6s ease-in-out}
+@keyframes throw{0%{transform:rotate(0)}45%{transform:rotate(-190deg)}65%{transform:rotate(-60deg)}100%{transform:rotate(0)}}
+.kid.hit .body{animation:hit .5s ease-out}
+@keyframes hit{25%{transform:translateX(-4px) rotate(-14deg)}}
+.kid.duck .body{animation:duck .75s ease-in-out}
+@keyframes duck{25%,70%{transform:translateY(5px) scaleY(.68)}}
+#balls{fill:#fff;pointer-events:none}
 /* The sleigh rises behind the far hill and passes the moon. village.js moves it. */
 #sleigh{visibility:hidden;cursor:pointer}#sleigh.out{visibility:visible}
 #sleigh .sparks circle{animation:twinkle 1.1s ease-in-out infinite}#sleigh .sparks circle:nth-child(even){animation-delay:-.6s}

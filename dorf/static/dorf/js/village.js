@@ -307,6 +307,7 @@ snowman.addEventListener("keydown", (event) => {
 
 const fox = $("#fox");
 function foxWalk() {
+  if (kids.classList.contains("out")) return setTimeout(foxWalk, 3000); // not through the snowball fight
   if (!calm.matches && !document.hidden) fox.classList.add("out");
 }
 fox.addEventListener("animationend", (event) => {
@@ -315,7 +316,167 @@ fox.addEventListener("animationend", (event) => {
   setTimeout(foxWalk, random(30000, 70000));
 });
 fox.addEventListener("click", () => speak("fox"));
-setTimeout(foxWalk, 9000);
+setTimeout(foxWalk, 24000);
+
+// ---- the elk and the children ------------------------------------------------
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+const upright = () => matchMedia("(max-width:820px) and (orientation:portrait)").matches;
+/** Restarts a short CSS animation that belongs to a class. */
+function once(node, name) {
+  node.classList.remove(name);
+  void node.getBoundingClientRect();
+  node.classList.add(name);
+  const done = (event) => {
+    if (event.animationName !== name) return;
+    node.classList.remove(name);
+    node.removeEventListener("animationend", done);
+  };
+  node.addEventListener("animationend", done);
+}
+/** Moves a figure along points at an even pace and leaves it at the last one. */
+async function stroll(node, points, speed, size) {
+  let length = 0;
+  const far = points.map(([x, y], i) => (length += i ? Math.hypot(x - points[i - 1][0], y - points[i - 1][1]) : 0));
+  const frames = points.map(([x, y], i) => ({ offset: length ? far[i] / length : i, transform: `translate(${x}px,${y}px) scale(${size})` }));
+  const walk = node.animate(frames, { duration: (length / speed) * 1000, fill: "forwards" });
+  await walk.finished;
+  node.style.transform = frames.at(-1).transform;
+  walk.cancel();
+}
+
+// The elk walks over the middle hill from right to left, behind the houses. In
+// the gaps it stops and has a look around.
+const elk = $("#elk");
+const TRACKS = {
+  wide: { ground: [[-9000, 528], [0, 528], [300, 512], [420, 522], [560, 546], [700, 550], [985, 545], [1180, 530], [1500, 512], [9000, 512]], stops: [925, 225] },
+  upright: { ground: [[-9000, 628], [300, 628], [560, 636], [960, 636], [1300, 622], [1700, 606], [9000, 606]], stops: [930, 300] },
+};
+async function elkWalk() {
+  if (calm.matches || document.hidden) return setTimeout(elkWalk, 20000);
+  const { ground, stops } = TRACKS[upright() ? "upright" : "wide"];
+  const height = (x) => {
+    const i = ground.findIndex(([edge]) => edge >= x);
+    const [[ax, ay], [bx, by]] = [ground[i - 1], ground[i]];
+    return ay + ((by - ay) * (x - ax)) / (bx - ax);
+  };
+  // It enters just outside the part of the street that can be seen.
+  const edge = upright() ? ((street.scrollLeft + street.clientWidth) / street.scrollWidth) * 1600 : 1600 + side;
+  let x = edge + 90;
+  elk.classList.add("out");
+  for (const next of [...stops.filter((stop) => stop < edge - 60), -side - 90]) {
+    const between = ground.map(([at]) => at).filter((at) => at < x && at > next).reverse();
+    elk.classList.add("walk");
+    await stroll(elk, [x, ...between, next].map((at) => [at, height(at)]), 46, 0.84);
+    elk.classList.remove("walk");
+    x = next;
+    if (next > 0) await pause(random(2500, 4000));
+  }
+  elk.classList.remove("out");
+  setTimeout(elkWalk, random(60000, 110000));
+}
+setTimeout(elkWalk, 28000);
+let grunt = Math.floor(random(0, 3));
+elk.addEventListener("click", () => {
+  grunt = (grunt % 3) + 1;
+  speak(`elk${grunt}`);
+  audio.effect("step");
+  once(elk, "nod");
+});
+
+// Four children run out from behind a house, throw snowballs and run back.
+const kids = $("#kids");
+const children = $$(".kid", kids);
+const balls = $("#balls");
+const YARDS = {
+  wide: { door: [966, 757], places: [[688, 742], [722, 774], [862, 744], [838, 776]], size: 1 },
+  upright: { door: [292, 800], places: [[72, 786], [96, 822], [196, 788], [178, 824]], size: 0.95 },
+};
+let yard = null;
+function puff([x, y]) {
+  for (let i = 0; i < 6; i++) {
+    const flake = make("circle", { cx: x, cy: y, r: random(1.2, 2.6).toFixed(1) }, balls);
+    flake.animate(
+      [{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${random(-14, 14).toFixed(0)}px,${random(-12, 12).toFixed(0)}px)`, opacity: 0 }],
+      { duration: random(300, 550), easing: "ease-out" },
+    ).onfinish = () => flake.remove();
+  }
+}
+/** One snowball from one child to a spot; the one who is meant may duck. */
+async function snowball(from, to, meant) {
+  once(children[from], "throw");
+  await pause(300);
+  const side = to[0] > yard.places[from][0] ? 1 : -1;
+  const [x, y] = [yard.places[from][0] + side * 8, yard.places[from][1] - 44 * yard.size];
+  const dodge = meant !== undefined && Math.random() < 0.35;
+  const [ex, ey] = dodge ? [to[0] + side * 44, to[1] + 24] : to;
+  const ball = make("circle", { r: 3.6 }, balls);
+  const rise = random(16, 30);
+  const frames = Array.from({ length: 13 }, (_, i) => {
+    const t = i / 12;
+    return { transform: `translate(${(x + (ex - x) * t).toFixed(1)}px,${(y + (ey - y) * t - 4 * rise * t * (1 - t)).toFixed(1)}px)` };
+  });
+  if (dodge) setTimeout(() => once(children[meant], "duck"), 120);
+  await ball.animate(frames, { duration: 520 + Math.abs(ex - x) * 1.2 }).finished;
+  ball.remove();
+  puff([ex, ey]);
+  audio.effect("snow");
+  if (meant !== undefined && !dodge) once(children[meant], "hit");
+}
+function throwOne(from) {
+  const others = from < 2 ? [2, 3] : [0, 1];
+  const meant = others[Math.floor(Math.random() * 2)];
+  const [x, y] = yard.places[meant];
+  return snowball(from, [x, y - 24 * yard.size], meant);
+}
+async function snowballFight() {
+  if (calm.matches || document.hidden) return setTimeout(snowballFight, 20000);
+  const wide = !upright();
+  // While the fox is on its way to the children's corner, they stay inside.
+  const trot = fox.classList.contains("out") && fox.getAnimations()[0];
+  if (trot && trot.effect.getComputedTiming().progress < (wide ? 0.62 : 0.42)) return setTimeout(snowballFight, 3000);
+  yard = { ...YARDS[wide ? "wide" : "upright"] };
+  const { door, places, size } = yard;
+  const run = async (i, points) => {
+    const child = children[i];
+    child.classList.add("run");
+    child.classList.toggle("left", points[1][0] < points[0][0]);
+    await stroll(child, points, random(105, 125), size);
+    child.classList.remove("run");
+  };
+  for (const child of children) child.style.transform = `translate(${door[0]}px,${door[1]}px) scale(${size})`;
+  kids.classList.add("out");
+  await Promise.all(places.map(async (place, i) => {
+    await pause(i * 260);
+    await run(i, [door, place]);
+    children[i].classList.toggle("left", i > 1);
+  }));
+  const throws = [];
+  for (let i = 0; i < 13; i++) {
+    throws.push(throwOne([0, 2, 1, 3][i % 4]));
+    await pause(random(420, 900));
+  }
+  await Promise.all(throws);
+  if (wide) { // the last one goes astray
+    children[0].classList.add("left");
+    await snowball(0, [612, 706]);
+    once(snowman, "hop");
+    await pause(500);
+  }
+  yard = null;
+  await Promise.all(places.map(async (place, i) => {
+    await pause((3 - i) * 180);
+    await run(i, [place, door]);
+  }));
+  kids.classList.remove("out");
+  setTimeout(snowballFight, random(55000, 95000));
+}
+setTimeout(snowballFight, 9000);
+let shout = Math.floor(random(0, 3));
+children.forEach((child, i) => child.addEventListener("click", () => {
+  shout = (shout % 3) + 1;
+  speak(`kids${shout}`);
+  if (yard && !child.classList.contains("run")) throwOne(i);
+}));
 
 // The sleigh comes up behind the hill, passes the moon and leaves on the right.
 // Its way is a chain of curves: a start, then two handles and an end for each.
