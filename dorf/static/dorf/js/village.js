@@ -276,7 +276,7 @@ function drawSnow(time, delta) {
     pen.fill();
   }
 }
-if (!calm.matches) loop(drawSnow);
+if (!calm.matches) loop(drawSnow, 30); // slow flakes need no more
 
 // ---- who is about ---------------------------------------------------------
 const bubble = $("#bubble");

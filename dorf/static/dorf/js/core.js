@@ -46,10 +46,16 @@ export function say(key, values) {
 export const random = (min, max) => min + Math.random() * (max - min);
 export const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-/** Runs `draw(seconds, delta)` every frame while the tab is visible. */
-export function loop(draw) {
+/** Runs `draw(seconds, delta)` while the tab is visible: on every frame of the
+    screen, or only `fps` times a second to save power. */
+export function loop(draw, fps) {
   let last = performance.now();
+  let due = last;
   const frame = (now) => {
+    if (fps) {
+      if (now < due - 2) return requestAnimationFrame(frame);
+      due = Math.max(due + 1000 / fps, now);
+    }
     const delta = Math.min(0.05, (now - last) / 1000);
     last = now;
     draw(now / 1000, delta);
