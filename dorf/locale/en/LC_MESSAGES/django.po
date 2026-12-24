@@ -33,8 +33,26 @@ msgstr "One more line."
 msgid "Da ist es ja."
 msgstr "There it is."
 
-msgid "Dieser Himmel gehört dir. Verbinde, was zusammengehört."
-msgstr "This sky is yours. Join whatever belongs together."
+msgid "Dieser Himmel gehört dir. Verbinde Sterne, oder tippe ins Dunkle und setz einen neuen."
+msgstr "This sky is yours. Join stars, or tap the dark and put a new one there."
+
+msgid "Mehr Sterne passen gerade nicht an den Himmel."
+msgstr "The sky has no room for more stars just now."
+
+msgid "Farbe der Linien"
+msgstr "Colour of the lines"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "Eisblau"
+msgstr "Ice blue"
+
+msgid "Nordlichtgrün"
+msgstr "Northern lights green"
+
+msgid "Rückgängig"
+msgstr "Undo"
 
 #, python-brace-format
 msgid "„{name}“ steht jetzt über dem Dorf."

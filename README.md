@@ -57,4 +57,6 @@ A small snowy village in the browser for anyone who is home alone and could do w
 
 Die Geschichten werden von zwei Computerstimmen vorgelesen. Ihre Aufnahmen liegen in `dorf/static/dorf/voice/`, die Anfangszeiten der Absätze in `dorf/content/<sprache>/narration.json`. Wer einen Text ändert, muss ihn neu einlesen; ein Test erinnert daran. Eingelesen wurden sie mit [Supertonic 3](https://github.com/supertone-inc/supertonic) von Supertone (Modell unter OpenRAIL-M) über [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
 
+Positionen und Helligkeiten der Sterne stammen aus der [HYG Database](https://github.com/astronexus/HYG-Database) (CC BY-SA).
+
 Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`. Die Musik und die Aufnahmen in den Häusern haben ihre Urheber der Allgemeinheit geschenkt (CC0), die Quellen stehen in [`dorf/static/dorf/snd/CREDITS.md`](dorf/static/dorf/snd/CREDITS.md).

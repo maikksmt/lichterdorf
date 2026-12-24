@@ -40,13 +40,44 @@ function project(stars) {
   }));
 }
 
+/** The part of the sky that can be seen, a little inside its edges. */
+function view() {
+  const box = sky.parentElement.getBoundingClientRect(), back = sky.getScreenCTM().inverse();
+  const a = new DOMPoint(box.left, box.top).matrixTransform(back), b = new DOMPoint(box.right, box.bottom).matrixTransform(back);
+  return { x: a.x + 45, y: a.y + 45, width: b.x - a.x - 90, height: b.y - a.y - 90 };
+}
+/** Moves and shrinks stars into a frame, but only if some lie outside. */
+function into(frame, stars, all = stars) {
+  const xs = stars.map((p) => p.x), ys = stars.map((p) => p.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  if (x0 >= frame.x && y0 >= frame.y && x1 <= frame.x + frame.width && y1 <= frame.y + frame.height) return all;
+  const scale = Math.min(1, frame.width / (x1 - x0 || 1), frame.height / (y1 - y0 || 1));
+  return all.map((p) => ({
+    x: frame.x + frame.width / 2 + (p.x - (x0 + x1) / 2) * scale,
+    y: frame.y + frame.height / 2 + (p.y - (y0 + y1) / 2) * scale,
+    size: p.size,
+  }));
+}
 function ownStars() {
-  const points = [];
-  for (let tries = 0; points.length < 24 && tries < 3000; tries++) {
-    const p = { x: random(70, 930), y: random(60, 540), size: random(4.5, 9.5) };
-    if (points.every((q) => Math.hypot(p.x - q.x, p.y - q.y) > 105)) points.push(p);
+  const points = [], { x, y, width, height } = view();
+  for (let tries = 0; points.length < 60 && tries < 6000; tries++) {
+    const p = { x: random(x, x + width), y: random(y, y + height), size: 4 + 6 * Math.random() ** 2 };
+    if (points.every((q) => Math.hypot(p.x - q.x, p.y - q.y) > 92)) points.push(p);
   }
   return points;
+}
+
+let ink = null, draft = null, steps = [];
+/** Remembers the own sky as it is, so that the next change can be taken back. */
+function keep() {
+  steps.push({ points, drawn: new Set(drawn), selected });
+  if (steps.length > 200) steps.shift();
+  $("#undo").disabled = false;
+}
+function dye(colour) {
+  ink = colour;
+  for (const pot of $$("[data-ink]")) pot.setAttribute("aria-pressed", String(pot.dataset.ink === colour));
+  $("#lines").style.setProperty("--ink", colour);
 }
 
 let mode, points = [], wanted = new Set(), drawn = new Set(), selected = null, dragging = null;
@@ -61,6 +92,7 @@ function markTabs() {
 }
 
 function open(id) {
+  if (mode === "own") draft = { points, drawn, name: $("#title").value, ink };
   mode = id;
   selected = null;
   drawn = new Set();
@@ -69,15 +101,25 @@ function open(id) {
   sky.classList.remove("complete");
   if (id === "own") {
     const saved = memory.get("constellation");
-    points = saved?.sky?.map(([x, y, size]) => ({ x, y, size })) ?? ownStars();
-    drawn = new Set(saved?.sky ? saved.lines.map(([a, b]) => key(a, b)) : []);
-    $("#title").value = saved?.name ?? "";
+    const before = draft ?? (saved?.sky && {
+      points: saved.sky.map(([x, y, size]) => ({ x, y, size })),
+      drawn: new Set(saved.lines.map(([a, b]) => key(a, b))),
+      name: saved.name,
+      ink: saved.ink,
+    });
+    points = before ? into(view(), before.points) : ownStars();
+    drawn = before?.drawn ?? new Set();
+    $("#title").value = before?.name ?? "";
+    dye(before?.ink ?? $("[data-ink]").dataset.ink);
+    steps = [];
+    $("#undo").disabled = true;
     wanted = null;
     say("own");
   } else {
     const figure = data.find((item) => item.id === id);
     points = project(figure.stars);
     wanted = new Set(figure.lines.map(([a, b]) => key(a, b)));
+    $("#lines").style.removeProperty("--ink");
     say("start");
   }
   markTabs();
@@ -130,6 +172,7 @@ function touch(i) {
 function connect(a, b) {
   const id = key(a, b);
   if (mode === "own") {
+    keep();
     if (!drawn.delete(id)) drawn.add(id);
     select(b);
     return paintLines(id);
@@ -146,6 +189,18 @@ function connect(a, b) {
   if (left > 1) say("left", { n: left });
   else if (left === 1) say("last");
   else complete();
+}
+
+/** A new star where the own sky was empty. It joins the chosen star, if there is one. */
+function addStar({ x, y }) {
+  if (points.length >= 150) return say("full");
+  const from = selected;
+  keep();
+  points = [...points, { x, y, size: random(5.5, 8) }];
+  paintStars();
+  selected = from;
+  touch(points.length - 1);
+  if (from !== null) steps.pop(); // star and line count as one step
 }
 
 function complete() {
@@ -177,15 +232,19 @@ function nearest(event) {
 }
 sky.addEventListener("pointerdown", (event) => {
   const i = nearest(event);
-  if (i === null) return select(null);
+  if (i === null && mode !== "own") return select(null);
   sky.setPointerCapture(event.pointerId);
+  if (i === null) {
+    dragging = { empty: place(event), moved: false };
+    return;
+  }
   dragging = { from: i, moved: false };
 });
 sky.addEventListener("pointermove", (event) => {
   if (!dragging) return;
-  const p = place(event), q = points[dragging.from];
+  const p = place(event), q = dragging.empty ?? points[dragging.from];
   if (Math.hypot(p.x - q.x, p.y - q.y) > 30) dragging.moved = true;
-  if (!dragging.moved) return;
+  if (!dragging.moved || dragging.empty) return;
   for (const [name, value] of [["x1", q.x], ["y1", q.y], ["x2", p.x], ["y2", p.y]]) aim.setAttribute(name, value);
   aim.classList.add("on");
   const over = nearest(event);
@@ -198,7 +257,8 @@ sky.addEventListener("pointermove", (event) => {
 });
 function release() {
   aim.classList.remove("on");
-  if (dragging && !dragging.moved) touch(dragging.from);
+  if (dragging?.empty && !dragging.moved) addStar(dragging.empty);
+  else if (dragging && !dragging.moved) touch(dragging.from);
   else if (dragging) select(null);
   dragging = null;
 }
@@ -212,7 +272,16 @@ $("#next").addEventListener("click", () => {
   const order = [...ids.slice(start + 1), ...ids.slice(0, start)];
   open(order.find((id) => !finished.has(id)) ?? order[0]);
 });
+$("#undo").addEventListener("click", () => {
+  ({ points, drawn, selected } = steps.pop());
+  $("#undo").disabled = !steps.length;
+  paintStars();
+  paintLines();
+  select(selected);
+});
+for (const pot of $$("[data-ink]")) pot.addEventListener("click", () => dye(pot.dataset.ink));
 $("#clear").addEventListener("click", () => {
+  keep();
   points = ownStars();
   drawn = new Set();
   selected = null;
@@ -223,10 +292,12 @@ $("#own").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!drawn.size) return say("need");
   const name = $("#title").value.trim() || text("unnamed");
+  const used = [...new Set([...drawn].flatMap((id) => id.split("-").map(Number)))].map((i) => points[i]);
   memory.set("constellation", {
     name,
+    ink,
     lines: [...drawn].map((id) => id.split("-").map(Number)),
-    stars: points.map((p) => [p.x / 1000, p.y / 600]), // for the village sky
+    stars: into({ x: 0, y: 0, width: 1000, height: 600 }, used, points).map((p) => [p.x / 1000, p.y / 600]), // for the village sky
     sky: points.map((p) => [p.x, p.y, p.size]),
   });
   say("saved", { name });

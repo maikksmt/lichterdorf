@@ -65,7 +65,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 #sky{overflow:visible}
 #sky{touch-action:none;-webkit-user-select:none;user-select:none}
 #dust{fill:#dfe3ff}
-#lines line{stroke:#ffdf94;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+#lines line{stroke:var(--ink,#ffdf94);stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
 #lines .hint{stroke:#aab2e6;stroke-width:1.6;opacity:.42;stroke-dasharray:.02 .035}
 #lines .fresh{animation:trace .5s ease-out}
 @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -78,6 +78,13 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 .room main .done::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--light)}
 #tale{max-width:720px}#tale h2{margin-bottom:10px}#tale p{font:20px/1.55 var(--book)}
 #own input{flex:0 1 15em}
+.brushes{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.inks{display:flex;margin-left:-9px}
+.room main .ink[aria-pressed=true]{outline:0;box-shadow:none}.room main .ink:focus-visible{outline:3px solid var(--text)}
+.room main .ink{width:40px;min-width:0;height:44px;min-height:0;padding:0;background:none;box-shadow:none;display:grid;place-items:center}
+.ink::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--pot)}
+.ink[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--wall),0 0 0 5px var(--text)}
+#own button:disabled{opacity:.45;cursor:default}
 @media(max-width:700px){.dome{height:clamp(300px,96vw,60svh)}}
 
 /* music: details */

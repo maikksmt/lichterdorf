@@ -128,7 +128,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 #mysky{transform:translate(850px,60px) scale(.85)}
 @media (max-width:820px) and (orientation:portrait){#mysky{transform:translate(716px,-262px) scale(.64)}}
 @media (max-width:600px) and (orientation:portrait){#mysky{transform:translate(636px,276px) scale(.5)}}
-#mysky line{stroke:#ffe9bd;stroke-width:1.4;opacity:.6}
+#mysky line{stroke:var(--ink,#ffe9bd);stroke-width:1.4;opacity:.6}
 #mysky circle{fill:#fff8e6}
 #mysky text{font:italic 21px var(--book);fill:#ffe9bd}
 .house{cursor:pointer;outline:0}
