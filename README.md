@@ -13,7 +13,7 @@ Ein kleines, verschneites Dorf im Browser für alle, die gerade allein zu Hause 
 | Katzenhaus | Eine Katze, die gekrault werden möchte |
 | Kaminzimmer | Ein Feuer zum Nachlegen und ein Mischpult für Abendgeräusche |
 | Backstube | Plätzchen verzieren und als Bild speichern |
-| Spieluhrwerkstatt | Melodien in einen Papierstreifen stanzen, abspielen und verschicken |
+| Spieluhrwerkstatt | 18 alte Lieder abspielen oder eigene Melodien in einen Papierstreifen stanzen und verschicken |
 | Puzzlezimmer | Vier Winterbilder mit 12 bis 108 Teilen |
 | Poststube | Briefe aus dem Dorf lesen und eigene schreiben, verbrennen oder aufheben |
 

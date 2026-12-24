@@ -88,9 +88,10 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 @media(max-width:700px){.dome{height:clamp(300px,96vw,60svh)}}
 
 /* music: details */
-.machine{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:26px;align-items:center;padding:20px;border-radius:26px;background:#7a4a3c;box-shadow:inset 0 -9px 0 #5c342e}
+#songs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#songs h2{font-size:clamp(21px,2vw,25px)}#songs .tools{gap:8px;margin-bottom:8px}#songs button{padding:7px 14px;font-size:16px}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:26px;align-items:center;padding:20px;border-radius:26px;background:#7a4a3c;box-shadow:inset 0 -9px 0 #5c342e;scroll-margin:12px}
 .strip{border-radius:8px;overflow:hidden}
-#paper{display:block;width:100%;height:clamp(330px,52svh,470px);touch-action:pan-y;cursor:pointer}
+#paper{display:block;width:100%;height:clamp(320px,45svh,470px);touch-action:pan-y;cursor:pointer}
 .gear{display:grid;gap:16px;justify-items:center}
 #crank{width:100%;max-width:190px;touch-action:none;cursor:grab}
 .below label{display:grid;grid-template-columns:auto 220px;gap:16px;align-items:center}
@@ -164,6 +165,6 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 
 @media(max-width:700px){
 .sofa{height:min(60svh,84vw)}
-#figures,#songs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding:6px var(--gutter) 8px;scrollbar-width:none}
+#figures,#songs .tools{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding:6px var(--gutter) 8px;scrollbar-width:none}
 #figures button,#songs button{flex:none}
 }

@@ -744,3 +744,33 @@ msgstr "Old fairy tales"
 
 msgid "Aus den Kinder- und Hausmärchen der Brüder Grimm, Ausgabe von 1857, in heutiger Rechtschreibung und leicht angepasst."
 msgstr "From the Children’s and Household Tales of the Brothers Grimm, translated by Margaret Hunt in 1884 and lightly adapted."
+
+msgid "Zu Weihnachten"
+msgstr "For Christmas"
+
+msgid "O du fröhliche"
+msgstr "O How Joyfully"
+
+msgid "Ihr Kinderlein, kommet"
+msgstr "O Come, Little Children"
+
+msgid "Alle Jahre wieder"
+msgstr "As Each Happy Christmas"
+
+msgid "Süßer die Glocken nie klingen"
+msgstr "Bells Never Sound Sweeter"
+
+msgid "Morgen, Kinder, wird’s was geben"
+msgstr "Children, Tomorrow Is the Day"
+
+msgid "Für stille Abende"
+msgstr "For quiet evenings"
+
+msgid "Schneeflöckchen, Weißröckchen"
+msgstr "Little Snowflake"
+
+msgid "Der Mond ist aufgegangen"
+msgstr "The Moon Has Risen"
+
+msgid "Weißt du, wie viel Sternlein stehen"
+msgstr "Can You Count the Stars"

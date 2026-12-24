@@ -1,4 +1,4 @@
-import { $, $$, memory, say, text, fit, loop, at, clamp } from "./core.js";
+import { $, $$, memory, say, text, fit, loop, at, clamp, calm } from "./core.js";
 import { audio } from "./audio.js";
 
 // Fifteen teeth on the comb: C to C'' without black keys. Row 0 is the lowest.
@@ -22,6 +22,31 @@ const songs = {
     d2 d2 e2 c2 d2 e1 f1 e2 c2 d2 e1 f1 e2 d2 c2 d2 G4 e2 e2 f2 g2 g2 f2 e2 d2 c2 c2 d2 e2 d3 c1 c6` },
   lullaby: { tempo: 3.6, notes: `E1 E1 G3 E1 E2 G4 E1 G1 c2 B3 A1 A2 G2 D1 E1 F2 D2 D1 E1 F4 D1 F1 B1 A1 G2 B2 c4 C1 C1
     c4 A1 F1 G4 E1 C1 F2 G2 A2 G4 C1 C1 c4 A1 F1 G4 E1 C1 F2 E2 D2 C8` },
+  joyful: { tempo: 4.2, notes: `G4 A4 G3 F1 E2 F2 G4 A4 G3 F1 E2 F2 G4 G4 A4 B2 c2 B4 A4 G8 D3 E1 D2 E2 F3 G1 F4 E3 F1 E2 F2 G3 A1
+    G4 c2 B2 A2 G2 c2 A2 G2 F2 E4 D4 C8` },
+  children: { tempo: 4, notes: `G1 G2 E1 G1 G2 E1 G1 F2 D1 F1 E2 -1 G1 G2 E1 G1 G2 E1 G1 F2 D1 F1 E2 -1 E1 D2 D1 D1 F2 F1 F1 E2 E1
+    E1 A2 -1 A1 G2 G1 G1 c2 G1 E1 G2 F1 D1 C4` },
+  everyyear: { tempo: 3.8, notes: `G3 A1 G2 F2 E4 D4 C2 D1 E1 F2 E2 D6 -2 E2 G2 A2 G2 c4 B2 A2 G2 F1 E1 F2 G2 E6 -2` },
+  sweeter: { tempo: 7, notes: `E3 E1 E2 E2 D2 E2 G6 D6 D3 D1 D2 D2 C2 D2 E10 -2 G3 G1 G2 G2 E2 C2 c6 A6 G3 A1 G2 G2 F2 D2 C10 -2 D3
+    D1 D2 E2 E2 E2 G3 F1 D2 E6 D3 D1 D2 E2 E2 E2 G3 F1 D2 E6 G3 F1 E2 E2 D2 C2 c6 A6 G3 A1 G2 G2 F2 D2
+    C10 -2` },
+  tomorrow: { tempo: 4.6, notes: `c2 G2 A2 G2 A1 c1 B1 d1 c2 G2 e2 e1 f1 g2 e2 f2 e2 d4 c2 G2 A2 G2 A1 c1 B1 d1 c2 G2 e2 e1 f1 g2 e2
+    f2 e2 d4 f2 f2 a2 a2 d2 d2 g4 c2 c2 f2 f2 e1 d1 c1 B1 c4` },
+  wish: { tempo: 5.2, notes: `G2 c2 c1 d1 c1 B1 A2 A2 A2 d2 d1 e1 d1 c1 B2 G2 G2 e2 e1 f1 e1 d1 c2 A2 G1 G1 A2 d2 B2 c4 G2 c2 c2
+    c2 B4 B2 c2 B2 A2 G4 d2 e2 d1 d1 c1 c1 g2 e2 G1 G1 A2 d2 B2 c6` },
+  world: { tempo: 6.6, notes: `c4 B3 A1 G6 F2 E4 D4 C6 G2 A6 A2 B6 B2 c6 c2 c2 B2 A2 G2 G3 F1 E2 c2 c2 B2 A2 G2 G3 F1 E2 E2 E2 E2
+    E2 E1 F1 G6 F1 E1 D2 D2 D2 D1 E1 F6 E1 D1 C2 c4 A2 G3 F1 E2 F2 E4 D4 C8` },
+  noel: { tempo: 4, notes: `E1 D1 C3 D1 E1 F1 G4 A1 B1 c2 B2 A2 G4 A1 B1 c2 B2 A2 G2 A2 B2 c2 G2 F2 E4 E1 D1 C3 D1 E1 F1 G4 A1
+    B1 c2 B2 A2 G4 A1 B1 c2 B2 A2 G2 A2 B2 c2 G2 F2 E4 E1 D1 C3 D1 E1 F1 G4 c1 B1 A4 A2 G4 G2 c2 B2 A2
+    G2 A2 B2 c2 G2 F2 E6` },
+  snowflake: { tempo: 3.8, notes: `E1 F1 G2 G2 A2 D2 D2 D1 E1 F2 F2 G2 E4 E1 F1 G2 G2 c2 B2 A2 G1 F1 E2 F2 D2 C6` },
+  moon: { tempo: 3, notes: `C2 D2 C2 F2 E2 D4 C2 E2 E2 E2 A2 G2 F4 E2 E2 E2 E2 F2 E2 D6 C2 D2 C2 F2 E2 D4 C2 E2 E2 E2 A2 G2 F4
+    E2 E2 E2 E2 F2 E2 D2 D2 C4` },
+  stars: { tempo: 3.4, notes: `C1 D1 E2 E2 F1 D1 A1 G1 G2 E1 G1 G1 F1 F2 G1 F1 E4 C1 D1 E2 E2 F1 D1 A1 G1 G2 E1 G1 G1 F1 F2 G1 F1
+    E4 G1 E1 E1 D1 D2 A1 F1 F1 E1 E2 G1 E1 E1 D1 D2 A1 F1 F1 E1 E2 C1 D1 E2 E2 F1 D1 A2 G2 E1 G1 G1 F1
+    F2 G1 F1 E6` },
+  syne: { tempo: 4.4, notes: `G2 c3 B1 c2 e2 d3 c1 d2 e1 d1 c3 c1 e2 g2 a6 a2 g3 e1 e2 c2 d3 c1 d2 e1 d1 c3 A1 A2 G2 c6 a2 g3 e1
+    e2 c2 d3 c1 d2 a2 g3 e1 e2 g2 a6 a2 g3 e1 e2 c2 d3 c1 d2 e1 d1 c3 A1 A2 G2 c6` },
 };
 
 let holes = new Set(); // step * ROWS + row
@@ -266,6 +291,8 @@ for (const button of $$("[data-song]")) {
   button.addEventListener("click", () => {
     load(button.dataset.song);
     play(button.dataset.song !== "blank");
+    // The list of songs is long: bring the whole machine into view.
+    $(".machine").scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
   });
 }
 $("#tempo").addEventListener("input", (event) => (tempo = +event.target.value));
