@@ -307,17 +307,20 @@ snowman.addEventListener("keydown", (event) => {
 });
 
 const fox = $("#fox");
+/** Trots past from left to right, starting just outside the part that can be seen. */
 function foxWalk() {
-  if (kids.classList.contains("out")) return setTimeout(foxWalk, 3000); // not through the snowball fight
-  if (!calm.matches && !document.hidden) fox.classList.add("out");
+  const start = inView()[0] - 90;
+  fox.classList.add("out");
+  const trot = fox.getAnimations()[0], { duration } = trot.effect.getTiming();
+  const way = [[-700, 0], [-100, 0.25], [480, 0.36], [480, 0.41], [1720, 0.79], [2300, 1]]; // as in the keyframes
+  const next = way.findIndex(([x]) => x > start);
+  if (next > 0) {
+    const [[ax, at], [bx, bt]] = [way[next - 1], way[next]];
+    trot.currentTime = duration * (at + ((bt - at) * (start - ax)) / (bx - ax));
+  }
+  return trot.finished.then(() => fox.classList.remove("out"));
 }
-fox.addEventListener("animationend", (event) => {
-  if (event.target !== fox) return;
-  fox.classList.remove("out");
-  setTimeout(foxWalk, random(30000, 70000));
-});
 fox.addEventListener("click", () => speak("fox"));
-setTimeout(foxWalk, 24000);
 
 // ---- the elk and the children ------------------------------------------------
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -353,7 +356,6 @@ const TRACKS = {
   upright: { ground: [[-9000, 628], [300, 628], [560, 636], [960, 636], [1300, 622], [1700, 606], [9000, 606]], stops: [930, 300] },
 };
 async function elkWalk() {
-  if (calm.matches || document.hidden) return setTimeout(elkWalk, 20000);
   const { ground, stops } = TRACKS[upright() ? "upright" : "wide"];
   const height = (x) => {
     const i = ground.findIndex(([edge]) => edge >= x);
@@ -373,9 +375,7 @@ async function elkWalk() {
     if (next > 0) await pause(random(2500, 4000));
   }
   elk.classList.remove("out");
-  setTimeout(elkWalk, random(60000, 110000));
 }
-setTimeout(elkWalk, 28000);
 let grunt = Math.floor(random(0, 3));
 elk.addEventListener("click", () => {
   grunt = (grunt % 3) + 1;
@@ -430,11 +430,7 @@ function throwOne(from) {
   return snowball(from, [x, y - 24 * yard.size], meant);
 }
 async function snowballFight() {
-  if (calm.matches || document.hidden) return setTimeout(snowballFight, 20000);
   const wide = !upright();
-  // While the fox is on its way to the children's corner, they stay inside.
-  const trot = fox.classList.contains("out") && fox.getAnimations()[0];
-  if (trot && trot.effect.getComputedTiming().progress < (wide ? 0.62 : 0.42)) return setTimeout(snowballFight, 3000);
   yard = { ...YARDS[wide ? "wide" : "upright"] };
   const { door, places, size } = yard;
   const run = async (i, points) => {
@@ -469,9 +465,7 @@ async function snowballFight() {
     await run(i, [place, door]);
   }));
   kids.classList.remove("out");
-  setTimeout(snowballFight, random(55000, 95000));
 }
-setTimeout(snowballFight, 9000);
 let shout = Math.floor(random(0, 3));
 children.forEach((child, i) => child.addEventListener("click", () => {
   shout = (shout % 3) + 1;
@@ -515,8 +509,6 @@ async function lookAround(left) {
   squirrel.classList.remove("sit");
 }
 async function squirrelDash() {
-  if (calm.matches || document.hidden) return setTimeout(squirrelDash, 20000);
-  if (kids.classList.contains("out")) return setTimeout(squirrelDash, 3000);
   const phone = upright();
   const { spots, y, size } = PANTRY[phone ? "upright" : "wide"];
   const scale = 1600 / street.scrollWidth;
@@ -562,14 +554,12 @@ async function squirrelDash() {
   // Off again, on the shorter way out.
   await dash(stand, stand - from < to - stand ? from - 60 : to + 60, 350);
   squirrel.classList.remove("out", "carry");
-  setTimeout(squirrelDash, random(35000, 70000));
 }
 // Half of the visitors find an acorn that has been in the snow for a while.
 if (Math.random() < 0.5) {
   const { spots, y } = PANTRY[upright() ? "upright" : "wide"];
   heap(spots[upright() ? 0 : 1], y);
 }
-setTimeout(squirrelDash, 33000);
 let chatter = Math.floor(random(0, 3));
 squirrel.addEventListener("click", () => {
   chatter = (chatter % 3) + 1;
@@ -663,8 +653,6 @@ async function deliver(slug, [x, y]) {
   await pause(1300);
 }
 async function postRound() {
-  if (calm.matches || document.hidden) return setTimeout(postRound, 20000);
-  if (upright() && stray.classList.contains("out")) return setTimeout(postRound, 3000); // one at a time at each door
   const { door, ways, out } = round();
   const [x, y] = ways[0].path[0];
   postman.classList.toggle("left", ways[0].path[1][0] < x);
@@ -681,9 +669,7 @@ async function postRound() {
   }
   await wander(postman, out, 48, manSize);
   postman.classList.remove("out");
-  setTimeout(postRound, random(45000, 80000));
 }
-setTimeout(postRound, 5000);
 let news = Math.floor(random(0, 3));
 postman.addEventListener("click", () => {
   news = (news % 3) + 1;
@@ -733,8 +719,6 @@ async function wash() {
   stray.classList.remove("sit");
 }
 async function catWalk() {
-  if (calm.matches || document.hidden) return setTimeout(catWalk, 20000);
-  if (upright() && postman.classList.contains("out")) return setTimeout(catWalk, 3000);
   const way = catWay();
   const door = ([name]) => name && name !== "sit" && name !== "spieluhr"; // into the workshop it goes by the back door
   const [, x, y] = way[0];
@@ -766,9 +750,7 @@ async function catWalk() {
     stray.getAnimations().forEach((animation) => animation.cancel());
   }
   stray.classList.remove("out");
-  setTimeout(catWalk, random(35000, 65000));
 }
-setTimeout(catWalk, 19000);
 let purr = Math.floor(random(0, 3));
 stray.addEventListener("click", () => {
   purr = (purr % 3) + 1;
@@ -800,18 +782,13 @@ function flight([start, ...rest], size) {
   return { frames, duration: length * 12 };
 }
 function sleighRide() {
-  if (calm.matches || document.hidden) return setTimeout(sleighRide, 20000);
   const upright = matchMedia("(orientation:portrait)").matches;
   const way = upright && innerWidth <= 600 ? "phone" : upright && innerWidth <= 820 ? "tablet" : "wide";
   const { frames, duration } = flight(WAYS[way], way === "phone" ? 0.6 : 0.85);
   sleigh.classList.add("out");
   audio.sleighBells(Math.min(duration / 1000, 14), 0.05);
-  sleigh.animate(frames, { duration }).onfinish = () => {
-    sleigh.classList.remove("out");
-    setTimeout(sleighRide, random(45000, 90000));
-  };
+  return sleigh.animate(frames, { duration }).finished.then(() => sleigh.classList.remove("out"));
 }
-setTimeout(sleighRide, 14000);
 let wave = Math.floor(random(0, 3));
 sleigh.addEventListener("click", () => {
   wave = (wave % 3) + 1;
@@ -822,6 +799,44 @@ sleigh.addEventListener("click", () => {
   void ride.getBoundingClientRect();
   ride.classList.add("cheer");
 });
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && !fox.classList.contains("out")) setTimeout(foxWalk, 12000);
-});
+
+// ---- one after the other -----------------------------------------------------
+// The figures take turns, quick ones and slow ones in alternation, with a quiet
+// moment in between. Whoever comes back from a house sees the next one, not the
+// first one again.
+const CAST = [[postman, postRound], [kids, snowballFight], [stray, catWalk], [sleigh, sleighRide], [elk, elkWalk], [squirrel, squirrelDash], [fox, foxWalk]];
+/** Resolves once a figure was in the visible part of the street and has left it. */
+function passed(node, ended) {
+  return new Promise((done) => {
+    let seen = false, waited = 0;
+    const look = setInterval(() => {
+      const { left, right } = node.getBoundingClientRect(), frame = street.getBoundingClientRect();
+      const visible = right > frame.left && left < frame.right;
+      if (visible) seen = true;
+      else waited += 1;
+      if (ended() || (!visible && (seen || waited > 30))) {
+        clearInterval(look);
+        done();
+      }
+    }, 500);
+  });
+}
+async function takeTurns() {
+  await pause(5000);
+  for (let turn = Number(memory.get("turn", 0)) || 0; ; turn = (turn + 1) % CAST.length) {
+    while (calm.matches || document.hidden) await pause(3000);
+    memory.set("turn", turn);
+    const [node, scene] = CAST[turn];
+    const [from, to] = inView();
+    const yardInView = !upright() || (from < 100 && to > 250); // on phones the children play in the first stretch
+    if (node.classList.contains("out") || (node === kids && !yardInView)) {
+      await pause(300);
+      continue;
+    }
+    let over = false;
+    await Promise.race([scene().then(() => (over = true)), passed(node, () => over)]);
+    memory.set("turn", (turn + 1) % CAST.length);
+    await pause(random(6000, 11000));
+  }
+}
+takeTurns();
