@@ -37,16 +37,23 @@ const followVolume = () => {
 followVolume();
 audio.onchange(followVolume);
 
-// The story waits while the visitor is in another tab, window or app.
+// The story waits while the visitor is in another tab, window or program. On
+// phones and tablets it reads on, so that one can listen in bed with the screen
+// locked. A page cannot tell a locked screen from a change of apps.
+const pocket = matchMedia("(pointer: coarse)");
 let interrupted = false;
+let gone = false;
 audio.onchange(() => {
-  if (audio.away && !narrator.paused) {
+  if (audio.away === gone) return;
+  gone = audio.away;
+  if (gone && !narrator.paused && !pocket.matches) {
     interrupted = true;
     narrator.pause();
-  } else if (!audio.away && interrupted) {
+  } else if (!gone && interrupted) {
     interrupted = false;
-    narrator.play().catch(() => {}); // if a phone objects, the button goes on from here
+    narrator.play().catch(() => {}); // if a browser objects, the button goes on from here
   }
+  if (!gone) marked = -1; // finds the spoken paragraph again
 });
 
 /** Loads the chosen recording and goes on from there. */
