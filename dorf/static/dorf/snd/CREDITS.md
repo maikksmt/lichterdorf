@@ -18,8 +18,18 @@ The originals were dedicated to the public domain (CC0) by the people who made t
 | `klavier.mp3` | [First Light Particles](https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track) | Yoiyami |
 | `gitarre.mp3` | [Calm fireplace guitar song](https://opengameart.org/content/calm-fireplace-guitar-song) | ShggothSlave |
 | `stubenmusik.mp3` | [Hush Hamlet](https://opengameart.org/content/hush-hamlet) | Zane Little Music |
-| `backmusik.mp3` | [Apple Cider](https://opengameart.org/content/apple-cider) | Zane Little Music |
 
 The fire and clock clips were taken from ESC-10, a part of the
 [ESC-50 dataset](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak. ESC-10 as a collection is licensed
 under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+## The piano in the bakery
+
+`backklavier.mp3` was arranged and rendered by computer for Lichterdorf. It uses recorded notes of the
+[Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm, licensed under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); the notes were cut, retuned, mixed and given some reverb.
+The three melodies are old and in the public domain:
+
+- Backe, backe Kuchen: from Saxony and Thuringia, about 1830 (Essen Folksong Collection)
+- Morgen, Kinder, wird's was geben: Carl Gottlieb Hering, 1809
+- Lasst uns froh und munter sein: from the Hunsrück, 19th century

@@ -162,7 +162,7 @@ const recipes = {
   piano: loopOf("klavier", 129.22, true),
   guitar: loopOf("gitarre", 103.27, true),
   parlour: loopOf("stubenmusik", 96, true),
-  bakery: loopOf("backmusik", 198.14, true),
+  bakery: loopOf("backklavier", 193.19233560090703, true),
   wind(output) {
     const body = filter("bandpass", 560, 1.3);
     const level = gain(1.1);

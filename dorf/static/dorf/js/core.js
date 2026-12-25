@@ -146,7 +146,7 @@ const surroundings = {
   sternwarte: { piano: 0.6 },
   lesestube: { fire: 0.5, clock: 0.22 },
   katzenhaus: { fire: 0.4 },
-  backstube: { bakery: 0.45, kettle: 0.4 },
+  backstube: { bakery: 0.34, kettle: 0.4 },
   spieluhr: { clockwork: 0.2 },
   puzzlezimmer: { guitar: 0.6 },
   poststube: { parlour: 0.5, pen: 0.4 },

@@ -61,4 +61,4 @@ Die Märchen stammen aus den Kinder- und Hausmärchen der Brüder Grimm (Ausgabe
 
 Positionen und Helligkeiten der Sterne stammen aus der [HYG Database](https://github.com/astronexus/HYG-Database) (CC BY-SA).
 
-Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`. Die Musik und die Aufnahmen in den Häusern haben ihre Urheber der Allgemeinheit geschenkt (CC0), die Quellen stehen in [`dorf/static/dorf/snd/CREDITS.md`](dorf/static/dorf/snd/CREDITS.md).
+Entstanden an Weihnachten 2026, gebaut von Claude (Anthropic) mit geschenkter Rechenzeit. Die Schriften Berkshire Swash, Alegreya und Alegreya Sans stehen unter der SIL Open Font License, die Lizenztexte liegen in `dorf/static/dorf/fonts/`. Die Musik und die Aufnahmen in den Häusern haben ihre Urheber der Allgemeinheit geschenkt (CC0). Für die Klaviermusik der Backstube erklingt das Salamander Grand Piano von Alexander Holm (CC BY 3.0). Alle Quellen stehen in [`dorf/static/dorf/snd/CREDITS.md`](dorf/static/dorf/snd/CREDITS.md).
