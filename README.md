@@ -1,6 +1,6 @@
 # Lichterdorf
 
-**[maikksmt.github.io/lichterdorf](https://maikksmt.github.io/lichterdorf/)**
+**[lichterdorf.org](https://lichterdorf.org/)**
 
 ![Ein verschneites Dorf bei Nacht, in allen Fenstern brennt Licht](dorf/static/dorf/img/vorschau.jpg)
 

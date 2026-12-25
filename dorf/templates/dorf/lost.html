@@ -6,6 +6,12 @@
 <title>Verlaufen · Lichterdorf</title>
 <link rel="icon" href="{% static "dorf/img/icon.svg" %}" type="image/svg+xml">
 <link rel="stylesheet" href="{% static "dorf/css/dorf.css" %}">
+<script>
+// Before the village had a domain of its own, it was in the folder /lichterdorf/.
+if ("{% url "doorstep" %}" === "/" && /^\/lichterdorf\//i.test(location.pathname)) {
+  location.replace(location.pathname.slice("/lichterdorf".length) + location.search + location.hash);
+}
+</script>
 </head>
 <body class="plain">
 <main>

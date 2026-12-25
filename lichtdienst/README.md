@@ -1,6 +1,6 @@
 # Lichtdienst
 
-Zählt die Lichter, die Besucher ohne GitHub-Konto am Hang hinter dem [Lichterdorf](https://maikksmt.github.io/lichterdorf/) anzünden. Läuft im kostenlosen Tarif von Cloudflare Workers.
+Zählt die Lichter, die Besucher ohne GitHub-Konto am Hang hinter dem [Lichterdorf](https://lichterdorf.org/) anzünden. Läuft im kostenlosen Tarif von Cloudflare Workers.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/maikksmt/lichterdorf/tree/main/lichtdienst)
 

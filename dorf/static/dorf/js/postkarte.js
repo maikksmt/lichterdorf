@@ -84,7 +84,7 @@ function draw() {
   rows.forEach((row, i) => pen.fillText(row, SIZE / 2, middle + (i - (rows.length - 1) / 2) * size * 1.18));
   pen.font = '28px "Alegreya Sans", sans-serif';
   pen.fillStyle = "#6a5a4a";
-  pen.fillText("maikksmt.github.io/lichterdorf", SIZE / 2, SIZE - 50);
+  pen.fillText("lichterdorf.org", SIZE / 2, SIZE - 50);
 }
 
 function choose(button) {
