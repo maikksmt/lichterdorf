@@ -14,6 +14,8 @@ The originals were dedicated to the public domain (CC0) by the people who made t
 | `standuhr.mp3` | [clock.wav](https://freesound.org/people/cynical/sounds/48413/) | cynical |
 | `uhrwerk.mp3` | [Wind up clock with twin bell alarm](https://freesound.org/people/AngryAdam/sounds/131943/) | AngryAdam |
 | `kochtopf.mp3` | [Boiling water loops](https://opengameart.org/content/boiling-water-loops) | TinyWorlds |
+| `backen-1.mp3`, `backen-2.mp3` | [Adding salt](https://opengameart.org/content/adding-salt), [Cutlery Sounds](https://opengameart.org/content/cutlery-sounds) | TinyWorlds |
+| `backen-3.mp3` to `backen-5.mp3` | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx), [Cutlery Sounds](https://opengameart.org/content/cutlery-sounds) | rubberduck, TinyWorlds |
 | `feder.mp3` | [Pencil Sounds](https://opengameart.org/content/pencil-sounds) | NachtmahrTV, edited by AntumDeluge |
 | `klavier.mp3` | [First Light Particles](https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track) | Yoiyami |
 | `gitarre.mp3` | [Calm fireplace guitar song](https://opengameart.org/content/calm-fireplace-guitar-song) | ShggothSlave |

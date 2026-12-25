@@ -89,13 +89,15 @@ export function at(event, element) {
 
 // ---- every page ----------------------------------------------------------
 
-// The slider goes from 0 to 100. At 70 everything sounds as it was mixed.
+// The slider goes from 0 to 100. At 70 everything sounds as it was mixed;
+// visitors start more quietly and can turn it up.
+const QUIET = 30;
 const soundButton = $("#sound");
 const panel = $("#loudness");
 const slider = $("#volume");
 const switchOff = $("#mute");
 const levelOf = (value) => (value / 70) ** 1.5;
-audio.level = levelOf(memory.get("volume", 70));
+audio.level = levelOf(memory.get("volume", QUIET));
 audio.muted = memory.get("silent", false);
 
 function showSound() {
@@ -114,7 +116,7 @@ export function silence(silent) {
   memory.set("silent", silent);
 }
 if (soundButton) {
-  slider.value = memory.get("volume", 70);
+  slider.value = memory.get("volume", QUIET);
   showSound();
   audio.onchange(showSound);
   soundButton.addEventListener("click", () => {
@@ -146,7 +148,7 @@ const surroundings = {
   sternwarte: { piano: 0.6 },
   lesestube: { fire: 0.5, clock: 0.22 },
   katzenhaus: { fire: 0.4 },
-  backstube: { bakery: 0.34, kettle: 0.4 },
+  backstube: { bakery: 0.34, baking: 0.34 },
   spieluhr: { clockwork: 0.2 },
   puzzlezimmer: { guitar: 0.6 },
   poststube: { parlour: 0.5, pen: 0.4 },

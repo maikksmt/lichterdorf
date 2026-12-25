@@ -37,6 +37,18 @@ const followVolume = () => {
 followVolume();
 audio.onchange(followVolume);
 
+// The story waits while the visitor is in another tab, window or app.
+let interrupted = false;
+audio.onchange(() => {
+  if (audio.away && !narrator.paused) {
+    interrupted = true;
+    narrator.pause();
+  } else if (!audio.away && interrupted) {
+    interrupted = false;
+    narrator.play().catch(() => {}); // if a phone objects, the button goes on from here
+  }
+});
+
 /** Loads the chosen recording and goes on from there. */
 function play(from) {
   if (from !== null) narrator.src = `${files[voice]}#t=${from.toFixed(2)}`;

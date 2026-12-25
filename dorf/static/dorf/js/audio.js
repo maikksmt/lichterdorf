@@ -1,5 +1,5 @@
 // The wind, the music box and small noises are made here, live, with the Web
-// Audio API. Fires, clocks, the cat, the pot and the quiet music are real
+// Audio API. Fires, clocks, the cat, the kitchen and the quiet music are real
 // recordings (see snd/CREDITS.md): nothing calculated purrs like a cat.
 
 let context = null;
@@ -11,7 +11,8 @@ let muted = false;
 const waiting = [];
 
 let level = 1; // the visitor's own volume: 1 is what the village was mixed for
-const loudness = () => (muted ? 0 : level);
+let away = false; // the visitor is in another tab, window or app
+const loudness = () => (muted || away ? 0 : level);
 const adjust = () => {
   if (context) out.gain.setTargetAtTime(loudness(), context.currentTime, 0.06);
   report();
@@ -21,6 +22,7 @@ const listeners = [];
 const report = () => listeners.forEach((listener) => listener());
 
 function start() {
+  comeBack(); // whoever touches the page is here
   if (context) {
     // iPhones also know "interrupted", for example after a call.
     if (context.state !== "running") context.resume().catch(() => {});
@@ -64,10 +66,35 @@ for (const type of ["pointerup", "touchend", "keydown", "click"]) {
     if (!event.target.closest?.("#sound")) start();
   }, { capture: true, passive: true });
 }
+
+// Nothing plays on while the visitor is somewhere else. Everything fades out,
+// then stands still, and goes on from there when they come back.
+let parting = 0;
+function leave() {
+  if (away) return;
+  away = true;
+  adjust();
+  if (context) parting = setTimeout(() => context.suspend().catch(() => {}), 400);
+}
+function comeBack() {
+  if (!away) return;
+  away = false;
+  clearTimeout(parting);
+  if (context && context.state !== "running") context.resume().catch(() => {});
+  adjust();
+}
 document.addEventListener("visibilitychange", () => {
-  // The fire may keep crackling in a background tab; that is the point of it.
-  if (context && !document.hidden && context.state !== "running") context.resume().catch(() => {});
+  if (document.hidden) leave();
+  // Phones do not always say that the page has the focus again.
+  else if (document.hasFocus() || matchMedia("(pointer: coarse)").matches) comeBack();
 });
+addEventListener("blur", () => setTimeout(() => document.hasFocus() || leave(), 250));
+addEventListener("focus", comeBack);
+addEventListener("pagehide", leave);
+addEventListener("pageshow", (event) => event.persisted && comeBack());
+
+/** Single sounds are left out while nobody listens: they would all come at once later. */
+const unheard = () => !context || away;
 
 const whenReady = (job) => (context ? job() : waiting.push(job));
 
@@ -149,6 +176,7 @@ const loopOf = (name, seconds, music = false) => async (output) => {
 
 const MEWS = ["miau-1", "miau-2", "miau-3", "miau-4"];
 let lastMew = "";
+const BAKING = ["backen-1", "backen-2", "backen-3", "backen-4", "backen-5"];
 
 // ---- ambience: endless sounds with a volume ------------------------------
 
@@ -179,7 +207,7 @@ const recipes = {
     const buffer = await tape("feder");
     if (!buffer) return;
     const write = (words) => {
-      if (output.gain.value > 0.01) {
+      if (output.gain.value > 0.01 && !unheard()) {
         const source = context.createBufferSource();
         source.buffer = buffer;
         source.playbackRate.value = 0.88 + Math.random() * 0.2;
@@ -191,6 +219,25 @@ const recipes = {
     };
     setTimeout(write, 2500, 2);
   },
+  /** Now and then somebody strews sugar, takes a spoon or puts a bowl away. */
+  async baking(output) {
+    let last = -1;
+    const work = async () => {
+      const choices = BAKING.filter((_, i) => i !== last);
+      const name = choices[Math.floor(Math.random() * choices.length)];
+      last = BAKING.indexOf(name);
+      const buffer = await tape(name);
+      if (buffer && !unheard()) {
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.playbackRate.value = 0.94 + Math.random() * 0.1;
+        source.connect(output);
+        source.start();
+      }
+      setTimeout(work, 7000 + Math.random() * 9000);
+    };
+    setTimeout(work, 4000);
+  },
 };
 
 const calculated = new Set(["wind"]);
@@ -200,7 +247,11 @@ export const audio = {
   start,
   /** True once the browser really lets sound out. */
   get running() {
-    return context?.state === "running";
+    return context?.state === "running" || Boolean(context && away);
+  },
+  /** True while the visitor is in another tab, window or app. */
+  get away() {
+    return away;
   },
   onchange(listener) {
     listeners.push(listener);
@@ -244,7 +295,7 @@ export const audio = {
 
   /** One tooth of a music box comb. `note` is a MIDI number. */
   pluck(note, { volume = 0.3, when = 0 } = {}) {
-    if (!context) return;
+    if (unheard()) return;
     const now = context.currentTime + when;
     const frequency = 440 * 2 ** ((note - 69) / 12);
     for (const [ratio, level, length] of [
@@ -267,7 +318,7 @@ export const audio = {
 
   /** A contented little mew, never the same one twice in a row. */
   async mew(volume = 0.6) {
-    if (!context) return;
+    if (unheard()) return;
     const choices = MEWS.filter((name) => name !== lastMew);
     lastMew = choices[Math.floor(Math.random() * choices.length)];
     const buffer = await tape(lastMew);
@@ -282,7 +333,7 @@ export const audio = {
   /** Sleigh bells: every shake is a handful of small, bright bells, never quite
       together. Swells and fades over the given seconds. */
   sleighBells(seconds, volume) {
-    if (!context || context.state !== "running") return;
+    if (unheard() || context.state !== "running") return;
     if (!shakes.length) {
       const rate = context.sampleRate;
       for (let n = 0; n < 4; n++) {
@@ -314,7 +365,7 @@ export const audio = {
 
   /** Small everyday noises. */
   effect(name) {
-    if (!context) return;
+    if (unheard()) return;
     const effects = {
       log: () => {
         burst(master, { frequency: 160, q: 1.2, length: 0.22, volume: 1.6 });
